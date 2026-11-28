@@ -220,7 +220,7 @@
   },
   // 与 Zed 对齐，先设置方向，再以光标处的符号打开调用层级。
   {
-    "key": "alt+shift+h",
+    "key": "alt+shift+g",
     "command": "runCommands",
     "when": "editorTextFocus && editorHasCallHierarchyProvider && !inReferenceSearchEditor",
     "args": {
@@ -231,7 +231,7 @@
     },
   },
   {
-    "key": "alt+shift+g",
+    "key": "alt+shift+h",
     "command": "runCommands",
     "when": "editorTextFocus && editorHasCallHierarchyProvider && !inReferenceSearchEditor",
     "args": {

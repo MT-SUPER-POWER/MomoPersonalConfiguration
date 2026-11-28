@@ -80,8 +80,8 @@
   {
     "context": "Editor && mode == full && !menu",
     "bindings": {
-      "shift-alt-h": "call_hierarchy::ShowIncomingCalls",
-      "shift-alt-g": "call_hierarchy::ShowOutgoingCalls",
+      "shift-alt-g": "call_hierarchy::ShowIncomingCalls",
+      "shift-alt-h": "call_hierarchy::ShowOutgoingCalls",
     },
   },
 
@@ -424,6 +424,8 @@
   {
     "unbind": {
       "g .": "editor::ToggleCodeActions",
+      // 避免传入调用快捷键回退到语言服务菜单。
+      "shift-alt-g": "lsp_tool::ToggleMenu",
       "ctrl-shift-w": "workspace::CloseWindow",
       "ctrl-shift-n": "workspace::NewWindow",
       // 解绑 Zed 默认 Windows 键位中 Ctrl+Shift+I 弹出的 Edit Prediction 菜单，避免与呼出/切换 Agent 对话面板冲突

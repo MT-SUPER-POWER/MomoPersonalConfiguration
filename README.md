@@ -144,8 +144,8 @@ Zed 和 Antigravity IDE 共用调用层级快捷键。将光标放在函数或�
 
 | 快捷键 | 动作 |
 | --- | --- |
-| `Alt+Shift+H` | 显示传入调用，查看谁调用了当前符号 |
-| `Alt+Shift+G` | 显示传出调用，查看当前符号调用了谁 |
+| `Alt+Shift+G` | 显示传入调用，查看谁调用了当前符号 |
+| `Alt+Shift+H` | 显示传出调用，查看当前符号调用了谁 |
 
 **Antigravity IDE 的 Mac AI 入口**：`Cmd+Shift+I` 调用 `antigravity.toggleChatFocus`，有编辑器选区时自动加入 AI 输入框作为上下文，无选区时打开/聚焦面板，不自动发送。`Cmd+L`（非终端）和 `Cmd+Shift+L` 的旧 AI 入口被空命令屏蔽，避免误开或新建会话。三项规则均带 `isMac`，Windows 的 `Ctrl+Shift+I` 和原有保护保持不变。Zed 的同名组合只聚焦 AI 面板，不宣称自动附加选区。
 
