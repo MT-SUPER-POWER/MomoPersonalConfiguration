@@ -76,6 +76,15 @@
     },
   },
 
+  // 调用层级快捷键仅用于代码编辑区。
+  {
+    "context": "Editor && mode == full && !menu",
+    "bindings": {
+      "shift-alt-h": "call_hierarchy::ShowIncomingCalls",
+      "shift-alt-g": "call_hierarchy::ShowOutgoingCalls",
+    },
+  },
+
   // Dock 获得焦点时，同一组键只调整当前 Dock（文件树、预览或终端）。
   {
     "context": "Dock",

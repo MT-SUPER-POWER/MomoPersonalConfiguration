@@ -140,6 +140,13 @@ Zed 的语言文件命名及多前缀限制见 [官方片段说明](https://zed.
 
 Zed / agyIDE 统一使用 `Alt+Enter` 打开代码操作菜单（快速修复与重构），在代码编辑区 Normal、Insert、Visual 模式均可使用；Zed 原 `g .` 已解绑。可用操作取决于语言服务与光标位置。
 
+Zed 和 Antigravity IDE 共用调用层级快捷键。将光标放在函数或方法名上，语言服务需要支持调用层级。
+
+| 快捷键 | 动作 |
+| --- | --- |
+| `Alt+Shift+H` | 显示传入调用，查看谁调用了当前符号 |
+| `Alt+Shift+G` | 显示传出调用，查看当前符号调用了谁 |
+
 **Antigravity IDE 的 Mac AI 入口**：`Cmd+Shift+I` 调用 `antigravity.toggleChatFocus`，有编辑器选区时自动加入 AI 输入框作为上下文，无选区时打开/聚焦面板，不自动发送。`Cmd+L`（非终端）和 `Cmd+Shift+L` 的旧 AI 入口被空命令屏蔽，避免误开或新建会话。三项规则均带 `isMac`，Windows 的 `Ctrl+Shift+I` 和原有保护保持不变。Zed 的同名组合只聚焦 AI 面板，不宣称自动附加选区。
 
 | 快捷键 | 动作 / 命令 | 功能说明 |

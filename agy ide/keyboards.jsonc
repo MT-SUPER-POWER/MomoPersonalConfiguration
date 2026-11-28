@@ -218,6 +218,29 @@
     "command": "editor.action.quickFix",
     "when": "editorTextFocus && editorHasCodeActionsProvider && !editorReadonly",
   },
+  // 与 Zed 对齐，先设置方向，再以光标处的符号打开调用层级。
+  {
+    "key": "alt+shift+h",
+    "command": "runCommands",
+    "when": "editorTextFocus && editorHasCallHierarchyProvider && !inReferenceSearchEditor",
+    "args": {
+      "commands": [
+        "references-view.showIncomingCalls",
+        "references-view.showCallHierarchy",
+      ],
+    },
+  },
+  {
+    "key": "alt+shift+g",
+    "command": "runCommands",
+    "when": "editorTextFocus && editorHasCallHierarchyProvider && !inReferenceSearchEditor",
+    "args": {
+      "commands": [
+        "references-view.showOutgoingCalls",
+        "references-view.showCallHierarchy",
+      ],
+    },
+  },
   // 对齐 Shift+F6：重命名光标处的符号及其引用
   {
     "key": "shift+f6",
