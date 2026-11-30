@@ -2,3 +2,4 @@
 nvim.log
 .codegraph/
 node_modules/
+/assets/typora/fonts/Anthropic*.ttf

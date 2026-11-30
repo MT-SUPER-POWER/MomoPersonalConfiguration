@@ -1,3 +1,15 @@
+@font-face {
+  font-family: "Anthropic Serif";
+  src: local("Anthropic Serif Web Text Regular");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anthropic Sans";
+  src: local("Anthropic Sans Web Text Regular");
+  font-display: swap;
+}
+
 :root {
   --side-bar-bg-color: #2e2a26;
   --control-text-color: #aaa096;
@@ -13,20 +25,18 @@
   --border-color: #48423b;
   --accent-color: #d59567;
   --heading-color: #f2e9df;
-  --quote-bg-color: #34302b;
-  --quote-border-color: #62574c;
   --quote-text-color: #d0c2b4;
   --table-alt-color: #302c27;
   --font-body:
-    "Anthropic Serif", Georgia, "Times New Roman", "Songti SC",
-    "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC",
-    "Hiragino Sans GB", serif;
+    "Anthropic Serif", "Source Serif 4", Georgia, "Times New Roman",
+    "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
+    "SimSun", "PingFang SC", "Hiragino Sans GB", serif;
   --font-ui:
-    "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC",
-    "Microsoft YaHei", "Segoe UI", sans-serif;
+    "Anthropic Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
+    "Source Han Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
   --font-mono:
-    Menlo, Monaco, "SF Mono", Consolas, "Sarasa Mono SC", "Cascadia Code",
-    monospace;
+    "JetBrains Mono", "JetBrainsMono NF", Menlo, Monaco, "SF Mono", Consolas,
+    "Sarasa Mono SC", "Cascadia Code", monospace;
   --table-border-strong-color: #5a4c41;
   --table-row-border-color: rgba(232, 223, 213, 0.14);
   --table-hover-color: rgba(213, 149, 103, 0.06);
@@ -245,15 +255,19 @@ ol:last-child {
 }
 
 blockquote {
-  border-left: 2px solid var(--quote-border-color);
-  background-color: var(--quote-bg-color);
-  padding: 0.55rem 1rem;
+  border-left: 2px solid var(--accent-color);
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0.15em 0 0.15em 0.85em;
   color: var(--quote-text-color);
-  border-radius: 10px;
 }
 
-blockquote blockquote {
-  padding-right: 0;
+blockquote > p:first-child {
+  margin-top: 0;
+}
+
+blockquote > p:last-child {
+  margin-bottom: 0;
 }
 
 table {

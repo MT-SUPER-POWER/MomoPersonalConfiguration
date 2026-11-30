@@ -17,8 +17,10 @@ Typora 本机主题目录为 `%APPDATA%\Typora\themes\`。仓库中的文件用�
 
 ## 字体与资源
 
-两份 CSS 没有引用本地资源文件，无需复制其他主题目录。字体按 CSS 中的字体列表使用系统已安装字体，未安装时依次回退。
+两份 CSS 优先使用 Anthropic Serif 排正文和标题、Anthropic Sans 排界面。代码块和行内代码优先使用 JetBrains Mono。简体中文正文优先使用系统安装的 Noto Serif SC。
 
-CSS 保留了导出时引用 Google Fonts 的规则；字体未随仓库打包。
+主题通过系统字体名称加载 Anthropic 字体。字体安装原件集中保存在仓库根目录的 [`assets/typora/fonts/`](../assets/README.md#typora-字体)。换机器时先安装字体，再按上面的步骤同步主题 CSS。未安装 Anthropic 字体时，主题会按 CSS 中的字体列表回退。
+
+CSS 保留了导出时引用 Google Fonts 的规则，Source Serif 4 用作备用正文字体。
 
 本机另有 `claude-like-grey.css` 灰色变体，本次未纳入。
