@@ -196,6 +196,7 @@ Zed 和 Antigravity IDE 共用调用层级快捷键。将光标放在函数或�
 | `n` | `<leader>ff` | **整个文件全局格式化** (`formatDocument`) |
 | `x` | `<leader>ff` | **仅对当前选中选区进行局部格式化** (`formatSelection`) |
 | `n` | `<leader>fs` | 保存当前文件 |
+| `n` | `g` + <kbd>Space</kbd> | 在 Git Diff 视图中打开对应的真实文件 (`git.openFile`，对齐 Zed) |
 
 ---
 

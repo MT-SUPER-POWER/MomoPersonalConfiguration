@@ -247,3 +247,11 @@ end, { desc = 'Show / Focus Hover Documentation' })
 vim.keymap.set('n', 'gh', function()
     vscode.action('editor.action.showHover', { args = { focus = 'autoFocusImmediately' } })
 end, { desc = 'Show / Focus Hover Documentation' })
+
+-- -----------------------------------------------------------
+-- 8. Git Diff 打开源文件
+-- -----------------------------------------------------------
+-- 对齐 Zed：在 Git Diff 视图按 g<Space> 跳转到对应的真实文件
+vim.keymap.set('n', 'g<Space>', function()
+    vscode.action('git.openFile')
+end, { desc = 'Open File from Git Diff' })
