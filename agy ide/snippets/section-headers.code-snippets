@@ -71,4 +71,28 @@
     ],
     "description": "插入反重力 (Antigravity) HTML/XML/MD 块状横幅标题",
   },
+  "Antigravity C-Style Short Line": {
+    "scope": "typescript,typescriptreact,javascript,javascriptreact,c,cpp,csharp,java,go,rust,swift,kotlin,scala,dart,php,vue,svelte,scss,less,jsonc,proto,groovy,cs",
+    "prefix": ["sline"],
+    "body": ["// ============= ${1:SECTION_NAME} ============="],
+    "description": "插入反重力 (Antigravity) 双斜杠短等号分隔线",
+  },
+  "Antigravity Hash-Style Short Line": {
+    "scope": "python,shellscript,bash,sh,yaml,dockerfile,toml,r,ruby,perl,powershell,editorconfig",
+    "prefix": ["sline"],
+    "body": ["# ============= ${1:SECTION_NAME} ============="],
+    "description": "插入反重力 (Antigravity) 井号短等号分隔线",
+  },
+  "Antigravity SQL/Lua Short Line": {
+    "scope": "sql,lua",
+    "prefix": ["sline"],
+    "body": ["-- ============= ${1:SECTION_NAME} ============="],
+    "description": "插入反重力 (Antigravity) SQL/Lua 短等号分隔线",
+  },
+  "Antigravity HTML Short Line": {
+    "scope": "html,xml,svg,markdown",
+    "prefix": ["sline"],
+    "body": ["<!-- ============= ${1:SECTION_NAME} ============= -->"],
+    "description": "插入反重力 (Antigravity) HTML/XML/MD 短等号分隔线",
+  },
 }

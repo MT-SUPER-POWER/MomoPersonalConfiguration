@@ -62,5 +62,10 @@
       "-- =========================================================="
     ],
     "description": "插入破折号/Lua/SQL 块状横幅标题"
+  },
+  "Antigravity SQL/Lua Short Line (sline)": {
+    "prefix": "sline",
+    "body": ["-- ============= ${1:SECTION_NAME} ============="],
+    "description": "插入SQL/Lua 短等号分隔线"
   }
 }

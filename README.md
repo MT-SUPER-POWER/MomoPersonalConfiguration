@@ -123,6 +123,7 @@ glslViewer 3.5.2 安装在 `D:\Devs\glslViewer\`，用户 PATH 包含其 `bin` �
 | Zed 配置 | `zed/snippets/`，对应 `%APPDATA%\Zed\snippets\`；按语言拆分 |
 | 块状横幅标题 | `banner` / `box` / `bheader` / `bsec`，按语言插入对应 3 行等号块状横幅，标题占位为 `SECTION_NAME` |
 | 分区标题 | `header` / `section` / `divider` / `sec`，按语言插入对应注释分隔线，标题占位为 `SECTION_NAME` |
+| 短等号分隔线 | `sline`，按语言插入对应单行短等号分隔线（`=============`），标题占位为 `SECTION_NAME` |
 | 简单分隔线 | agyIDE 已移除旧 `Comment.code-snippets`（`dline` / `dl`），改用 `header` / `box`；Zed 的已有分隔线片段暂时保留 |
 | 使用 | Vim Insert 模式输入触发词，在补全列表中接受片段，再填写标题 |
 | 后续同步 | 将对应仓库目录内的片段复制到上述本机目录；不是自动双向同步，同名文件覆盖前先合并本机修改 |

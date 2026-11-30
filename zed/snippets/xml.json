@@ -62,5 +62,10 @@
       "<!-- ========================================================== -->"
     ],
     "description": "插入HTML/XML/MD 块状横幅标题"
+  },
+  "Antigravity HTML Short Line (sline)": {
+    "prefix": "sline",
+    "body": ["<!-- ============= ${1:SECTION_NAME} ============= -->"],
+    "description": "插入HTML/XML/MD 短等号分隔线"
   }
 }

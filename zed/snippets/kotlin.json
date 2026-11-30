@@ -76,5 +76,10 @@
       "// =========================================================="
     ],
     "description": "插入双斜杠块状横幅标题"
+  },
+  "Antigravity C-Style Short Line (sline)": {
+    "prefix": "sline",
+    "body": ["// ============= ${1:SECTION_NAME} ============="],
+    "description": "插入双斜杠短等号分隔线"
   }
 }

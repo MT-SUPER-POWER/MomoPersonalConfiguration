@@ -62,5 +62,10 @@
       "# =========================================================="
     ],
     "description": "插入井号块状横幅标题"
+  },
+  "Antigravity Hash-Style Short Line (sline)": {
+    "prefix": "sline",
+    "body": ["# ============= ${1:SECTION_NAME} ============="],
+    "description": "插入井号短等号分隔线"
   }
 }
