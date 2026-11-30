@@ -400,6 +400,7 @@ Vim 的默认寄存器已统一接入 Windows 系统剪贴板：在 Antigravity 
 | Zed 菜单项 | 行为 |
 | --- | --- |
 | Create Branch... | 输入分支名，从所选提交建分支，可选择同时切换过去 |
+| Delete Branch... | 从引用标签选择本地分支，输入 `y` 删除，或输入 `force` 后再次确认强删。Git 会保护已检出的分支 |
 | Checkout | 检出所选提交（游离 HEAD），或检出右键点击的分支或标签 |
 | Cherry Pick / Revert | 普通提交直接执行，合并提交先选择以哪个父提交为基准 |
 | Drop Commit... | 确认后移除当前历史中的单父提交。若重放区间含合并提交，改用交互式 rebase |

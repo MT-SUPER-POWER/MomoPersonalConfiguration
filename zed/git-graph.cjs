@@ -44,6 +44,37 @@ function copySubject(commit) {
   );
 }
 
+function checkBranchForDeletion(name, commit) {
+  if (!name) throw new Error("Open Delete Branch from a local branch label.");
+
+  // Zed passes the shortened ref name, which can be shared by branches and tags.
+  const localRef = `refs/heads/${name}`;
+  const remoteRef = `refs/remotes/${name}`;
+  const tagRef = `refs/tags/${name}`;
+  const refs = readGit(
+    "for-each-ref",
+    "--format=%(refname)%09%(objectname)%09%(worktreepath)",
+    localRef,
+    remoteRef,
+    tagRef,
+  )
+    .split("\n")
+    .map((line) => line.split("\t"));
+  const branch = refs.find(([ref]) => ref === localRef);
+  if (!branch) throw new Error(`No local branch named '${name}'.`);
+  if (refs.some(([ref]) => ref === remoteRef || ref === tagRef)) {
+    throw new Error(
+      `'${name}' also identifies a remote ref or tag. Use the branch picker to select a local branch explicitly.`,
+    );
+  }
+  if (branch[1] !== commit) {
+    throw new Error(`'${name}' moved. Refresh Git Graph and choose it again.`);
+  }
+  if (branch[2]) {
+    throw new Error(`'${name}' is checked out in a worktree.`);
+  }
+}
+
 async function chooseCommand(operation, commit, ask) {
   if (operation === "checkout") {
     const ref = process.env.ZED_GIT_REF;
@@ -64,6 +95,25 @@ async function chooseCommand(operation, commit, ask) {
     return checkout?.toLowerCase() === "y"
       ? ["switch", "-c", name, commit]
       : ["branch", "--", name, commit];
+  }
+
+  if (operation === "delete-branch") {
+    const name = process.env.ZED_GIT_REF;
+    checkBranchForDeletion(name, commit);
+    const answer = (
+      await ask(`Delete local branch '${name}'? [y/N/force] `)
+    )?.toLowerCase();
+    if (answer !== "y" && answer !== "force") return;
+    if (
+      answer === "force" &&
+      (
+        await ask(`Delete '${name}' even if unmerged? [y/N] `)
+      )?.toLowerCase() !== "y"
+    ) {
+      return;
+    }
+    checkBranchForDeletion(name, commit);
+    return ["branch", answer === "force" ? "-D" : "-d", "--", name];
   }
 
   if (operation === "reset") {
@@ -145,6 +195,7 @@ async function main(operation, commit) {
   if (
     ![
       "branch",
+      "delete-branch",
       "checkout",
       "cherry-pick",
       "revert",

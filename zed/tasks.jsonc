@@ -5,11 +5,18 @@
 // Git Graph 任务会把命令拼成 shell 命令行。把 -e 的脚本作为带引号的 command 内容。
 [
   // ==========================================================
-  //            建立分支、检出与摘取
+  //            分支、检出与摘取
   // ==========================================================
   {
     "label": "Create Branch...",
     "command": "node -e \"const { env, platform, argv } = process; const home = require('node:os').homedir(); const dir = env.ZED_GIT_GRAPH_DIR || (platform === 'win32' ? env.APPDATA + '/Zed' : ((platform !== 'darwin' && (env.FLATPAK_XDG_CONFIG_HOME || env.XDG_CONFIG_HOME)) || home + '/.config') + '/zed'); require(require('node:path').join(dir, 'git-graph.cjs'))(...argv.slice(1));\" branch $ZED_GIT_SHA",
+    "show_command": false,
+    "tags": ["git-command"],
+  },
+  {
+    "label": "Delete Branch...",
+    "command": "node -e \"const { env, platform, argv } = process; const home = require('node:os').homedir(); const dir = env.ZED_GIT_GRAPH_DIR || (platform === 'win32' ? env.APPDATA + '/Zed' : ((platform !== 'darwin' && (env.FLATPAK_XDG_CONFIG_HOME || env.XDG_CONFIG_HOME)) || home + '/.config') + '/zed'); require(require('node:path').join(dir, 'git-graph.cjs'))(...argv.slice(1));\" delete-branch $ZED_GIT_SHA",
+    "env": { "ZED_GIT_REF": "$ZED_GIT_REF" },
     "show_command": false,
     "tags": ["git-command"],
   },
