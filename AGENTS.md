@@ -24,7 +24,7 @@
 | 调整具体插件的配置 | `nvim/lua/plugins/config/` |
 | 调整 Zed 设置或快捷键 | `zed/settings.json`、`zed/keymap.json` |
 | 调整 VS Code 设置或快捷键 | `vscode/settings.jsonc`、`vscode/keyboards.jsonc` |
-| 调整 Starship 主题或 PowerShell 加载方式 | `starship/starship.toml`、`starship/init.ps1` |
+| 调整终端快捷键或 Starship 主题 | `terminal/macos/`、`terminal/windows/`、`terminal/starship/starship.toml` |
 | 调整 snippet(快速生成模板) | `agy ide/snippets/*`、`zed/snippets/*` |
 | clash 分流规则的配置文件 | `clash/*` |
 
@@ -40,7 +40,7 @@ Antigravity IDE 的 `vscode-neovim` 扩展通过 `agy ide/settings.jsonc` 指向
 2. `public.configPublic` 和 `public.keymapPublic`：加载公共设置与按键。
 3. 根据 `vim.g.vscode` 选择分支：在 IDE 中加载 `vsc/`，独立运行时加载 `nvim/`。
 
-Zed 使用自己的配置和内置 Vim 模式，不加载这些 Lua 文件。Starship 单独管理终端提示符，加载方式见 [starship/README.md](starship/README.md)。
+Zed 使用自己的配置和内置 Vim 模式，不加载这些 Lua 文件。Starship 单独管理终端提示符，加载方式见 [terminal/README.md](terminal/README.md)。
 
 ## 快速定位代码的工具
 
@@ -99,7 +99,7 @@ codegraph help [command]          # Show help, optionally for one command
 
 这些是本机路径，换机器或移动仓库时需要调整。不要在未确认实际使用情况时批量替换路径。
 
-Starship 的 `init.ps1` 可以直接加载同目录的 `starship.toml`，但是否生效取决于本机 PowerShell Profile 是否引用它。具体操作见 Starship README。
+Windows 的 `terminal/windows/init.ps1` 从 `terminal/starship/` 加载主题，是否生效取决于本机 PowerShell Profile 是否引用该入口。具体操作见终端配置说明。
 
 ## 如何交付
 
