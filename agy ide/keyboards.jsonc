@@ -380,8 +380,19 @@
     "when": "editorHoverFocused",
   },
   // ==========================================================
-  //            Diff 编辑器差异导航
+  //            Diff 编辑器焦点与差异导航
   // ==========================================================
+  // 并排文本 Diff 内，Ctrl+H/L 分别聚焦左侧原始版本和右侧修改版本。
+  {
+    "key": "ctrl+h",
+    "command": "workbench.action.compareEditor.focusSecondarySide",
+    "when": "editorTextFocus && isInDiffEditor && !isEmbeddedDiffEditor && !diffEditorInlineMode",
+  },
+  {
+    "key": "ctrl+l",
+    "command": "workbench.action.compareEditor.focusPrimarySide",
+    "when": "editorTextFocus && isInDiffEditor && !isEmbeddedDiffEditor && !diffEditorInlineMode",
+  },
   // Alt+J: 跳转到下一个差异变更块 (Next Change)
   {
     "key": "alt+j",

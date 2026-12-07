@@ -190,6 +190,7 @@ Zed 和 Antigravity IDE 共用调用层级快捷键。将光标放在函数或�
 | 快捷键 | 动作 / 命令 | 功能说明 |
 | :-- | :-- | :-- |
 | <kbd>Ctrl</kbd> + <kbd>H/J/K/L</kbd> | `workbench.action.navigate...` | 在编辑器、文件树和底部面板等可见区域间，按左/下/上/右切换焦点 |
+| <kbd>Ctrl</kbd> + <kbd>H/L</kbd> | `workbench.action.compareEditor.focusSecondarySide` / `focusPrimarySide` | 在 Antigravity IDE 的并排文本 Diff 中聚焦左侧原始版本 / 右侧修改版本 |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>J</kbd> | `editor.action.joinLines` | 编辑器内合并当前行与下一行 |
 | <kbd>Shift</kbd> + <kbd>F6</kbd> | `editor.action.rename` | 重命名光标处符号及其引用 |
 | <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd> | `view.problems` | 快速聚焦**错误与问题面板** |
