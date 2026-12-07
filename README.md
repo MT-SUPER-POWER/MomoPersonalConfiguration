@@ -145,7 +145,7 @@ Zed 的语言文件命名及多前缀限制见 [官方片段说明](https://zed.
 | 快速打开文件 | `Cmd+Shift+N` | `Ctrl+Shift+N` | 替代同键的新建窗口 |
 | 关闭当前标签页 | `Cmd+Shift+W` | `Ctrl+Shift+W` | 替代同键的关闭窗口 |
 | 切换左侧栏 | `Cmd+B` | `Ctrl+B` | 文件树 |
-| 切换右侧栏 | `Cmd+Option+B` | `Ctrl+Alt+B` | 辅助栏 / 右 Dock |
+| 切换右侧栏 | `Cmd+Option+B`，Antigravity IDE 也可用 `Cmd+Shift+L` | `Ctrl+Alt+B` | 辅助栏 / 右 Dock |
 | 切换底部面板 | `Cmd+Shift+J` | `Alt+Shift+J` | 终端 / 输出 |
 | 聚焦 Git 面板 | `Cmd+Shift+G` | `Ctrl+Shift+G` | 编辑器或工作区 |
 | 打开 AI | `Cmd+Shift+I` | `Ctrl+Shift+I` | Antigravity IDE 附加选区并聚焦，VS Code 打开 Chat，Zed 切换 Agent 焦点 |
@@ -158,7 +158,7 @@ Zed 的语言文件命名及多前缀限制见 [官方片段说明](https://zed.
 
 macOS 保留常用的 Ctrl 兼容键位，Zed 的 Vim 模式使用系统 Command 剪贴板键。Windows 的 `Ctrl+Esc` 打开系统开始菜单，macOS 的 `Cmd+Option+H` 隐藏其他应用。
 
-Antigravity IDE 的 AI 快捷键会把编辑器选区加入输入框，按下时无需发送消息；macOS 的旧入口 `Cmd+L` 和 `Cmd+Shift+L` 已停用。
+Antigravity IDE 的 AI 快捷键会把编辑器选区加入输入框，可继续编辑后发送。macOS 的 `Cmd+L` 已停用，`Cmd+Shift+L` 用于右侧栏。运行构建任务用 `Control+Cmd+B`。
 
 ## 终端命令行与历史建议
 
@@ -178,7 +178,7 @@ Antigravity IDE 的 AI 快捷键会把编辑器选区加入输入框，按下时
 
 ## 一、 VS Code / IDE 全局面板与界面快捷键 (`keyboards.jsonc`)
 
-Zed / Antigravity IDE / VS Code 使用 `Alt+Enter`（macOS 为 `Option+Enter`） 打开代码操作菜单（快速修复与重构），在代码编辑区 Normal、Insert、Visual 模式均可使用；Zed 原 `g .` 已解绑。可用操作取决于语言服务与光标位置。
+Zed / Antigravity IDE / VS Code 使用 `Alt+Enter`（macOS 为 `Option+Enter`）打开代码操作菜单（快速修复与重构），在代码编辑区 Normal、Insert、Visual 模式均可使用；Zed 原 `g .` 已解绑。可用操作取决于语言服务与光标位置。
 
 Zed 和 Antigravity IDE 共用调用层级快捷键。将光标放在函数或方法名上，语言服务需要支持调用层级。
 
@@ -199,7 +199,7 @@ Zed 和 Antigravity IDE 共用调用层级快捷键。将光标放在函数或�
 | <kbd>Alt</kbd> + <kbd>J</kbd> | `workbench.action.compareEditor.nextChange` | 在 Diff 对比视图中跳转到**下一个差异变更块** (Next Change) |
 | <kbd>Alt</kbd> + <kbd>K</kbd> | `workbench.action.compareEditor.previousChange` | 在 Diff 对比视图中跳转到**上一个差异变更块** (Previous Change) |
 
-> **安全解绑保护**：已主动解绑 `Ctrl+E`（防与 Vim 下拉冲突）和 `Ctrl+Shift+C`；`Ctrl+K/L` 已改作方向导航。
+解除 `Ctrl+E` 的快速打开绑定，保留 Vim 的向下滚动。`Ctrl+Shift+C` 在非终端场景用于复制绝对路径，`Ctrl+K/L` 用于方向导航。
 
 ---
 
@@ -530,7 +530,7 @@ mini.ai 默认提供位置修饰符：`n` 表示 **next（下一组）**，`l` �
 
 删除使用各编辑器原有的确认设置；Zed 显式保留确认提示。agyIDE 的 `d` 仅在所选项目支持回收站时启用，不回退为完全删除。agyIDE 暂未配置“用系统默认应用打开”的等价命令。
 
-原 Vim 文件树按键 `%`（`Shift+5`）、`Shift+R`、`x`、`s` 和原复制相对路径组合键已解除；`d` 改为移到回收站。其他按键保持原样。
+Zed 文件树原有的 `%`（`Shift+5`）、`Shift+R`、`x`、`s` 和原复制相对路径组合键已解除；`d` 改为移到回收站。其他按键保持原样。
 
 ## Hop 风格单词跳转（agyIDE / Zed）
 

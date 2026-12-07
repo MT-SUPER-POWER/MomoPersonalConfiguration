@@ -2,6 +2,32 @@
   // ==========================================================
   //            文件树操作
   // ==========================================================
+  // 文件树光标移动与折叠展开 (对齐 Vim hjkl 导航)
+  {
+    "key": "j",
+    "command": "list.focusDown",
+    "when": "filesExplorerFocus && !inputFocus",
+  },
+  {
+    "key": "k",
+    "command": "list.focusUp",
+    "when": "filesExplorerFocus && !inputFocus",
+  },
+  {
+    "key": "h",
+    "command": "list.collapse",
+    "when": "filesExplorerFocus && !inputFocus",
+  },
+  {
+    "key": "l",
+    "command": "list.expand",
+    "when": "filesExplorerFocus && !inputFocus && explorerResourceIsFolder",
+  },
+  {
+    "key": "l",
+    "command": "list.select",
+    "when": "filesExplorerFocus && !inputFocus && !explorerResourceIsFolder",
+  },
   // 新建文件
   {
     "key": "a",
@@ -32,11 +58,17 @@
     "command": "deleteFile",
     "when": "explorerViewletFocus && filesExplorerFocus && !inputFocus && !explorerResourceIsRoot && !explorerResourceReadonly",
   },
-  // 拷贝文件绝对路径
+  // 防止打开默认的终端
+  {
+    "key": "ctrl+shift+c",
+    "command": "-workbench.action.terminal.openNativeConsole",
+    "when": "!terminalFocus",
+  },
+  // 复制绝对路径；终端内保留原有复制行为。
   {
     "key": "ctrl+shift+c",
     "command": "copyFilePath",
-    "when": "explorerViewletFocus && filesExplorerFocus && !inputFocus",
+    "when": "!terminalFocus",
   },
   // 取消默认的拷贝文件相对路径的快捷键
   {
@@ -47,7 +79,7 @@
   {
     "key": "alt+shift+c",
     "command": "copyRelativeFilePath",
-    "when": "!editorFocus",
+    "when": "editorTextFocus || (explorerViewletFocus && filesExplorerFocus && !inputFocus)",
   },
   // 使用系统`文件管理器`打开文件/文件夹所在的位置
   {
@@ -143,20 +175,10 @@
     "key": "ctrl+alt+b",
     "command": "-antigravity.openAgent",
   },
-  {
-    "key": "cmd+alt+b",
-    "command": "-antigravity.openAgent",
-    "when": "isMac",
-  },
   // Right Panel 总开关，减少了限制条件
   {
     "key": "ctrl+alt+b",
     "command": "workbench.action.toggleAuxiliaryBar",
-  },
-  {
-    "key": "cmd+alt+b",
-    "command": "workbench.action.toggleAuxiliaryBar",
-    "when": "isMac",
   },
   // Bottom Panel 的总开关
   {
@@ -256,12 +278,6 @@
     "command": "-git.commitAll",
     "when": "!inDebugMode && !operationInProgress && !terminalFocus",
   },
-  // 防止打开默认的终端
-  {
-    "key": "ctrl+shift+c",
-    "command": "-workbench.action.terminal.openNativeConsole",
-    "when": "!terminalFocus",
-  },
   // 解绑默认的跳转到行 (Ctrl+G)，防止与 Ctrl+Shift+G 冲突误弹出跳转行号窗口
   {
     "key": "ctrl+g",
@@ -290,29 +306,6 @@
   {
     "key": "ctrl+shift+l",
     "command": "-antigravity.startNewConversation",
-  },
-  // macOS 专用：Command 版本不影响 Windows 的 Ctrl 规则。
-  {
-    "key": "cmd+shift+i",
-    "command": "antigravity.toggleChatFocus",
-    "when": "isMac && !terminalFocus",
-  },
-  // 使用统一的 Cmd+Shift+I 入口，禁用 Mac 默认 Cmd+L 的 AI 入口。
-  {
-    "key": "cmd+l",
-    "command": "",
-    "when": "isMac && !terminalFocus",
-  },
-  // 防止 Cmd+Shift+L 误触新建 AI 会话。
-  {
-    "key": "cmd+shift+l",
-    "command": "",
-    "when": "isMac",
-  },
-  // 拷贝文件绝对路径
-  {
-    "key": "ctrl+shift+c",
-    "command": "copyFilePath",
   },
   // ==========================================================
   //            悬停文档与键盘滚动
@@ -400,5 +393,85 @@
     "key": "alt+k",
     "command": "workbench.action.compareEditor.previousChange",
     "when": "isInDiffEditor",
+  },
+  // ==========================================================
+  //            Windows
+  // ==========================================================
+  // Ctrl+Esc 由 Windows 开始菜单使用。
+  {
+    "key": "ctrl+shift+enter",
+    "command": "workbench.action.focusActiveEditorGroup",
+    "when": "isWindows && terminalFocus",
+  },
+  // ==========================================================
+  //            macOS
+  // ==========================================================
+  // 覆盖同键的窗口命令，关闭当前标签页或快速查找文件。
+  {
+    "key": "cmd+shift+w",
+    "command": "workbench.action.closeActiveEditor",
+    "when": "isMac",
+  },
+  {
+    "key": "cmd+shift+n",
+    "command": "workbench.action.quickOpen",
+    "when": "isMac",
+  },
+  // 侧栏、终端面板和 Git。
+  {
+    "key": "cmd+alt+b",
+    "command": "-antigravity.openAgent",
+  },
+  {
+    "key": "cmd+alt+b",
+    "command": "workbench.action.toggleAuxiliaryBar",
+    "when": "isMac",
+  },
+  {
+    "key": "cmd+shift+l",
+    "command": "workbench.action.toggleAuxiliaryBar",
+    "when": "isMac",
+  },
+  {
+    "key": "ctrl+cmd+b",
+    "command": "workbench.action.tasks.build",
+    "when": "isMac && taskCommandsRegistered",
+  },
+  {
+    "key": "cmd+shift+j",
+    "command": "workbench.action.togglePanel",
+    "when": "isMac && (!inputFocus || editorTextFocus || terminalFocus)",
+  },
+  {
+    "key": "cmd+shift+g",
+    "command": "workbench.view.scm",
+    "when": "isMac && (!inputFocus || editorTextFocus)",
+  },
+  {
+    "key": "cmd+shift+enter",
+    "command": "workbench.action.focusActiveEditorGroup",
+    "when": "isMac && terminalFocus",
+  },
+  // 文件树的绝对路径与原相对路径组合键。
+  {
+    "key": "cmd+shift+c",
+    "command": "copyFilePath",
+    "when": "isMac && explorerViewletFocus && filesExplorerFocus && !inputFocus",
+  },
+  {
+    "key": "cmd+k cmd+shift+c",
+    "command": "-copyRelativeFilePath",
+  },
+  // 聚焦 AI 对话，并附加编辑器选区。
+  {
+    "key": "cmd+shift+i",
+    "command": "antigravity.toggleChatFocus",
+    "when": "isMac && !terminalFocus",
+  },
+  // 使用统一的 Cmd+Shift+I 入口，禁用 Mac 默认 Cmd+L 的 AI 入口。
+  {
+    "key": "cmd+l",
+    "command": "",
+    "when": "isMac && !terminalFocus",
   },
 ]

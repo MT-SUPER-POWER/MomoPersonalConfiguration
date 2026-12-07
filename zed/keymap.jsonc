@@ -1,5 +1,5 @@
 // Zed keymap
-// 对应 MomoPersonalConfiguration 核心键位习惯统一映射
+// 共用的界面与 Vim 键位在前，平台差异集中在文件末尾。
 [
   // ==========================================================
   //            全局工作区与面板
@@ -20,8 +20,6 @@
       "shift-alt-m": "diagnostics::Deploy",
       // 唤起 AI 对话面板 (与 VS Code Ctrl+Shift+I 一致)
       "ctrl-shift-i": "agent::ToggleFocus",
-      // 终端/面板与代码区一键轮转焦点 (对应 VS Code Ctrl+Esc)
-      "ctrl-escape": "workspace::ActivateNextPane",
       // 唤起悬停提示与快速文档 (与 VS Code Ctrl+Q 一致)
       "ctrl-q": "editor::Hover",
       // 快速打开文件，避免误触新建窗口
@@ -35,8 +33,6 @@
   {
     "context": "Terminal",
     "bindings": {
-      // 从终端一键跳回代码编辑器焦点
-      "ctrl-escape": "workspace::ActivateNextPane",
       // 终端内向左切换中央编辑器分组。
       "ctrl-h": "workspace::ActivatePaneLeft",
       "ctrl-l": "workspace::ActivatePaneRight",
@@ -51,14 +47,11 @@
   },
 
   // ==========================================================
-  //            系统编辑与剪贴板
+  //            编辑器操作
   // ==========================================================
   {
     "context": "Editor && !menu",
     "bindings": {
-      "ctrl-c": "editor::Copy",
-      "ctrl-v": "editor::Paste",
-      "ctrl-x": "editor::Cut",
       // 编辑器内显式覆盖，确保 Vim 模式也能打开大纲。
       "ctrl-shift-b": "outline_panel::ToggleFocus",
       // 对齐 Shift+F6：重命名光标处的符号及其引用
@@ -117,8 +110,6 @@
       // ==========================================================
       //            核心界面快捷键覆盖 (强行压制 Vim 的 PageUp / 光标下移等冲突)
       // ==========================================================
-      // 压制 Vim 的 ctrl-a（数字递增），强制全选当前编辑器内容
-      "ctrl-a": "editor::SelectAll",
       // 压制 Vim 的 ctrl-b (PageUp)，强制走切换左侧边栏
       "ctrl-b": "workspace::ToggleLeftDock",
       "ctrl-alt-b": "workspace::ToggleRightDock",
@@ -127,8 +118,6 @@
       "ctrl-shift-i": "agent::ToggleFocus",
       "ctrl-shift-w": "pane::CloseActiveItem",
       "ctrl-shift-n": "file_finder::Toggle",
-      // 正常模式也优先走系统复制，不让 Vim 将 Ctrl+C 当作取消操作。
-      "ctrl-c": "editor::Copy",
       // 合并当前行与下一行；!menu 由当前上下文保证，不抢补全菜单
       "ctrl-shift-j": "editor::JoinLines",
 
@@ -240,15 +229,11 @@
       "space r m": "workspace::ToggleZoom",
       "space w =": "workspace::ResetPaneSizes",
       "space w m": "workspace::ToggleZoom",
-      // 【免前缀快捷微调】对齐 IDE 的 Ctrl+Alt 与 macOS 的 Cmd+Option 直接按键微调
+      // 【免前缀快捷微调】Ctrl+Alt（macOS 为 Control+Option）
       "ctrl-alt-h": "vim::ResizePaneLeft",
       "ctrl-alt-l": "vim::ResizePaneRight",
       "ctrl-alt-j": "vim::ResizePaneDown",
       "ctrl-alt-k": "vim::ResizePaneUp",
-      "cmd-alt-h": "vim::ResizePaneLeft",
-      "cmd-alt-l": "vim::ResizePaneRight",
-      "cmd-alt-j": "vim::ResizePaneDown",
-      "cmd-alt-k": "vim::ResizePaneUp",
       // ==========================================================
       //            分屏与文件调度 (小写单文件，大写整组)
       // ==========================================================
@@ -350,10 +335,55 @@
       "alt-shift-s": "project_panel::OpenWithSystem",
     },
   },
+  // 解绑代码操作、语言服务菜单和窗口命令的旧组合键。
+  {
+    "unbind": {
+      "g .": "editor::ToggleCodeActions",
+      // 避免传入调用快捷键回退到语言服务菜单。
+      "shift-alt-g": "lsp_tool::ToggleMenu",
+      "ctrl-shift-w": "workspace::CloseWindow",
+      "ctrl-shift-n": "workspace::NewWindow",
+    },
+  },
   // ==========================================================
-  //            窗口关闭与新建保护
+  //            Windows（Ctrl 系统编辑键也用于 Linux）
   // ==========================================================
-  // macOS 对应的 Command 防误触映射；原有 Ctrl 与 Vim 按键继续保留。
+  {
+    "context": "(os == windows || os == linux) > Editor && !menu",
+    "bindings": {
+      "ctrl-c": "editor::Copy",
+      "ctrl-v": "editor::Paste",
+      "ctrl-x": "editor::Cut",
+    },
+  },
+  {
+    "context": "(os == windows || os == linux) > Editor && vim_mode == normal && !VimWaiting && !menu",
+    "bindings": {
+      "ctrl-a": "editor::SelectAll",
+      "ctrl-c": "editor::Copy",
+    },
+  },
+  {
+    "context": "os == windows > Terminal",
+    "bindings": {
+      "ctrl-shift-enter": "workspace::FocusCenterPane",
+    },
+  },
+  {
+    "context": "(Workspace && os == linux) || (os == linux > Terminal)",
+    "bindings": {
+      "ctrl-escape": "workspace::ActivateNextPane",
+    },
+  },
+  {
+    "context": "os == windows || os == linux",
+    "unbind": {
+      "ctrl-shift-i": "edit_prediction::ToggleMenu",
+    },
+  },
+  // ==========================================================
+  //            macOS
+  // ==========================================================
   {
     "context": "Workspace && os == macos",
     "bindings": {
@@ -364,6 +394,12 @@
       "cmd-shift-j": "workspace::ToggleBottomDock",
     },
   },
+  {
+    "context": "os == macos > Terminal",
+    "bindings": {
+      "cmd-shift-enter": "workspace::FocusCenterPane",
+    },
+  },
   // 编辑器各模式均覆盖，避免更深层的 Editor 默认键位抢占。
   {
     "context": "os == macos > Editor",
@@ -372,29 +408,6 @@
       "cmd-shift-n": "file_finder::Toggle",
       "cmd-shift-i": "agent::ToggleFocus",
       "cmd-shift-j": "workspace::ToggleBottomDock",
-      // macOS Command+Option 与 Ctrl+Option 编辑器分屏尺寸微调
-      "ctrl-alt-h": "vim::ResizePaneLeft",
-      "ctrl-alt-l": "vim::ResizePaneRight",
-      "ctrl-alt-j": "vim::ResizePaneDown",
-      "ctrl-alt-k": "vim::ResizePaneUp",
-      "cmd-alt-h": "vim::ResizePaneLeft",
-      "cmd-alt-l": "vim::ResizePaneRight",
-      "cmd-alt-j": "vim::ResizePaneDown",
-      "cmd-alt-k": "vim::ResizePaneUp",
-    },
-  },
-  // macOS Command+Option 与 Ctrl+Option 的 Dock 与终端尺寸微调
-  {
-    "context": "os == macos && (Dock || Terminal)",
-    "bindings": {
-      "ctrl-alt-h": ["workspace::IncreaseActiveDockSize", { "px": 0 }],
-      "ctrl-alt-l": ["workspace::DecreaseActiveDockSize", { "px": 0 }],
-      "ctrl-alt-k": ["workspace::IncreaseActiveDockSize", { "px": 0 }],
-      "ctrl-alt-j": ["workspace::DecreaseActiveDockSize", { "px": 0 }],
-      "cmd-alt-h": ["workspace::IncreaseActiveDockSize", { "px": 0 }],
-      "cmd-alt-l": ["workspace::DecreaseActiveDockSize", { "px": 0 }],
-      "cmd-alt-k": ["workspace::IncreaseActiveDockSize", { "px": 0 }],
-      "cmd-alt-j": ["workspace::DecreaseActiveDockSize", { "px": 0 }],
     },
   },
   // 主编辑器覆盖 Pane 的查找上一个匹配；搜索输入框仍使用原搜索快捷键。
@@ -415,21 +428,9 @@
   },
   // macOS 针对 Agent 对话面板切回编辑器的快捷键对齐
   {
-    "context": "os == macos && (AgentPanel || AcpThread)",
+    "context": "os == macos > (AgentPanel || AcpThread)",
     "bindings": {
       "cmd-shift-i": "agent::ToggleFocus",
-    },
-  },
-  // 取消绑定关闭 zed 窗口及与 AI 对话面板冲突的按键，防止误操作
-  {
-    "unbind": {
-      "g .": "editor::ToggleCodeActions",
-      // 避免传入调用快捷键回退到语言服务菜单。
-      "shift-alt-g": "lsp_tool::ToggleMenu",
-      "ctrl-shift-w": "workspace::CloseWindow",
-      "ctrl-shift-n": "workspace::NewWindow",
-      // 解绑 Zed 默认 Windows 键位中 Ctrl+Shift+I 弹出的 Edit Prediction 菜单，避免与呼出/切换 Agent 对话面板冲突
-      "ctrl-shift-i": "edit_prediction::ToggleMenu",
     },
   },
   // Command 解绑也必须限制到 macOS，避免影响 Windows 的 Super 键。
