@@ -71,7 +71,7 @@ truncation_length = 3
 truncation_symbol = "…/"
 
 # ------------------------------------------------------------------------------
-# 4. 第一行：独立项目与开发语言模块 (独立色块，完整文件与后缀检测)
+# 4. 第一行：独立项目与开发语言模块 (已禁用语言版本探测以加快终端启动，避免触发 mise shim)
 # ------------------------------------------------------------------------------
 
 # Git 分支 (独立蜜桃橙底)
@@ -96,6 +96,7 @@ deleted = "✘"
 
 # Node.js 环境 (独立薄荷绿底)
 [nodejs]
+disabled = true
 symbol = " "
 style = "bg:#a6e3a1 fg:#1e1e2e bold"
 format = "[ $symbol$version ]($style)"
@@ -112,6 +113,7 @@ detect_extensions = ["js", "mjs", "cjs", "ts", "mts", "cts", "jsx", "tsx"]
 
 # Python 环境 (独立薄荷绿底)
 [python]
+disabled = true
 symbol = " "
 style = "bg:#a6e3a1 fg:#1e1e2e bold"
 format = "[ $symbol$version ]($style)"
@@ -128,6 +130,7 @@ detect_extensions = ["py"]
 
 # Rust 环境 (独立薄荷绿底)
 [rust]
+disabled = true
 symbol = " "
 style = "bg:#a6e3a1 fg:#1e1e2e bold"
 format = "[ $symbol$version ]($style)"
@@ -136,6 +139,7 @@ detect_extensions = ["rs"]
 
 # Golang 环境 (独立薄荷绿底)
 [golang]
+disabled = true
 symbol = " "
 style = "bg:#a6e3a1 fg:#1e1e2e bold"
 format = "[ $symbol$version ]($style)"
