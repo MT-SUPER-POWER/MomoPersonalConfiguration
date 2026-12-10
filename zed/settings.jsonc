@@ -96,7 +96,6 @@
   "sticky_scroll": {
     "enabled": false,
   },
-
   // ==========================================================
   //            Vim 模式与系统剪贴板
   // ==========================================================
@@ -107,7 +106,6 @@
     // 保持 Ctrl+C 与 Vim 的 y/d 等操作共用 Windows 系统剪贴板
     "use_system_clipboard": "always",
   },
-
   // ==========================================================
   //            编辑器字体与换行
   // ==========================================================
@@ -124,7 +122,6 @@
   },
   "buffer_font_fallbacks": ["JetBrainsMono Nerd Font"],
   "soft_wrap": "editor_width", // 编辑器与 diff 中的长行按当前可视宽度换行，避免横向滚动。
-
   // ==========================================================
   //            界面字体
   // ==========================================================
@@ -137,7 +134,6 @@
     "dlig": false,
   },
   "ui_font_fallbacks": ["JetBrainsMono Nerd Font Mono"],
-
   // ==========================================================
   //            集成终端
   // ==========================================================
@@ -258,19 +254,16 @@
           "severity": "info", // "none" | "error" | "warning" | "info" | "hint"
           "includes": [], // 额外包含路径，如 ["./include"]
           "defines": {}, // 预处理器全局宏，如 {"DEBUG": "1"}
-
           // HLSL (DirectX Shader Compiler)
           "hlsl": {
             "shaderModel": "ShaderModel6_8",
             "version": "V2021",
           },
-
           // GLSL：按源文件版本校验，支持 gl_FragColor 与 GL_ES，不强制 Vulkan SPIR-V。
           "glsl": {
             "targetClient": "None",
             "spirvVersion": "None",
           },
-
           // WGSL (naga)
           "wgsl": {},
         },

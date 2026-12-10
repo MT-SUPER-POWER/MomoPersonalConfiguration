@@ -4,7 +4,7 @@
 
 - **核心编辑器**：Antigravity IDE (基于 VS Code 架构)
 - **Vim 驱动**：[vscode-neovim](https://github.com/vscode-neovim/vscode-neovim) (由本地真实 Neovim 实例驱动)
-- **配置索引**：`agy ide/settings.jsonc` 通过 `vscode-neovim.neovimInitVimPaths.win32` 索引至 `nvim/init.lua` 统一管理。
+- **配置入口**：[macOS](macos/README.md) · [Windows](windows/README.md) · [快捷键速查](#快捷键速查表)
 - **Starship**：如果你使用我写的这个 Starship，请你预备下载好 `Jetbrain Nerd Font` 作为文字的 fallback 兜底，不然的话可能会出现很多的图标问题
 
 ---
@@ -14,6 +14,8 @@
 ```text
 MomoPersonalConfiguration/
 ├── README.md              # 个人配置速查手册（本文件）
+├── macos/                 # macOS 配置入口和本机路径
+├── windows/               # Windows 配置入口和本机路径
 ├── agy ide/               # Antigravity IDE 配置
 │   ├── keyboards.jsonc    # IDE 全局自定义按键绑定
 │   └── settings.jsonc     # IDE 核心配置文件（按功能分区并附注释）
@@ -28,16 +30,17 @@ MomoPersonalConfiguration/
 │       │   └── config/    # 各插件的独立配置 (hop.lua, surround.lua 等)
 │       ├── public/        # 公共基础配置 (Leader 键、公共按键)
 │       └── vsc/           # VS Code Neovim 专属配置 (keymap & config)
-├── starship/              # Starship 提示符配置
-│   ├── README.md          # 配置来源与 PowerShell 加载说明
-│   ├── starship.toml      # 当前主题原样归档
-│   └── init.ps1           # 从仓库加载配置的 PowerShell 入口
+├── terminal/              # 终端主题与命令行快捷键
+│   ├── README.md          # macOS 和 Windows 的加载说明
+│   ├── macos/             # zsh 快捷键与 iTerm2 键位文件
+│   ├── windows/           # PowerShell 启动入口与 PSReadLine 配置
+│   └── starship/          # 两端共用的 Starship 主题
 ├── typora/                # Typora 自写 Claude 风格主题
 │   ├── README.md          # 主题来源与同步说明
 │   └── themes/            # claude-like.css、claude-like-dark.css
 ├── zed/                   # Zed 编辑器统一配置
-│   ├── keymap.json        # Zed 快捷键映射（对齐 VS Code/Neovim 肌肉记忆）
-│   ├── settings.json      # Zed 编辑器与 Vim 模式配置
+│   ├── keymap.jsonc       # Zed 快捷键映射（对齐 VS Code/Neovim 肌肉记忆）
+│   ├── settings.jsonc     # Zed 编辑器与 Vim 模式配置
 │   ├── tasks.jsonc        # Zed Git Graph 右键菜单
 │   └── git-graph.cjs      # Git Graph 任务的跨平台终端交互
 ├── clash/                 # Clash Verge Rev 订阅扩展脚本
@@ -47,13 +50,13 @@ MomoPersonalConfiguration/
 
 ---
 
-Starship 的配置来源与使用方式见 [Starship 配置说明](starship/README.md)。
+终端快捷键、Starship 主题及两端的加载方式见 [终端配置说明](terminal/README.md)。
 
 Typora 两套 Claude 风格主题的来源与同步方式见 [Typora 主题说明](typora/README.md)。
 
 Clash Verge Rev 的 AI 自动分流与区域优选脚本见 [Clash 配置说明](clash/README.md)。
 
-macOS 的本机配置路径、适配项与恢复方式见 [Mac 同步说明](macos/README.md)。
+Neovim、代码片段和 Starship 主题由两端共用。编辑器保留各自的设置文件，由 `isMac` / `isWindows`（Antigravity IDE / VS Code）或 `os`（Zed）选择平台键位；Neovim 路径和默认 Shell 由各应用的平台设置选择。按系统入口中的路径同步即可。
 
 ## 字体显示
 
@@ -131,15 +134,51 @@ glslViewer 3.5.2 安装在 `D:\Devs\glslViewer\`，用户 PATH 包含其 `bin` �
 
 Zed 的语言文件命名及多前缀限制见 [官方片段说明](https://zed.dev/docs/snippets)。未安装的语言扩展需先启用；此处不安装扩展。
 
-# ⌨️ 快捷键速查表 (Cheat Sheet)
+# 快捷键速查表
 
 > **前缀说明**：`<leader>` 键已映射为空格键 <kbd>Space</kbd>。
+
+## 编辑器平台快捷键
+
+| 操作 | macOS | Windows | 适用范围 |
+| --- | --- | --- | --- |
+| 快速打开文件 | `Cmd+Shift+N` | `Ctrl+Shift+N` | 替代同键的新建窗口 |
+| 关闭当前标签页 | `Cmd+Shift+W` | `Ctrl+Shift+W` | 替代同键的关闭窗口 |
+| 切换左侧栏 | `Cmd+B` | `Ctrl+B` | 文件树 |
+| 切换右侧栏 | `Cmd+Option+B`，Antigravity IDE 也可用 `Cmd+Shift+L` | `Ctrl+Alt+B` | 辅助栏 / 右 Dock |
+| 切换底部面板 | `Cmd+Shift+J` | `Alt+Shift+J` | 终端 / 输出 |
+| 聚焦 Git 面板 | `Cmd+Shift+G` | `Ctrl+Shift+G` | 编辑器或工作区 |
+| 打开 AI | `Cmd+Shift+I` | `Ctrl+Shift+I` | Antigravity IDE 附加选区并聚焦，VS Code 打开 Chat，Zed 切换 Agent 焦点 |
+| 从集成终端返回编辑器 | `Cmd+Shift+Enter` | `Ctrl+Shift+Enter` | 仅终端获得焦点时生效 |
+| 复制 / 粘贴 / 剪切 | `Cmd+C/V/X` | `Ctrl+C/V/X` | 编辑器系统剪贴板 |
+| 复制文件绝对路径 | `Cmd+Shift+C` | `Ctrl+Shift+C` | 文件树 |
+| 复制文件相对路径 | `Option+Shift+C` | `Alt+Shift+C` | 文件树；Antigravity IDE / VS Code 在编辑区也可使用 |
+| 调整当前区域尺寸 | `Control+Option+H/J/K/L` | `Ctrl+Alt+H/J/K/L` | 编辑分屏和侧栏；Zed 也可调整终端 Dock |
+| 临时显示内联提示 | `Control+Option`（Antigravity IDE / VS Code）；`Cmd+Option`（Zed） | `Ctrl+Alt` | 按住显示，松开隐藏 |
+
+macOS 保留常用的 Ctrl 兼容键位，Zed 的 Vim 模式使用系统 Command 剪贴板键。Windows 的 `Ctrl+Esc` 打开系统开始菜单，macOS 的 `Cmd+Option+H` 隐藏其他应用。
+
+Antigravity IDE 的 AI 快捷键会把编辑器选区加入输入框，可继续编辑后发送。macOS 的 `Cmd+L` 已停用，`Cmd+Shift+L` 用于右侧栏。运行构建任务用 `Control+Cmd+B`。
+
+## 终端命令行与历史建议
+
+| 操作 | macOS（iTerm2 + zsh） | Windows（PowerShell 7） |
+| --- | --- | --- |
+| 光标在行尾时接受整条灰字建议 | `→` | `→` |
+| Shell 常规补全 | `Tab` | `Tab` |
+| 接受灰字里的下一个词 | `Option+→` | `Alt+→` |
+| 向左删除一个词 | `Option+Backspace` | `Ctrl+Backspace` |
+| 按词向左 / 向右移动光标 | `Cmd+←` / `Cmd+→` | `Ctrl+←` / `Ctrl+→` |
+
+例如历史里有 `flutter emulators`，输入 `flut` 后用逐词补全键先补到 `flutter`，再按一次补上 `emulators`。灰字建议不会随逐词移动键一并填入。
+
+加载步骤见 [macOS 配置](terminal/README.md#macos)和 [Windows 配置](terminal/README.md#windows)。
 
 ---
 
 ## 一、 VS Code / IDE 全局面板与界面快捷键 (`keyboards.jsonc`)
 
-Zed / agyIDE 统一使用 `Alt+Enter` 打开代码操作菜单（快速修复与重构），在代码编辑区 Normal、Insert、Visual 模式均可使用；Zed 原 `g .` 已解绑。可用操作取决于语言服务与光标位置。
+Zed / Antigravity IDE / VS Code 使用 `Alt+Enter`（macOS 为 `Option+Enter`）打开代码操作菜单（快速修复与重构），在代码编辑区 Normal、Insert、Visual 模式均可使用；Zed 原 `g .` 已解绑。可用操作取决于语言服务与光标位置。
 
 Zed 和 Antigravity IDE 共用调用层级快捷键。将光标放在函数或方法名上，语言服务需要支持调用层级。
 
@@ -148,29 +187,20 @@ Zed 和 Antigravity IDE 共用调用层级快捷键。将光标放在函数或�
 | `Alt+Shift+G` | 显示传入调用，查看谁调用了当前符号 |
 | `Alt+Shift+H` | 显示传出调用，查看当前符号调用了谁 |
 
-**Antigravity IDE 的 Mac AI 入口**：`Cmd+Shift+I` 调用 `antigravity.toggleChatFocus`，有编辑器选区时自动加入 AI 输入框作为上下文，无选区时打开/聚焦面板，不自动发送。`Cmd+L`（非终端）和 `Cmd+Shift+L` 的旧 AI 入口被空命令屏蔽，避免误开或新建会话。三项规则均带 `isMac`，Windows 的 `Ctrl+Shift+I` 和原有保护保持不变。Zed 的同名组合只聚焦 AI 面板，不宣称自动附加选区。
-
 | 快捷键 | 动作 / 命令 | 功能说明 |
 | :-- | :-- | :-- |
-| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd> | `closeActiveEditor` | 关闭当前页面（已屏蔽退出整个软件） |
-| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> | `workbench.action.quickOpen` | 快速检索并打开文件（已屏蔽新建窗口） |
-| <kbd>Ctrl</kbd> + <kbd>B</kbd> | `toggleSidebarVisibility` | 切换**左侧边栏**（文件树）显示/隐藏 |
 | <kbd>Ctrl</kbd> + <kbd>H/J/K/L</kbd> | `workbench.action.navigate...` | 在编辑器、文件树和底部面板等可见区域间，按左/下/上/右切换焦点 |
-| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H/J/K/L</kbd> | `workbench.action.*View*` | 调整当前区域宽度或高度；代码编辑区各模式和文件树均可用，终端及搜索/重命名输入框不接管 |
+| <kbd>Ctrl</kbd> + <kbd>H/L</kbd> | `workbench.action.compareEditor.focusSecondarySide` / `focusPrimarySide` | 在 Antigravity IDE 的并排文本 Diff 中聚焦左侧原始版本 / 右侧修改版本 |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>J</kbd> | `editor.action.joinLines` | 编辑器内合并当前行与下一行 |
 | <kbd>Shift</kbd> + <kbd>F6</kbd> | `editor.action.rename` | 重命名光标处符号及其引用 |
-| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd> | `toggleAuxiliaryBar` | 切换**右侧辅助栏**显示/隐藏 |
-| <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>J</kbd> | `togglePanel` | 切换**底部面板**（终端/输出）显示/隐藏 |
 | <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd> | `view.problems` | 快速聚焦**错误与问题面板** |
 | <kbd>Ctrl</kbd> + <kbd>F11</kbd> | `toggleMaximizedPanel` | **最大化 / 恢复**底部面板 |
 | <kbd>Ctrl</kbd> + <kbd>F12</kbd> | `toggleMaximizedAuxiliaryBar` | **最大化 / 恢复**右侧辅助栏 |
-| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> | `antigravity.toggleChatFocus` | 聚焦 **AI 编程对话**面板；有代码选区时加入 AI 输入框作为上下文（不发送） |
-| <kbd>Ctrl</kbd> + <kbd>Esc</kbd> | `focusActiveEditorGroup` | 从终端焦点**一键切回代码编辑器** |
 | <kbd>Ctrl</kbd> + <kbd>Q</kbd> 或 `gh` | `editor.action.showHover` | **一次按键显示并聚焦文档**（`focus: autoFocusImmediately`）；`j/k`、`Ctrl+E/Y` 或 `e/y` 滚动，`d/u` 或 `Ctrl+D/U` 翻页，`q/Esc` 关闭 |
 | <kbd>Alt</kbd> + <kbd>J</kbd> | `workbench.action.compareEditor.nextChange` | 在 Diff 对比视图中跳转到**下一个差异变更块** (Next Change) |
 | <kbd>Alt</kbd> + <kbd>K</kbd> | `workbench.action.compareEditor.previousChange` | 在 Diff 对比视图中跳转到**上一个差异变更块** (Previous Change) |
 
-> **安全解绑保护**：已主动解绑 `Ctrl+E`（防与 Vim 下拉冲突）和 `Ctrl+Shift+C`；`Ctrl+K/L` 已改作方向导航。
+解除 `Ctrl+E` 的快速打开绑定，保留 Vim 的向下滚动。`Ctrl+Shift+C` 在非终端场景用于复制绝对路径，`Ctrl+K/L` 用于方向导航。
 
 ---
 
@@ -298,49 +328,22 @@ Zed 和 Antigravity IDE 共用调用层级快捷键。将光标放在函数或�
 
 ---
 
-## 三、 Zed 编辑器专属适配与对齐 (`zed/settings.json` & `zed/keymap.json`)
+## 三、 Zed 编辑器专属适配与对齐（`zed/settings.jsonc` 和 `zed/keymap.jsonc`）
 
 Zed 使用内置 Vim 模式。本仓库尽量沿用 Antigravity IDE / Neovim 的快捷键习惯；文本对象的具体范围可能因编辑器实现而不同。
 
-Vim 的默认寄存器已统一接入 Windows 系统剪贴板：在 Antigravity IDE 中，`y` / `d` / `p` 与 <kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>Ctrl</kbd> + <kbd>V</kbd> 共用内容；Zed 也明确设为对所有 Vim 操作使用系统剪贴板。
+Antigravity IDE 的 Neovim 和 Zed 使用系统剪贴板。Vim 的 `y` / `d` / `p` 与系统剪贴板共用内容。macOS 和 Windows 的界面与剪贴板键位见[编辑器平台快捷键](#编辑器平台快捷键)。
 
-- **Windows 本地生效路径**：`%APPDATA%\Zed\`（即 `C:\Users\shuhe\AppData\Roaming\Zed\`）
-- **核心配置理念**：保持 Leader 为 <kbd>Space</kbd>，窗口、文件、搜索、折叠完全沿用同一套按键哲学。
+### 1. 全局面板与界面控制
 
-### 1. 全局面板与界面控制 (`Window` & `Workspace` 作用域)
+| 快捷键 | 所在作用域 | Zed Action | 功能 |
+| --- | --- | --- | --- |
+| `Ctrl+Shift+B` | `Workspace` / `Editor` | `outline_panel::ToggleFocus` | 打开并聚焦大纲 |
+| `Shift+F6` | `Editor`（非补全菜单） | `editor::Rename` | 重命名光标处符号及其引用 |
+| `Alt+J/K` | `Editor`（非补全菜单） | `editor::GoToHunk` / `editor::GoToPreviousHunk` | 跳转到下一个 / 上一个 Git 差异块 |
+| `Alt+Shift+M` | `Workspace` | `diagnostics::Deploy` | 打开诊断面板 |
 
-| 快捷键 | 所在作用域 | Zed Action 命令 | 对应功能说明与避坑点 |
-| :-- | :-- | :-- | :-- |
-| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd> | `Window` / `Workspace` | `pane::CloseActiveItem` | **关闭当前页面**（根级拦截，**彻底杜绝触发全局 `CloseWindow` 退出整个 Zed**） |
-| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> | `Workspace` / `Editor` | `file_finder::Toggle` | 快速检索并打开文件（已解除 `workspace::NewWindow`） |
-| <kbd>Ctrl</kbd> + <kbd>B</kbd> | `Workspace` / Vim `Editor` | `workspace::ToggleLeftDock` | 切换**左侧边栏**（Editor 内已强行压制 Vim 默认的 `PageUp`） |
-| <kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>V</kbd> / <kbd>X</kbd> | `Editor`（非补全菜单） | `editor::Copy` / `Paste` / `Cut` | 恢复系统复制、粘贴、剪切，不受 Vim 模式拦截 |
-| <kbd>Shift</kbd> + <kbd>F6</kbd> | `Editor`（非补全菜单） | `editor::Rename` | 重命名光标处符号及其引用 |
-| <kbd>Alt</kbd> + <kbd>j</kbd> / <kbd>k</kbd> | `Editor`（非补全菜单） | `editor::GoToHunk` / `editor::GoToPreviousHunk` | 跳转到**下一个 / 上一个 Git 差异块 (Hunk)**（代码编辑与 Git Diff 视图均生效） |
-| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>B</kbd> | `Workspace` | `workspace::ToggleRightDock` | 切换**右侧辅助栏** |
-| <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>J</kbd> | `Workspace` | `workspace::ToggleBottomDock` | 切换**底部终端面板** |
-| <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd> | `Workspace` | `diagnostics::Deploy` | 呼出**错误与诊断面板** |
-| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> | `Workspace` / `AgentPanel` | `agent::ToggleFocus` | 聚焦 / 唤起 **Zed AI Assistant**（已解绑 Windows 默认弹出的 Edit Prediction 菜单，支持主编辑器与对话面板双向无冲突切换焦点） |
-| <kbd>Ctrl</kbd> + <kbd>Esc</kbd> | `Terminal` / `Workspace` | `workspace::ActivateNextPane` | 从终端或面板**一键切回代码编辑器** |
-| <kbd>Ctrl</kbd> + <kbd>Alt</kbd>（按住） | `Editor` | `inlay_hints` / `offUnlessPressed` | **显示隐藏的内联提示 (Inlay Hints)**（松开自动恢复隐藏；macOS 上 Zed 为 `Cmd+Option`，IDE 为 `Control+Option`） |
-
-**macOS 防误触映射（Zed）**：保留以上 Ctrl 按键，同时补充 Command 版本：
-
-| Mac 快捷键 | 行为 |
-| --- | --- |
-| `Cmd+Shift+N` | 快速查找文件；解绑默认的新建窗口 |
-| `Cmd+Shift+W` | 仅关闭当前标签页；解绑默认的关闭窗口 |
-| 文件树中 `Cmd+K Cmd+Shift+C` | 禁用旧的复制相对路径组合键，沿用 `Alt+Shift+C` |
-| `Cmd+Shift+G` | 打开 Git 面板；主代码编辑区覆盖默认上一个搜索匹配，搜索输入框保留搜索行为 |
-| `Cmd+Shift+I` | 打开 / 切换 Zed AI 面板（主编辑器与 Agent 面板双向切换）；格式化继续使用 `Space f f` |
-| `Cmd+Shift+J` | 打开 / 关闭底部终端面板；Normal / Visual 模式合并行使用 `Ctrl+Shift+J` |
-| 文件树中 `Cmd+Shift+C` | 复制绝对路径 |
-| `Cmd+Option`（按住） | 临时显示内联提示 (Inlay Hints)，松开自动恢复隐藏 |
-| `Cmd+Option` + `h/l/j/k` | 调整当前聚焦的分屏或 Dock 尺寸（高度/宽度），与 `Ctrl+Option` 双向生效 |
-
-所有新增 Command 绑定及解绑均限定 `os == macos`，Windows 原有规则不变；原 Ctrl 按键仍可作为 Mac 兼容入口。窗口保护覆盖 Workspace 与编辑器各模式；`Ctrl+D/U` 等 Vim 按键保持不变。字母键解绑（如 `g .`）不涉及平台修饰键，继续沿用原配置。
-
----
+在 macOS 上，主编辑区的 `Cmd+Shift+G` 聚焦 Git 面板，搜索输入框中的同键仍可查找上一个匹配。Normal 和 Visual 模式使用 `Ctrl+Shift+J` 合并行。
 
 ### 2. Zed Vim 模式对齐按键表 (Normal 模式)
 
@@ -364,7 +367,7 @@ Vim 的默认寄存器已统一接入 Windows 系统剪贴板：在 Antigravity 
 | **跨分屏聚焦** | <kbd>Ctrl</kbd> + <kbd>h/j/k/l</kbd> | `workspace::ActivatePane...` | 在中央编辑器分组间按左/下/上/右切换焦点（压制 Vim `ctrl-j`）；文件树中 <kbd>Ctrl</kbd> + <kbd>l</kbd> 回到中央编辑器 |
 | **分屏精细微调** | `<leader>r` + <kbd>h/j/k/l</kbd> | `vim::ResizePane...` | **单步精细微调**分屏大小（左/右/下/上） |
 | **分屏大步快调** | `<leader>r` + <kbd>H/J/K/L</kbd> | `action::Sequence` | **大步快速调宽/调窄**（连调 5 档） |
-| **按焦点调整尺寸** | 编辑器/Dock：<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>h/l/j/k</kbd>（Mac 亦支持 `Cmd+Option`） | 编辑器：`vim::ResizePane…`；Dock：`workspace::…ActiveDockSize` | **焦点在哪里，就调整哪里**：编辑器组调整相邻分隔线；文件树、预览或终端调整当前 Dock 高度与宽度 |
+| **按焦点调整尺寸** | 编辑器/Dock：<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>h/l/j/k</kbd>（macOS 为 `Control+Option`） | 编辑器：`vim::ResizePane…`；Dock：`workspace::…ActiveDockSize` | **焦点在哪里，就调整哪里**：编辑器组调整相邻分隔线；文件树、预览或终端调整当前 Dock 高度与宽度 |
 | **平分所有分屏** | `<leader>r=` 或 `<leader>w=` | `workspace::ResetPaneSizes` | **一键平分所有窗口宽度** (50% / 50%) |
 | **分屏最大化** | `<leader>wm` 或 `<leader>rm` | `workspace::ToggleZoom` | **最大化当前分屏** / 再次按下恢复并列 |
 | **单文件投掷** | `<leader>w` + <kbd>h/j/k/l</kbd> | `workspace::MoveItemToPaneInDirection` | 将当前单个文件**投掷到左/下/上/右**分屏 |
@@ -375,7 +378,7 @@ Vim 的默认寄存器已统一接入 Windows 系统剪贴板：在 Antigravity 
 
 ### 3. Zed 常用扩充文本对象
 
-在 `zed/keymap.json` 中将 mini.ai 常用的 `a`、`q`、`b` 对象键绑定到 Zed 原生动作。Normal 模式先按 `d/c/y` 再输入 `i/a` 与对象键；Visual 模式直接输入 `i/a` 与对象键。无需安装 Neovim 插件。
+在 `zed/keymap.jsonc` 中将 mini.ai 常用的 `a`、`q`、`b` 对象键绑定到 Zed 原生动作。Normal 模式先按 `d/c/y` 再输入 `i/a` 与对象键；Visual 模式直接输入 `i/a` 与对象键。无需安装 Neovim 插件。
 
 | 对象 | 只操作内部 | 包含外层 | Zed 原生动作 |
 | :-- | :-- | :-- | :-- |
@@ -519,8 +522,8 @@ mini.ai 默认提供位置修饰符：`n` 表示 **next（下一组）**，`l` �
 | 移到回收站 | `d` |
 | 完全删除 | `D`（`Shift+D`） |
 | 重命名文件或文件夹 | `r` |
-| 复制绝对路径 | `Ctrl+Shift+C` |
-| 复制相对路径 | `Alt+Shift+C`（agyIDE 沿用原生作用域，编辑器中也可用；旧 `Ctrl+K Ctrl+Shift+C` 已解绑） |
+| 复制绝对路径 | macOS `Cmd+Shift+C` / Windows `Ctrl+Shift+C` |
+| 复制相对路径 | `Alt+Shift+C`（macOS 为 `Option+Shift+C`，Antigravity IDE / VS Code 的编辑区也可用） |
 | 在系统文件管理器中显示 | `Alt+Shift+R` |
 | 用默认应用打开（仅 Zed） | `Alt+Shift+S` |
 | 返回中央编辑器（仅 Zed） | `Ctrl+L` |
@@ -528,7 +531,7 @@ mini.ai 默认提供位置修饰符：`n` 表示 **next（下一组）**，`l` �
 
 删除使用各编辑器原有的确认设置；Zed 显式保留确认提示。agyIDE 的 `d` 仅在所选项目支持回收站时启用，不回退为完全删除。agyIDE 暂未配置“用系统默认应用打开”的等价命令。
 
-原 Vim 文件树按键 `%`（`Shift+5`）、`Shift+R`、`x`、`s` 和原复制相对路径组合键已解除；`d` 改为移到回收站。其他按键保持原样。
+Zed 文件树原有的 `%`（`Shift+5`）、`Shift+R`、`x`、`s` 和原复制相对路径组合键已解除；`d` 改为移到回收站。其他按键保持原样。
 
 ## Hop 风格单词跳转（agyIDE / Zed）
 

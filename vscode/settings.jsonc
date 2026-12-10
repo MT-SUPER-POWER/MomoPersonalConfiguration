@@ -47,6 +47,7 @@
   // 终端吸顶效果
   "terminal.integrated.stickyScroll.enabled": false,
   // 终端默认Shell
+  "terminal.integrated.defaultProfile.osx": "zsh",
   "terminal.integrated.defaultProfile.windows": "PowerShell",
   // 终端字体
   "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font', 'JetBrainsMono NF', 'JetBrains Mono', monospace",
@@ -153,6 +154,7 @@
     "terminal.integrated.lineHeight",
     "terminal.integrated.fontLigatures.enabled",
     "terminal.integrated.stickyScroll.enabled",
+    "terminal.integrated.defaultProfile.osx",
     "terminal.integrated.defaultProfile.windows",
     "files.trimTrailingWhitespace",
     "files.insertFinalNewline",
@@ -234,6 +236,10 @@
     "u",
     "w",
   ],
+  // macOS 本机 Neovim 路径
+  "vscode-neovim.neovimExecutablePaths.darwin": "/opt/homebrew/bin/nvim",
+  "vscode-neovim.neovimInitVimPaths.darwin": "/Users/momo/.config/nvim/init.lua",
+  // Windows 本机 Neovim 路径
   "vscode-neovim.neovimExecutablePaths.win32": "D:\\Apps\\Dev\\nvim\\bin\\nvim.exe",
   "vscode-neovim.neovimInitVimPaths.win32": "D:\\Github\\MomoPersonalConfiguration\\nvim\\init.lua",
   // ==========================================================
