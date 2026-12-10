@@ -72,7 +72,9 @@ body {
 
 #write {
   --font-body: var(--font-body-latin), "NSimSun", var(--font-body-fallbacks);
-  --font-mono: var(--font-mono-latin), "NSimSun", var(--font-mono-fallbacks);
+  --font-mono:
+    var(--font-mono-latin), "NSimSun", "Noto Serif SC",
+    var(--font-mono-fallbacks);
   font-family: var(--font-body);
   max-width: 780px;
   margin: 0 auto;
