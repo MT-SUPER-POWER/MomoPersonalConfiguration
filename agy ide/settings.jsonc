@@ -20,7 +20,7 @@
   // notebook 行号
   "notebook.lineNumbers": "on",
   // 视口缩放
-  "window.zoomLevel": 0.3,
+  "window.zoomLevel": 0.4,
   // 文件换行
   "files.trimTrailingWhitespace": true,
   // 文件插入末尾
@@ -73,7 +73,7 @@
   // 读屏模式提示音静音，避免 Hop.nvim 跳转触发提示音
   "accessibility.signalOptions.volume": 0,
   // 编辑器字体
-  "editor.fontFamily": "'JetBrainsMono Nerd Font', 'JetBrainsMono NF', 'JetBrains Mono', monospace",
+  "editor.fontFamily": "'JetBrainsMono Nerd Font', 'JetBrainsMono NF', 'JetBrains Mono', NSimSun, monospace",
   // 色块之类的颜色提示
   "editor.colorDecorators": true,
   // 自动换行，超过视觉宽度的内容自动换行，方便阅览

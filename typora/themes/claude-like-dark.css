@@ -27,16 +27,19 @@
   --heading-color: #f2e9df;
   --quote-text-color: #d0c2b4;
   --table-alt-color: #302c27;
-  --font-body:
-    "Anthropic Serif", "Source Serif 4", Georgia, "Times New Roman",
+  --font-body-latin:
+    "Anthropic Serif", "Source Serif 4", Georgia, "Times New Roman";
+  --font-body-fallbacks:
     "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
     "SimSun", "PingFang SC", "Hiragino Sans GB", serif;
+  --font-body: var(--font-body-latin), var(--font-body-fallbacks);
   --font-ui:
     "Anthropic Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
     "Source Han Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-  --font-mono:
-    "JetBrains Mono", "JetBrainsMono NF", Menlo, Monaco, "SF Mono", Consolas,
-    "Sarasa Mono SC", "Cascadia Code", monospace;
+  --font-mono-latin:
+    "JetBrains Mono", "JetBrainsMono NF", Menlo, Monaco, "SF Mono", Consolas;
+  --font-mono-fallbacks: "Sarasa Mono SC", "Cascadia Code", monospace;
+  --font-mono: var(--font-mono-latin), var(--font-mono-fallbacks);
   --table-border-strong-color: #5a4c41;
   --table-row-border-color: rgba(232, 223, 213, 0.14);
   --table-hover-color: rgba(213, 149, 103, 0.06);
@@ -69,6 +72,9 @@ body {
 }
 
 #write {
+  --font-body: var(--font-body-latin), "NSimSun", var(--font-body-fallbacks);
+  --font-mono: var(--font-mono-latin), "NSimSun", var(--font-mono-fallbacks);
+  font-family: var(--font-body);
   max-width: 780px;
   margin: 0 auto;
   padding: 32px 32px 104px;

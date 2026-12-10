@@ -60,6 +60,8 @@ Neovim、代码片段和 Starship 主题由两端共用。编辑器保留各自�
 
 ## 字体显示
 
+Antigravity IDE、VS Code 和 Zed 的编辑区使用 JetBrains Mono 系列，Windows 上的中文优先回退到新宋体（`NSimSun`）。Typora 的 Claude 风格主题也在正文和代码里优先用新宋体显示中文。终端版 Neovim 的字体由宿主终端管理。
+
 Zed 的编辑区与界面，以及 agyIDE 的编辑区关闭字体连字，`>=`、`!=`、`=>` 等运算符按原始字符显示。Zed 通过 `buffer_font_features`、`ui_font_features` 关闭 `calt`、`liga`、`dlig`；agyIDE 通过 `editor.fontLigatures: false` 控制，并共享到各配置档案。终端保持原有连字行为；Zed 使用空的 `terminal.font_features` 保留字体默认特性，避免继承编辑区的禁用设置。
 
 ## 格式化（Prettier / Zed / lint-staged / CI）
