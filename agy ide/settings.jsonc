@@ -4,15 +4,10 @@
   // ==========================================================
   "chat.viewSessions.orientation": "stacked",
   // git 自动拉取
+  "git.path": "D:/Apps/Dev/Git/cmd/git.exe",
   "git.autofetch": true,
-  // Git Blame: 行末内联显示（类似 Zed 效果）
-  "gitblame.inlineMessageEnabled": true,
-  // 内联信息与行尾文字的间距（默认 2，设为 4 拉开更舒适的阅读距离）
-  "gitblame.inlineMessageMargin": 4,
-  // 内联信息格式：带 Git 分支/提交图标，仅保留作者与相对时间
-  "gitblame.inlineMessageFormat": " ${author.name}, ${time.ago}",
   // debug inline values
-  "debug.inlineValues": false,
+  "debug.inlineValues": "off",
   // 安全提示
   "security.promptForLocalFileProtocolHandling": false,
   // 文件面包屑
@@ -45,7 +40,6 @@
   // 终端吸顶效果
   "terminal.integrated.stickyScroll.enabled": false,
   // 终端默认Shell
-  "terminal.integrated.defaultProfile.osx": "zsh",
   "terminal.integrated.defaultProfile.windows": "PowerShell",
   // 终端字体
   "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font', 'JetBrainsMono NF', 'JetBrains Mono', monospace",
@@ -103,10 +97,8 @@
   // ==========================================================
   // diffEditor自动换行，超过视觉宽度的内容自动换行，方便阅览
   "diffEditor.wordWrap": "on",
-  // 隐藏未更改的区域
-  "diffEditor.hideUnchangedRegions.enabled": true,
   // 忽略空白字符
-  "diffEditor.ignoreTrimWhitespace": false,
+  "diffEditor.ignoreTrimWhitespace": true,
   // 以并排视图显示 diff
   "diffEditor.renderSideBySide": true,
   // ==========================================================
@@ -161,7 +153,6 @@
     "terminal.integrated.lineHeight",
     "terminal.integrated.fontLigatures.enabled",
     "terminal.integrated.stickyScroll.enabled",
-    "terminal.integrated.defaultProfile.osx",
     "terminal.integrated.defaultProfile.windows",
     "files.trimTrailingWhitespace",
     "files.insertFinalNewline",
@@ -190,8 +181,6 @@
     "colorize.decoration_type",
     "colorize.languages",
     "gitblame.inlineMessageEnabled",
-    "gitblame.inlineMessageMargin",
-    "gitblame.inlineMessageFormat",
   ],
   // ==========================================================
   //            启动时的辅助侧栏
@@ -244,15 +233,14 @@
     "u",
     "w",
   ],
-  // macOS 本机 Neovim 路径
-  "vscode-neovim.neovimExecutablePaths.darwin": "/opt/homebrew/bin/nvim",
-  "vscode-neovim.neovimInitVimPaths.darwin": "/Users/momo/.config/nvim/init.lua",
-  // Windows 本机 Neovim 路径
   "vscode-neovim.neovimExecutablePaths.win32": "D:\\Apps\\Dev\\nvim\\bin\\nvim.exe",
   "vscode-neovim.neovimInitVimPaths.win32": "D:\\Github\\MomoPersonalConfiguration\\nvim\\init.lua",
   // ==========================================================
   //            自定义界面样式
   // ==========================================================
+  "custom-ui-style.webview.stylesheet": {
+    "html:has(> body > a#scroll-to-top), body:has(> a#scroll-to-top)": "background-color: var(--vscode-editor-background)",
+  },
   "custom-ui-style.stylesheet": {
     ".notification-toast": "box-shadow: none !important",
     ".quick-input-widget.show-file-icons": "box-shadow: none !important",
@@ -397,29 +385,11 @@
   "csharp-dev-tools.homepage.enabled": false,
   // 关闭 C# Dev Kit 语义高亮主题，避免与自定义着色冲突
   "csharp-dev-tools.semanticColors.theme": "off",
-  // Dart/Flutter 调试优先使用 Flutter DevTools
-  "dart.openDevTools": "flutter",
+  // Dart/Flutter 调试优先使用 Web DevTools
+  "dart.openDevTools": "",
   // ==========================================================
   //            语言工具与格式化
   // ==========================================================
-  "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-  },
-  "[json]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-  },
-  "[vue]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-  },
-  "[jsonc]": {
-    "editor.defaultFormatter": "vscode.json-language-features",
-  },
-  "[mdx]": {
-    "editor.defaultFormatter": "unifiedjs.vscode-mdx",
-  },
-  "[dockercompose]": {
-    "editor.defaultFormatter": "ms-azuretools.vscode-containers",
-  },
   "go.toolsManagement.autoUpdate": true,
   "editor.semanticTokenColorCustomizations": {
     "rules": {
@@ -464,4 +434,12 @@
       },
     ],
   },
+  "workbench.editor.enablePreview": false,
+  // Git Blame: 行末内联显示（类似 Zed 效果）
+  "gitblame.inlineMessageEnabled": true,
+  // 内联信息与行尾文字的间距（默认 2，设为 4 拉开更舒适的阅读距离）
+  "gitblame.inlineMessageMargin": 4,
+  // 内联信息格式：带 Git 分支/提交图标，仅保留作者与相对时间
+  "gitblame.inlineMessageFormat": " ${author.name}, ${time.ago}",
+  "editor.language.brackets": [],
 }

@@ -4,8 +4,18 @@
 
 - **核心编辑器**：Antigravity IDE (基于 VS Code 架构)
 - **Vim 驱动**：[vscode-neovim](https://github.com/vscode-neovim/vscode-neovim) (由本地真实 Neovim 实例驱动)
-- **配置入口**：[macOS](macos/README.md) · [Windows](windows/README.md) · [快捷键速查](#快捷键速查表)
+- **配置入口**：[macOS](macos/README.md) · [Windows](windows/README.md) · [Profile 换机迁移](profiles/README.md) · [快捷键速查](#快捷键速查表)
 - **Starship**：如果你使用我写的这个 Starship，请你预备下载好 `Jetbrain Nerd Font` 作为文字的 fallback 兜底，不然的话可能会出现很多的图标问题
+
+## 换机同步
+
+先安装 Bun、Neovim、ripgrep 和需要的编辑器，退出要同步的编辑器。在仓库或迁移包根目录运行下面的命令。只保留需要的目标，例如只同步 VS Code 就用 `bun --no-env-file sync.ts vscode --apply`。
+
+```sh
+bun --no-env-file sync.ts vscode agy zed --apply
+```
+
+去掉 `--apply` 可以预览。VS Code 和 Antigravity IDE 分别读取各自的设置、按键、片段和 [Profile 清单](profiles/README.md)。旧文件先备份到 `~/.config-backups/`。两款 IDE 直接引用当前目录的 `nvim/init.lua`，请先把仓库或迁移包放在固定位置。PowerShell 启动入口见 [Windows 终端配置](terminal/README.md#windows)。
 
 ---
 
@@ -14,8 +24,10 @@
 ```text
 MomoPersonalConfiguration/
 ├── README.md              # 个人配置速查手册（本文件）
+├── sync.ts                # 按编辑器独立同步，可预览
 ├── macos/                 # macOS 配置入口和本机路径
 ├── windows/               # Windows 配置入口和本机路径
+├── profiles/              # Antigravity IDE 和 VS Code 的 Profile 清单与迁移脚本
 ├── agy ide/               # Antigravity IDE 配置
 │   ├── keyboards.jsonc    # IDE 全局自定义按键绑定
 │   └── settings.jsonc     # IDE 核心配置文件（按功能分区并附注释）
@@ -41,7 +53,8 @@ MomoPersonalConfiguration/
 ├── zed/                   # Zed 编辑器统一配置
 │   ├── keymap.jsonc       # Zed 快捷键映射（对齐 VS Code/Neovim 肌肉记忆）
 │   ├── settings.jsonc     # Zed 编辑器与 Vim 模式配置
-│   ├── tasks.jsonc        # Zed Git Graph 右键菜单
+│   ├── tasks.jsonc        # Zed 源码跳转与 Git Graph 右键菜单
+│   ├── source-definition.cjs # JS / TS 源码跳转
 │   └── git-graph.cjs      # Git Graph 任务的跨平台终端交互
 ├── clash/                 # Clash Verge Rev 订阅扩展脚本
 │   ├── README.md          # AI 分流与区域优选说明
@@ -56,13 +69,13 @@ Typora 两套 Claude 风格主题的来源与同步方式见 [Typora 主题说�
 
 Clash Verge Rev 的 AI 自动分流与区域优选脚本见 [Clash 配置说明](clash/README.md)。
 
-Neovim、代码片段和 Starship 主题由两端共用。编辑器保留各自的设置文件，由 `isMac` / `isWindows`（Antigravity IDE / VS Code）或 `os`（Zed）选择平台键位；Neovim 路径和默认 Shell 由各应用的平台设置选择。按系统入口中的路径同步即可。
+Neovim 和 Starship 主题由两端共用。编辑器分别保留自己的设置、快捷键和代码片段。macOS 同步 agy 时使用 `macos/agy-keyboards.jsonc` 中的 Command 键位。
 
 ## 字体显示
 
 Antigravity IDE、VS Code 和 Zed 的编辑区使用 JetBrains Mono 系列。三款编辑器和 Typora 的 Claude 风格主题优先用新宋体（`NSimSun`）显示中文，缺少新宋体时使用 [仓库附带的 Noto Serif SC](assets/README.md#跨平台中文字体)。终端版 Neovim 的字体由宿主终端管理。
 
-Zed 的编辑区与界面，以及 agyIDE 的编辑区关闭字体连字，`>=`、`!=`、`=>` 等运算符按原始字符显示。Zed 通过 `buffer_font_features`、`ui_font_features` 关闭 `calt`、`liga`、`dlig`；agyIDE 通过 `editor.fontLigatures: false` 控制，并共享到各配置档案。终端保持原有连字行为；Zed 使用空的 `terminal.font_features` 保留字体默认特性，避免继承编辑区的禁用设置。
+Zed 的编辑区与界面，以及 agyIDE、VS Code 的编辑区关闭字体连字，`>=`、`!=`、`=>` 等运算符按原始字符显示。Zed 通过 `buffer_font_features`、`ui_font_features` 关闭 `calt`、`liga`、`dlig`。agyIDE 和 VS Code 通过 `editor.fontLigatures: false` 控制，并共享到各配置档案。终端保持原有连字行为。
 
 ## 格式化（Prettier / Zed / lint-staged / CI）
 
@@ -120,11 +133,12 @@ glslViewer 3.5.2 安装在 `D:\Devs\glslViewer\`，用户 PATH 包含其 `bin` �
 
 安装后重新打开终端，运行 `glslViewer 路径\shader.frag` 预览着色器。Zed 已打开时执行 `editor: restart language server`；若终端尚未识别新 PATH，完整退出并重新启动 Zed。
 
-## 代码片段（agyIDE / Zed）
+## 代码片段（agyIDE / VS Code / Zed）
 
 | 项目 | 说明 |
 | --- | --- |
 | agyIDE 存档 | `agy ide/snippets/`，对应 `%APPDATA%\Antigravity IDE\User\snippets\` |
+| VS Code 存档 | `vscode/snippets/`，对应 `%APPDATA%\Code\User\snippets\`。另有 `cheader`、`vue3`、`line`、`sdiv`、`tscom` |
 | Zed 配置 | `zed/snippets/`，对应 `%APPDATA%\Zed\snippets\`；按语言拆分 |
 | 块状横幅标题 | `banner` / `box` / `bheader` / `bsec`，按语言插入对应 3 行等号块状横幅，标题占位为 `SECTION_NAME` |
 | 分区标题 | `header` / `section` / `divider` / `sec`，按语言插入对应注释分隔线，标题占位为 `SECTION_NAME` |
@@ -151,10 +165,10 @@ Zed 的语言文件命名及多前缀限制见 [官方片段说明](https://zed.
 | 切换底部面板 | `Cmd+Shift+J` | `Alt+Shift+J` | 终端 / 输出 |
 | 聚焦 Git 面板 | `Cmd+Shift+G` | `Ctrl+Shift+G` | 编辑器或工作区 |
 | 打开 AI | `Cmd+Shift+I` | `Ctrl+Shift+I` | Antigravity IDE 附加选区并聚焦，VS Code 打开 Chat，Zed 切换 Agent 焦点 |
-| 从集成终端返回编辑器 | `Cmd+Shift+Enter` | `Ctrl+Shift+Enter` | 仅终端获得焦点时生效 |
+| 从集成终端返回编辑器 | `Cmd+Shift+Enter` | `Ctrl+Shift+Enter` | 仅终端获得焦点时生效，Windows 的 agy 未绑定 |
 | 复制 / 粘贴 / 剪切 | `Cmd+C/V/X` | `Ctrl+C/V/X` | 编辑器系统剪贴板 |
 | 复制文件绝对路径 | `Cmd+Shift+C` | `Ctrl+Shift+C` | 文件树 |
-| 复制文件相对路径 | `Option+Shift+C` | `Alt+Shift+C` | 文件树；Antigravity IDE / VS Code 在编辑区也可使用 |
+| 复制文件相对路径 | `Option+Shift+C` | `Alt+Shift+C` | 文件树，VS Code 在编辑区也可使用 |
 | 调整当前区域尺寸 | `Control+Option+H/J/K/L` | `Ctrl+Alt+H/J/K/L` | 编辑分屏和侧栏；Zed 也可调整终端 Dock |
 | 临时显示内联提示 | `Control+Option`（Antigravity IDE / VS Code）；`Cmd+Option`（Zed） | `Ctrl+Alt` | 按住显示，松开隐藏 |
 
@@ -178,11 +192,29 @@ Antigravity IDE 的 AI 快捷键会把编辑器选区加入输入框，可继续
 
 ---
 
+## 符号跳转（Antigravity IDE / VS Code / Zed）
+
+在 Normal 模式下将光标放在符号上，依次按下两个键，不用按空格，也不依赖 JetBrains 键位扩展。
+
+忘记按键时，在 VS Code 或 Antigravity IDE 里右键点击符号，查看跳转命令右侧的提示。`G D` 表示依次按 `g`、`d`，不用按 Shift。`F12` 和 `Shift+F12` 仍可用。菜单提示由各自的 `keyboards.jsonc` 提供，编辑区中的按键由 Neovim 处理。
+
+| 按键 | 操作 | 例子 |
+| --- | --- | --- |
+| `gd` | 跳到定义 | 查看导入函数的定义，依赖包可能先打开 `.d.ts` |
+| `gy` | 跳到类型定义 | 从变量跳到它的类型或接口 |
+| `gs` | 跳到源码 | JS / TS 中查找声明背后的源码，其他语言与 `gd` 相同 |
+| `gi` | 跳到实现 | 从接口跳到实现类或实现方法 |
+| `gr` | 查找引用 | 查看使用该符号的位置 |
+
+IDE 通过 `nvim/lua/vsc/keymapVscode.lua` 和 vscode-neovim 加载。Zed 使用 `zed/keymap.jsonc`。这些键位优先于原来的 `gi`（回到上次插入位置）、`gs` 和 `gr…` 组合。重命名用 `Shift+F6`，代码操作用 `Alt+Enter`，大纲用 `Ctrl+Shift+B`。独立 Neovim 保留原键位。
+
+Zed 的 JS / TS `gs` 使用 `zed/tasks.jsonc` 中的 `Go to Source Definition` 任务。将任务合并到用户 `tasks.json`，并把 `zed/source-definition.cjs` 放在同一目录。任务读取磁盘文件，**有改动先按 `Space f s` 保存**。需要 `node` 和 `zed` 在 PATH 中。脚本优先使用 Zed 的 vtsls 或 typescript-language-server 附带的 `tsserver.js`，也可用环境变量 `ZED_TSSERVER_PATH` 指定完整路径。查询有多个结果时打开第一处，没有可用源码时可按 `gd`。
+
 ## 一、 VS Code / IDE 全局面板与界面快捷键 (`keyboards.jsonc`)
 
 Zed / Antigravity IDE / VS Code 使用 `Alt+Enter`（macOS 为 `Option+Enter`）打开代码操作菜单（快速修复与重构），在代码编辑区 Normal、Insert、Visual 模式均可使用；Zed 原 `g .` 已解绑。可用操作取决于语言服务与光标位置。
 
-Zed 和 Antigravity IDE 共用调用层级快捷键。将光标放在函数或方法名上，语言服务需要支持调用层级。
+Zed、Antigravity IDE 和 VS Code 共用调用层级快捷键。将光标放在函数或方法名上，语言服务需要支持调用层级。
 
 | 快捷键 | 动作 |
 | --- | --- |
@@ -192,7 +224,7 @@ Zed 和 Antigravity IDE 共用调用层级快捷键。将光标放在函数或�
 | 快捷键 | 动作 / 命令 | 功能说明 |
 | :-- | :-- | :-- |
 | <kbd>Ctrl</kbd> + <kbd>H/J/K/L</kbd> | `workbench.action.navigate...` | 在编辑器、文件树和底部面板等可见区域间，按左/下/上/右切换焦点 |
-| <kbd>Ctrl</kbd> + <kbd>H/L</kbd> | `workbench.action.compareEditor.focusSecondarySide` / `focusPrimarySide` | 在 Antigravity IDE 的并排文本 Diff 中聚焦左侧原始版本 / 右侧修改版本 |
+| <kbd>Ctrl</kbd> + <kbd>H/L</kbd> | `workbench.action.compareEditor.focusSecondarySide` / `focusPrimarySide` | 在 Antigravity IDE 和 VS Code 的并排文本 Diff 中聚焦左侧原始版本 / 右侧修改版本 |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>J</kbd> | `editor.action.joinLines` | 编辑器内合并当前行与下一行 |
 | <kbd>Shift</kbd> + <kbd>F6</kbd> | `editor.action.rename` | 重命名光标处符号及其引用 |
 | <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd> | `view.problems` | 快速聚焦**错误与问题面板** |
@@ -516,16 +548,16 @@ mini.ai 默认提供位置修饰符：`n` 表示 **next（下一组）**，`l` �
 
 | 操作 | 快捷键 |
 | --- | --- |
-| 上下移动光标 | `j` / `k` |
-| 折叠目录 / 跳到父级 | `h` |
-| 展开目录 / 打开文件 | `l` |
+| 上下移动光标（VS Code / Zed） | `j` / `k` |
+| 折叠目录 / 跳到父级（VS Code / Zed） | `h` |
+| 展开目录 / 打开文件（VS Code / Zed） | `l` |
 | 新建文件 | `a` |
 | 新建文件夹 | `A` |
 | 移到回收站 | `d` |
 | 完全删除 | `D`（`Shift+D`） |
 | 重命名文件或文件夹 | `r` |
 | 复制绝对路径 | macOS `Cmd+Shift+C` / Windows `Ctrl+Shift+C` |
-| 复制相对路径 | `Alt+Shift+C`（macOS 为 `Option+Shift+C`，Antigravity IDE / VS Code 的编辑区也可用） |
+| 复制相对路径 | `Alt+Shift+C`（macOS 为 `Option+Shift+C`，VS Code 的编辑区也可用） |
 | 在系统文件管理器中显示 | `Alt+Shift+R` |
 | 用默认应用打开（仅 Zed） | `Alt+Shift+S` |
 | 返回中央编辑器（仅 Zed） | `Ctrl+L` |

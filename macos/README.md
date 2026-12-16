@@ -5,12 +5,14 @@
 | 仓库文件 | macOS 生效位置 |
 | --- | --- |
 | `agy ide/settings.jsonc` | `~/Library/Application Support/Antigravity IDE/User/settings.json` |
-| `agy ide/keyboards.jsonc` | `~/Library/Application Support/Antigravity IDE/User/keybindings.json` |
+| `agy ide/keyboards.jsonc`、`macos/agy-keyboards.jsonc` | `~/Library/Application Support/Antigravity IDE/User/keybindings.json`，后者替换 Command 键位 |
 | `agy ide/snippets/` | `~/Library/Application Support/Antigravity IDE/User/snippets/` |
 | `vscode/settings.jsonc`、`vscode/keyboards.jsonc` | `~/Library/Application Support/Code/User/settings.json`、`~/Library/Application Support/Code/User/keybindings.json`（安装 VS Code 时） |
+| `vscode/snippets/` | `~/Library/Application Support/Code/User/snippets/` |
 | `nvim/` | `~/.config/nvim/` |
 | `zed/settings.jsonc`、`zed/keymap.jsonc` | `~/.config/zed/settings.json`、`~/.config/zed/keymap.json` |
 | `zed/tasks.jsonc`、`zed/git-graph.cjs` | `~/.config/zed/tasks.json`、`~/.config/zed/git-graph.cjs`，用法见[根目录 Git Graph 说明](../README.md#4-git-graph-右键菜单-zedtasksjsonc) |
+| `zed/source-definition.cjs` | `~/.config/zed/source-definition.cjs`，与 `tasks.json` 一起用于 [JS / TS 源码跳转](../README.md#符号跳转antigravity-ide--vs-code--zed) |
 | `zed/snippets/` | `~/.config/zed/snippets/` |
 | `terminal/starship/starship.toml` | `~/.config/starship.toml` |
 | `typora/themes/` | `~/Library/Application Support/abnerworks.Typora/themes/` |
@@ -19,7 +21,7 @@
 ## 本机适配
 
 - Antigravity IDE 与 Antigravity 是两个应用；这里配置前者。IDE 默认配置中的 `vscode-neovim.useWSL` 必须设为 `false`。
-- Antigravity IDE / VS Code 存档中的 `vscode-neovim.neovimExecutablePaths.darwin` 指向本机 Homebrew 的 `/opt/homebrew/bin/nvim`，`vscode-neovim.neovimInitVimPaths.darwin` 指向 `/Users/momo/.config/nvim/init.lua`。换机时按实际路径修改。
+- 根目录 `sync.ts` 从 PATH 解析 `nvim`，并将 `vscode-neovim.neovimInitVimPaths.darwin` 指向仓库中的 `nvim/init.lua`。手动同步时也要设置 `vscode-neovim.neovimExecutablePaths.darwin`，例如 `/opt/homebrew/bin/nvim`。
 - Antigravity IDE / VS Code 的 `terminal.integrated.defaultProfile.osx` 使用 `zsh`。
 - Zed 的 Vue TypeScript 插件位置改为 `/Users/momo/Library/Application Support/Zed/extensions/work/vue`，依赖已安装的 Vue 扩展；移除从 Windows 带来的 `agent.sandbox_permissions`，不迁移旧机器的免沙箱权限和项目授权。
 - 本机已通过 `brew install --cask font-jetbrains-mono-nerd-font` 安装 JetBrainsMono Nerd Font（含 Mono 等变体）；保留原有 JetBrains Mono 与 MesloLGS NF 回退。IDE 和 Zed 配置已引用此 Nerd 字体。独立终端需在字体设置中选择 `JetBrainsMono Nerd Font Mono`。

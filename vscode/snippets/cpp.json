@@ -1,0 +1,38 @@
+{
+  "C or C++ Compatible Header": {
+    "prefix": "cheader",
+    "body": [
+      "/**********************************************************************",
+      " * Created by ${USER} on ${CURRENT_YEAR}/${CURRENT_MONTH}/${CURRENT_DATE}.",
+      " *",
+      " * @file ${TM_FILENAME}",
+      " * @brief 简介：描述此文件的用途和主要功能。",
+      " *",
+      " * 编写注意事项：",
+      " * 1. 保持接口尽可能 C 兼容，必要时使用 extern \"C\"。",
+      " * 2. 不要在头文件中定义变量，只放声明。",
+      " * 3. 尽量减少包含外部依赖，使用前置声明 (forward declaration)。",
+      " * 4. 头文件名与模块名保持一致，记得取变动我们的宏定义，避免冲突。",
+      " * 5. 重载功能由于使用 extern \"C\", 没法用，所以要么名字里面做区别，要么不做兼容用 hpp。",
+      " **********************************************************************/",
+      "",
+      "// 宏定义已自动根据文件名生成",
+      "#ifndef ${TM_FILENAME_BASE/(.*)/${1:/upcase}/}_H_",
+      "#define ${TM_FILENAME_BASE/(.*)/${1:/upcase}/}_H_",
+      "",
+      "#ifdef __cplusplus",
+      "extern \"C\" {",
+      "#endif",
+      "",
+      "// TODO: 在这里添加你的函数声明、宏定义或类型声明",
+      "",
+      "#ifdef __cplusplus",
+      "}",
+      "#endif",
+      "",
+      "#endif /* ${TM_FILENAME_BASE/(.*)/${1:/upcase}/}_H_ */",
+      "$0"
+    ],
+    "description": "通用的 C / C++ 兼容头文件模板（带说明注释和 TODO 提示）"
+  }
+}

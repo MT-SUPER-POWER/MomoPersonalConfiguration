@@ -1,0 +1,22 @@
+{
+  "!vue": {
+    "prefix": "vue3", // 触发的前缀
+    "body": [
+      "<template>",
+      "  <!-- Your HTML code here -->",
+      "</template>",
+      "",
+      "<script setup lang=\"ts\">",
+      "import { reactive, ref } from 'vue';",
+      "",
+      "",
+      "// Your methods and logic here",
+      "</script>",
+      "",
+      "<style scoped>",
+      "  /* Your styles here */",
+      "</style>"
+    ],
+    "description": "Vue 3 single file component structure with template, script setup, and scoped styles"
+  }
+}

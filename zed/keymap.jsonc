@@ -264,6 +264,25 @@
     },
   },
 
+  // 符号跳转与 vscode-neovim 一致。仅在普通编辑区接管，保留 Visual 和操作符模式。
+  {
+    "context": "Editor && mode == full && vim_mode == normal && !VimWaiting && !menu",
+    "bindings": {
+      "g d": "editor::GoToDefinition",
+      "g y": "editor::GoToTypeDefinition",
+      "g s": "editor::GoToDefinition",
+      "g i": "editor::GoToImplementation",
+      "g r": "editor::FindAllReferences",
+    },
+  },
+  // JS/TS 将源码与声明文件分开处理，其他语言的 gs 沿用定义跳转。
+  {
+    "context": "Editor && mode == full && vim_mode == normal && !VimWaiting && !menu && (extension == js || extension == jsx || extension == ts || extension == tsx || extension == mjs || extension == cjs || extension == mts || extension == cts)",
+    "bindings": {
+      "g s": ["task::Spawn", { "task_name": "Go to Source Definition" }],
+    },
+  },
+
   // ==========================================================
   //            Visual 模式快捷键
   // ==========================================================

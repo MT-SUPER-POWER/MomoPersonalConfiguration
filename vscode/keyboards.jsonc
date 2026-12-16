@@ -235,6 +235,55 @@
     "command": "editor.action.quickFix",
     "when": "editorTextFocus && editorHasCodeActionsProvider && !editorReadonly",
   },
+  // 与 Zed 对齐，先设置方向，再以光标处的符号打开调用层级。
+  {
+    "key": "alt+shift+g",
+    "command": "runCommands",
+    "when": "editorTextFocus && editorHasCallHierarchyProvider && !inReferenceSearchEditor",
+    "args": {
+      "commands": [
+        "references-view.showIncomingCalls",
+        "references-view.showCallHierarchy",
+      ],
+    },
+  },
+  {
+    "key": "alt+shift+h",
+    "command": "runCommands",
+    "when": "editorTextFocus && editorHasCallHierarchyProvider && !inReferenceSearchEditor",
+    "args": {
+      "commands": [
+        "references-view.showOutgoingCalls",
+        "references-view.showCallHierarchy",
+      ],
+    },
+  },
+  // 右键菜单显示 Normal 模式的跳转键。排除文本焦点，避免 IDE 截获 Neovim 的 g 前缀。
+  {
+    "key": "g d",
+    "command": "editor.action.revealDefinition",
+    "when": "neovim.mode == normal && editorFocus && !editorTextFocus && !inputFocus",
+  },
+  {
+    "key": "g y",
+    "command": "editor.action.goToTypeDefinition",
+    "when": "neovim.mode == normal && editorFocus && !editorTextFocus && !inputFocus",
+  },
+  {
+    "key": "g s",
+    "command": "typescript.goToSourceDefinition",
+    "when": "neovim.mode == normal && editorFocus && !editorTextFocus && !inputFocus",
+  },
+  {
+    "key": "g i",
+    "command": "editor.action.goToImplementation",
+    "when": "neovim.mode == normal && editorFocus && !editorTextFocus && !inputFocus",
+  },
+  {
+    "key": "g r",
+    "command": "editor.action.goToReferences",
+    "when": "neovim.mode == normal && editorFocus && !editorTextFocus && !inputFocus",
+  },
   // 对齐 Shift+F6：重命名光标处的符号及其引用
   {
     "key": "shift+f6",
@@ -249,6 +298,11 @@
     "key": "ctrl+k",
     "command": "-git.commitAll",
     "when": "!inDebugMode && !operationInProgress && !terminalFocus",
+  },
+  // 解绑默认的跳转到行 (Ctrl+G)，防止与 Ctrl+Shift+G 冲突误弹出跳转行号窗口
+  {
+    "key": "ctrl+g",
+    "command": "-workbench.action.gotoLine",
   },
   // Ctrl+Shift+G 聚焦源代码管理。
   {
@@ -342,8 +396,19 @@
     "when": "editorHoverFocused",
   },
   // ==========================================================
-  //            Diff 编辑器差异导航
+  //            Diff 编辑器焦点与差异导航
   // ==========================================================
+  // 并排文本 Diff 内，Ctrl+H/L 分别聚焦左侧原始版本和右侧修改版本。
+  {
+    "key": "ctrl+h",
+    "command": "workbench.action.compareEditor.focusSecondarySide",
+    "when": "editorTextFocus && isInDiffEditor && !isEmbeddedDiffEditor && !diffEditorInlineMode",
+  },
+  {
+    "key": "ctrl+l",
+    "command": "workbench.action.compareEditor.focusPrimarySide",
+    "when": "editorTextFocus && isInDiffEditor && !isEmbeddedDiffEditor && !diffEditorInlineMode",
+  },
   // Alt+J: 跳转到下一个差异变更块 (Next Change)
   {
     "key": "alt+j",

@@ -34,6 +34,24 @@ vim.keymap.set('n', '<leader>fb', function()
     vscode.action('workbench.action.showAllEditors')
 end, { desc = 'Find Buffers / Editors' })
 
+-- Normal 模式的符号跳转与 Zed 一致。gd 沿用 vscode-neovim 的定义跳转。
+local function jump(keys, command, description)
+    vim.keymap.set('n', keys, function()
+        vscode.action(command)
+    end, { desc = description, nowait = true })
+end
+
+jump('gy', 'editor.action.goToTypeDefinition', 'Go to Type Definition')
+jump('gi', 'editor.action.goToImplementation', 'Go to Implementations')
+-- 直接执行 gr，不等待 Neovim 默认的 grr、gri 等第三个按键。
+jump('gr', 'editor.action.goToReferences', 'Go to References')
+
+local source_types = { javascript = true, javascriptreact = true, typescript = true, typescriptreact = true }
+vim.keymap.set('n', 'gs', function()
+    local command = source_types[vim.bo.filetype] and 'typescript.goToSourceDefinition' or 'editor.action.revealDefinition'
+    vscode.action(command)
+end, { desc = 'Go to Source Definition' })
+
 -- -----------------------------------------------------------
 -- 2. 文件与格式化 (<leader>f...)
 -- -----------------------------------------------------------
