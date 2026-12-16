@@ -5,6 +5,8 @@
   "chat.viewSessions.orientation": "stacked",
   // git 自动拉取
   "git.autofetch": true,
+  // 自动检测已关联的 Git 工作树
+  "git.detectWorktrees": true,
   // Git Blame: 行末内联显示（类似 Zed 效果）
   "gitblame.inlineMessageEnabled": true,
   // 内联信息与行尾文字的间距（默认 2，设为 4 拉开更舒适的阅读距离）

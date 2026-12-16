@@ -83,6 +83,10 @@ Clash Verge Rev 的 AI 自动分流与区域优选脚本见 [Clash 配置说明]
 
 两端共用 Neovim、Starship 主题和各编辑器的代码片段。平台设置、快捷键、IDE 档案和 Zed 任务都用完整文件，方便直接比较。修改某一端不会改写另一端。
 
+## VS Code 的 Git 工作树
+
+Windows 和 macOS 均已开启 `git.detectWorktrees`。打开主仓库后，VS Code 会自动检测关联的工作树，包括工作区目录之外的工作树。在源代码管理面板的「…」菜单中勾选「存储库」（Repositories），即可查看并选择工作树。
+
 ## 字体显示
 
 Antigravity IDE、VS Code 和 Zed 的编辑区使用 JetBrains Mono 系列。三款编辑器和 Typora 的 Claude 风格主题优先用新宋体（`NSimSun`）显示中文，缺少新宋体时使用 [仓库附带的 Noto Serif SC](assets/README.md#跨平台中文字体)。终端版 Neovim 的字体由宿主终端管理。
