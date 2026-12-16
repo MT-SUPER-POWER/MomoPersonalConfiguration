@@ -5,7 +5,7 @@
 //
 // To see all of Zed's default settings without changing your
 // custom settings, run `zed: open default settings` from the
-// command palette (cmd-shift-p / ctrl-shift-p)
+// command palette (cmd-shift-p)
 {
   // ==========================================================
   //            启动与基础行为
@@ -103,7 +103,7 @@
   "vim": {
     "toggle_relative_line_numbers": true,
     "default_mode": "normal",
-    // 保持 Ctrl+C 与 Vim 的 y/d 等操作共用 Windows 系统剪贴板
+    // 保持 Cmd+C 与 Vim 的 y/d 等操作共用 macOS 系统剪贴板
     "use_system_clipboard": "always",
   },
   // ==========================================================
@@ -170,7 +170,6 @@
     "show_parameter_hints": true,
     "show_other_hints": true,
     // 平时隐藏，长按修饰键时才显示：
-    // - Windows / Linux: Ctrl + Alt
     // - macOS: Cmd + Option (platform 映射为 Command，alt 映射为 Option)
     "toggle_on_modifiers_press": {
       "platform": true,
@@ -234,7 +233,6 @@
   // ==========================================================
   "lsp": {
     "shader-language-server": {
-      // 提示：Windows / Linux x86_64 扩展会自动从 GitHub 下载预编译服务；
       // macOS (Apple Silicon / Intel) 官方暂未提供预编译包，Mac 上可使用 cargo 编译并在本机配置中指定 binary.path：
       // 在下方 binary 对象中添加 "path": "/opt/homebrew/bin/shader-language-server"。
       // 启动即关闭 Vulkan / SPIR-V 校验，兼容尚未转发 --config 的 shader-ls 版本。

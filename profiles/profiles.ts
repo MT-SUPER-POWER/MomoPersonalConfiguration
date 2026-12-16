@@ -12,6 +12,7 @@ import { homedir } from "node:os";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { editorDir, selectPlatform } from "./platform";
 
 const editors = {
   agy: ["Antigravity IDE", ".antigravity-ide", "antigravity-ide"],
@@ -28,6 +29,7 @@ const {
   options: {
     apply: { type: "boolean" },
     sandbox: { type: "string" },
+    platform: { type: "string" },
     "skip-extensions": { type: "boolean" },
   },
 });
@@ -40,6 +42,9 @@ if (
   );
 }
 const [app, folder, command] = editors[editor];
+const platform = selectPlatform(values);
+if (action === "export" && values.platform)
+  throw Error("导出只写当前系统目录，请移除 --platform");
 const home = homedir();
 const sandbox = values.sandbox && resolve(values.sandbox, editor);
 const data = sandbox
@@ -56,8 +61,12 @@ const extensionsDir = sandbox
   : join(home, folder, "extensions");
 const user = join(data, "User");
 const storageFile = join(user, "globalStorage/storage.json");
-const catalog = join(here, editor + ".json");
-const privateFile = join(here, "local", editor + ".json");
+const catalog = join(
+  editorDir(dirname(here), editor),
+  platform,
+  "profiles.json",
+);
+const privateFile = join(here, "local", platform, editor + ".json");
 const read = (file: string) =>
   JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
 function save(file: string, value: unknown) {

@@ -12,27 +12,31 @@
 
 ## 去哪里修改
 
+下表中的 `<平台>` 为 `windows` 或 `macos`。各端独立维护；共用的操作需要分别检查两端。
+
 | 要做的事 | 文件或目录 |
 | --- | --- |
-| 调整 Antigravity IDE 设置、字体、终端或 Neovim 入口 | `agy ide/settings.jsonc` |
-| 调整 IDE 全局快捷键 | `agy ide/keyboards.jsonc`（沿用现有文件名） |
+| 调整 Antigravity IDE 设置、字体、终端或 Neovim 入口 | `agy ide/<平台>/settings.jsonc` |
+| 调整 IDE 全局快捷键 | `agy ide/<平台>/keyboards.jsonc`（沿用现有文件名） |
+| 调整 IDE 的 Profile | `agy ide/<平台>/profiles.json`、`vscode/<平台>/profiles.json` |
+| 调整 Zed 任务 | `zed/<平台>/tasks.jsonc`，跨平台脚本在 `zed/` |
 | 调整 Neovim 加载顺序 | `nvim/init.lua` |
 | 调整两种 Neovim 使用方式共用的配置、按键 | `nvim/lua/public/` |
 | 调整 IDE 中的 Neovim 行为、按键 | `nvim/lua/vsc/` |
 | 调整独立运行的 Neovim | `nvim/lua/nvim/` |
 | 添加或调整插件声明 | `nvim/lua/plugins/init.lua` |
 | 调整具体插件的配置 | `nvim/lua/plugins/config/` |
-| 调整 Zed 设置或快捷键 | `zed/settings.json`、`zed/keymap.json` |
-| 调整 VS Code 设置或快捷键 | `vscode/settings.jsonc`、`vscode/keyboards.jsonc` |
+| 调整 Zed 设置或快捷键 | `zed/<平台>/settings.jsonc`、`zed/<平台>/keymap.jsonc` |
+| 调整 VS Code 设置或快捷键 | `vscode/<平台>/settings.jsonc`、`vscode/<平台>/keyboards.jsonc` |
 | 调整终端快捷键或 Starship 主题 | `terminal/macos/`、`terminal/windows/`、`terminal/starship/starship.toml` |
-| 调整 snippet(快速生成模板) | `agy ide/snippets/*`、`zed/snippets/*` |
+| 调整 snippet(快速生成模板) | `agy ide/snippets/*`、`vscode/snippets/*`、`zed/snippets/*` |
 | clash 分流规则的配置文件 | `clash/*` |
 
 `nvim/lazy-lock.json` 保存插件版本。不要为了无关任务更新它。`vscode/` 为 VS Code 独立配置目录。
 
 ## 配置如何加载
 
-Antigravity IDE 的 `vscode-neovim` 扩展通过 `agy ide/settings.jsonc` 指向仓库中的 `nvim/init.lua`。
+Antigravity IDE 的 `vscode-neovim` 扩展通过 `agy ide/<平台>/settings.jsonc` 指向仓库中的 `nvim/init.lua`。
 
 `nvim/init.lua` 按以下顺序加载：
 

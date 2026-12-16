@@ -4,13 +4,14 @@
 
 | 仓库文件 | Windows 生效位置 |
 | --- | --- |
-| `agy ide/settings.jsonc`、`agy ide/keyboards.jsonc` | `%APPDATA%\Antigravity IDE\User\settings.json`、`%APPDATA%\Antigravity IDE\User\keybindings.json` |
+| `agy ide/windows/settings.jsonc`、`agy ide/windows/keyboards.jsonc` | `%APPDATA%\Antigravity IDE\User\settings.json`、`%APPDATA%\Antigravity IDE\User\keybindings.json` |
 | `agy ide/snippets/` | `%APPDATA%\Antigravity IDE\User\snippets\` |
-| `vscode/settings.jsonc`、`vscode/keyboards.jsonc` | `%APPDATA%\Code\User\settings.json`、`%APPDATA%\Code\User\keybindings.json` |
+| `vscode/windows/settings.jsonc`、`vscode/windows/keyboards.jsonc` | `%APPDATA%\Code\User\settings.json`、`%APPDATA%\Code\User\keybindings.json` |
 | `vscode/snippets/` | `%APPDATA%\Code\User\snippets\` |
+| `agy ide/windows/profiles.json`、`vscode/windows/profiles.json` | 通过 [同步脚本](../profiles/README.md) 恢复，不能直接替换编辑器的 storage.json |
 | `nvim/` | 编辑器扩展直接读取仓库里的 `nvim/init.lua`；独立 Neovim 可将目录内容复制到 `%LOCALAPPDATA%\nvim\` |
-| `zed/settings.jsonc`、`zed/keymap.jsonc` | `%APPDATA%\Zed\settings.json`、`%APPDATA%\Zed\keymap.json` |
-| `zed/tasks.jsonc`、`zed/git-graph.cjs` | `%APPDATA%\Zed\tasks.json`、`%APPDATA%\Zed\git-graph.cjs` |
+| `zed/windows/settings.jsonc`、`zed/windows/keymap.jsonc` | `%APPDATA%\Zed\settings.json`、`%APPDATA%\Zed\keymap.json` |
+| `zed/windows/tasks.jsonc`、`zed/git-graph.cjs` | `%APPDATA%\Zed\tasks.json`、`%APPDATA%\Zed\git-graph.cjs` |
 | `zed/source-definition.cjs` | `%APPDATA%\Zed\source-definition.cjs`，与 `tasks.json` 一起用于 [JS / TS 源码跳转](../README.md#符号跳转antigravity-ide--vs-code--zed) |
 | `zed/snippets/` | `%APPDATA%\Zed\snippets\` |
 | `terminal/windows/init.ps1` | 由 PowerShell 7 的 `$PROFILE` 加载，见 [Windows 终端配置](../terminal/README.md#windows) |

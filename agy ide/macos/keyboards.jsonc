@@ -170,6 +170,11 @@
     "key": "ctrl+shift+b",
     "command": "outline.focus",
   },
+  // 禁用反重力自带的 Open/Toggle Agent 命令，避免关闭右侧栏时先跳到 Agent
+  {
+    "key": "ctrl+alt+b",
+    "command": "-antigravity.openAgent",
+  },
   // Right Panel 总开关，减少了限制条件
   {
     "key": "ctrl+alt+b",
@@ -304,24 +309,29 @@
     "key": "ctrl+g",
     "command": "-workbench.action.gotoLine",
   },
-  // Ctrl+Shift+G 聚焦源代码管理。
+  // Ctrl+Shift+G 聚焦/进入 Git 源代码管理面板
   {
     "key": "ctrl+shift+g",
     "command": "workbench.view.scm",
   },
   // ==========================================================
-  //            AI 对话
+  //            AI 对话与会话保护
   // ==========================================================
-  // 禁用 Ctrl+Shift+I 默认的预览声明，避免与 AI 对话快捷键冲突
+  // 聚焦 AI 对话；有编辑器选区时自动将其作为上下文加入输入框（不发送）。
   {
     "key": "ctrl+shift+i",
-    "command": "-editor.action.previewDeclaration",
-    "when": "editorHasDefinitionProvider && editorTextFocus && !inReferenceSearchEditor && !isInEmbeddedEditor",
+    "command": "antigravity.toggleChatFocus",
   },
-  // 打开 VS Code 的 Chat 视图。
+  // 取消绑定原生的 agy ide AI 对话原生快捷键
   {
-    "key": "ctrl+shift+i",
-    "command": "workbench.action.chat.open",
+    "key": "ctrl+l",
+    "command": "-antigravity.toggleChatFocus",
+    "when": "!terminalFocus",
+  },
+  // 禁用新建 AI 对话，避免 Ctrl+Shift+L 误触后替换当前会话。
+  {
+    "key": "ctrl+shift+l",
+    "command": "-antigravity.startNewConversation",
   },
   // ==========================================================
   //            悬停文档与键盘滚动
@@ -422,15 +432,6 @@
     "when": "isInDiffEditor",
   },
   // ==========================================================
-  //            Windows
-  // ==========================================================
-  // Ctrl+Esc 由 Windows 开始菜单使用。
-  {
-    "key": "ctrl+shift+enter",
-    "command": "workbench.action.focusActiveEditorGroup",
-    "when": "isWindows && terminalFocus",
-  },
-  // ==========================================================
   //            macOS
   // ==========================================================
   // 覆盖同键的窗口命令，关闭当前标签页或快速查找文件。
@@ -447,8 +448,22 @@
   // 侧栏、终端面板和 Git。
   {
     "key": "cmd+alt+b",
+    "command": "-antigravity.openAgent",
+  },
+  {
+    "key": "cmd+alt+b",
     "command": "workbench.action.toggleAuxiliaryBar",
     "when": "isMac",
+  },
+  {
+    "key": "cmd+shift+l",
+    "command": "workbench.action.toggleAuxiliaryBar",
+    "when": "isMac",
+  },
+  {
+    "key": "ctrl+cmd+b",
+    "command": "workbench.action.tasks.build",
+    "when": "isMac && taskCommandsRegistered",
   },
   {
     "key": "cmd+shift+j",
@@ -475,10 +490,16 @@
     "key": "cmd+k cmd+shift+c",
     "command": "-copyRelativeFilePath",
   },
-  // 打开 VS Code 的 Chat 视图。
+  // 聚焦 AI 对话，并附加编辑器选区。
   {
     "key": "cmd+shift+i",
-    "command": "workbench.action.chat.open",
+    "command": "antigravity.toggleChatFocus",
+    "when": "isMac && !terminalFocus",
+  },
+  // 使用统一的 Cmd+Shift+I 入口，禁用 Mac 默认 Cmd+L 的 AI 入口。
+  {
+    "key": "cmd+l",
+    "command": "",
     "when": "isMac && !terminalFocus",
   },
 ]

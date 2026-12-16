@@ -365,42 +365,6 @@
     },
   },
   // ==========================================================
-  //            Windows（Ctrl 系统编辑键也用于 Linux）
-  // ==========================================================
-  {
-    "context": "(os == windows || os == linux) > Editor && !menu",
-    "bindings": {
-      "ctrl-c": "editor::Copy",
-      "ctrl-v": "editor::Paste",
-      "ctrl-x": "editor::Cut",
-    },
-  },
-  {
-    "context": "(os == windows || os == linux) > Editor && vim_mode == normal && !VimWaiting && !menu",
-    "bindings": {
-      "ctrl-a": "editor::SelectAll",
-      "ctrl-c": "editor::Copy",
-    },
-  },
-  {
-    "context": "os == windows > Terminal",
-    "bindings": {
-      "ctrl-shift-enter": "workspace::FocusCenterPane",
-    },
-  },
-  {
-    "context": "(Workspace && os == linux) || (os == linux > Terminal)",
-    "bindings": {
-      "ctrl-escape": "workspace::ActivateNextPane",
-    },
-  },
-  {
-    "context": "os == windows || os == linux",
-    "unbind": {
-      "ctrl-shift-i": "edit_prediction::ToggleMenu",
-    },
-  },
-  // ==========================================================
   //            macOS
   // ==========================================================
   {

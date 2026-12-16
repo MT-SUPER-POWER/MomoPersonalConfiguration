@@ -15,7 +15,17 @@
 bun --no-env-file sync.ts vscode agy zed --apply
 ```
 
-去掉 `--apply` 可以预览。VS Code 和 Antigravity IDE 分别读取各自的设置、按键、片段和 [Profile 清单](profiles/README.md)。旧文件先备份到 `~/.config-backups/`。两款 IDE 直接引用当前目录的 `nvim/init.lua`，请先把仓库或迁移包放在固定位置。PowerShell 启动入口见 [Windows 终端配置](terminal/README.md#windows)。
+去掉 `--apply` 可以预览。脚本按系统选择编辑器目录下的 `windows/` 或 `macos/`，下文用 `<平台>` 表示这一级。两款 IDE 的 [Profile 清单](profiles/README.md) 也分系统保存。旧文件先备份到 `~/.config-backups/`。两款 IDE 直接引用当前目录的 `nvim/init.lua`，请先把仓库或迁移包放在固定位置。PowerShell 启动入口见 [Windows 终端配置](terminal/README.md#windows)。
+
+## 对比两端配置
+
+| 编辑器 | Windows | macOS |
+| --- | --- | --- |
+| Antigravity IDE | [设置](agy%20ide/windows/settings.jsonc) · [按键](agy%20ide/windows/keyboards.jsonc) · [Profile](agy%20ide/windows/profiles.json) | [设置](agy%20ide/macos/settings.jsonc) · [按键](agy%20ide/macos/keyboards.jsonc) · [Profile](agy%20ide/macos/profiles.json) |
+| VS Code | [设置](vscode/windows/settings.jsonc) · [按键](vscode/windows/keyboards.jsonc) · [Profile](vscode/windows/profiles.json) | [设置](vscode/macos/settings.jsonc) · [按键](vscode/macos/keyboards.jsonc) · [Profile](vscode/macos/profiles.json) |
+| Zed | [设置](zed/windows/settings.jsonc) · [按键](zed/windows/keymap.jsonc) · [任务](zed/windows/tasks.jsonc) | [设置](zed/macos/settings.jsonc) · [按键](zed/macos/keymap.jsonc) · [任务](zed/macos/tasks.jsonc) |
+
+例如 `code --diff zed/windows/keymap.jsonc zed/macos/keymap.jsonc` 可以并排查看 Zed 键位。改完后运行 `bun --no-env-file test profiles/platform.test.ts` 检查两端的跳转键和平台设置。首次在 Mac 上使用请先阅读 [Mac 档案说明](macos/README.md#本机适配)。
 
 ---
 
@@ -27,13 +37,15 @@ MomoPersonalConfiguration/
 ├── sync.ts                # 按编辑器独立同步，可预览
 ├── macos/                 # macOS 配置入口和本机路径
 ├── windows/               # Windows 配置入口和本机路径
-├── profiles/              # Antigravity IDE 和 VS Code 的 Profile 清单与迁移脚本
-├── agy ide/               # Antigravity IDE 配置
-│   ├── keyboards.jsonc    # IDE 全局自定义按键绑定
-│   └── settings.jsonc     # IDE 核心配置文件（按功能分区并附注释）
-├── vscode/                # VS Code 独立配置
-│   ├── keyboards.jsonc    # VS Code 全局按键绑定（对齐 Antigravity 肌肉记忆）
-│   └── settings.jsonc     # VS Code 核心配置文件（个人主题与差异设置）
+├── profiles/              # Profile 迁移脚本和私有项目关联表
+├── agy ide/               # Antigravity IDE
+│   ├── windows/           # settings.jsonc、keyboards.jsonc、profiles.json
+│   ├── macos/             # 与 Windows 文件同名，各自维护
+│   └── snippets/          # 此编辑器两端共用
+├── vscode/                # VS Code
+│   ├── windows/           # settings.jsonc、keyboards.jsonc、profiles.json
+│   ├── macos/             # settings.jsonc、keyboards.jsonc、profiles.json
+│   └── snippets/          # 此编辑器两端共用
 ├── nvim/                  # Neovim 专属配置
 │   ├── init.lua           # Neovim 主入口
 │   └── lua/
@@ -50,10 +62,10 @@ MomoPersonalConfiguration/
 ├── typora/                # Typora 自写 Claude 风格主题
 │   ├── README.md          # 主题来源与同步说明
 │   └── themes/            # claude-like.css、claude-like-dark.css
-├── zed/                   # Zed 编辑器统一配置
-│   ├── keymap.jsonc       # Zed 快捷键映射（对齐 VS Code/Neovim 肌肉记忆）
-│   ├── settings.jsonc     # Zed 编辑器与 Vim 模式配置
-│   ├── tasks.jsonc        # Zed 源码跳转与 Git Graph 右键菜单
+├── zed/                   # Zed
+│   ├── windows/           # settings.jsonc、keymap.jsonc、tasks.jsonc
+│   ├── macos/             # settings.jsonc、keymap.jsonc、tasks.jsonc
+│   ├── snippets/          # 两端共用
 │   ├── source-definition.cjs # JS / TS 源码跳转
 │   └── git-graph.cjs      # Git Graph 任务的跨平台终端交互
 ├── clash/                 # Clash Verge Rev 订阅扩展脚本
@@ -69,7 +81,7 @@ Typora 两套 Claude 风格主题的来源与同步方式见 [Typora 主题说�
 
 Clash Verge Rev 的 AI 自动分流与区域优选脚本见 [Clash 配置说明](clash/README.md)。
 
-Neovim 和 Starship 主题由两端共用。编辑器分别保留自己的设置、快捷键和代码片段。macOS 同步 agy 时使用 `macos/agy-keyboards.jsonc` 中的 Command 键位。
+两端共用 Neovim、Starship 主题和各编辑器的代码片段。平台设置、快捷键、IDE 档案和 Zed 任务都用完整文件，方便直接比较。修改某一端不会改写另一端。
 
 ## 字体显示
 
@@ -101,13 +113,13 @@ Lua、TOML 和 PowerShell 暂不由这套 Prettier 处理；`.prettierignore` �
 
 Zed 打开本仓库后，`.zed/settings.json` 为 Markdown 启用保存格式化与 `Space f f` 手动格式化，使用项目安装的 Prettier 和紧凑表格插件。保留按窗口宽度软换行；长内容仍会自然折行，但不会再插入用于对齐列宽的大段空格。先完成 `npm ci`，再执行格式化；若 Zed 未识别新安装的依赖，可重新打开项目后重试。
 
-`zed/settings.jsonc` 是个人设置存档，macOS 本机副本为 `~/.config/zed/settings.json`；它们默认关闭 Markdown 保存格式化，由本仓库的项目设置覆盖。其他仓库需要自行安装并配置此插件，才能获得同样的紧凑表格效果。
+`zed/<平台>/settings.jsonc` 是个人设置存档，macOS 本机副本为 `~/.config/zed/settings.json`；它们默认关闭 Markdown 保存格式化，由本仓库的项目设置覆盖。其他仓库需要自行安装并配置此插件，才能获得同样的紧凑表格效果。
 
 GitHub Actions 的 `.github/workflows/format.yml` 在 push 和 Pull Request 时执行 `npm ci --ignore-scripts` 与 `npm run format:check`。CI 使用 `--ignore-scripts`，无需安装 Git 钩子。检查失败时，本地运行 `npm run format` 后提交改动即可；CI 不自动修改或提交文件。
 
 ## Zed 着色器语言服务
 
-`zed/settings.jsonc` 为 GLSL 使用 `shader-ls` 扩展提供的 `shader-language-server`，GLSL 扩展提供语法高亮；禁用同一语言的 `glsl_analyzer`、`glsl_validator`，避免重复或冲突的诊断。常用 `.frag`、`.vert`、`.glsl` 等后缀已关联 GLSL。HLSL、WGSL 沿用各自的语法扩展和 Shader Language Server。
+`zed/<平台>/settings.jsonc` 为 GLSL 使用 `shader-ls` 扩展提供的 `shader-language-server`，GLSL 扩展提供语法高亮；禁用同一语言的 `glsl_analyzer`、`glsl_validator`，避免重复或冲突的诊断。常用 `.frag`、`.vert`、`.glsl` 等后缀已关联 GLSL。HLSL、WGSL 沿用各自的语法扩展和 Shader Language Server。
 
 GLSL 的 `targetClient` 和 `spirvVersion` 均设为 `"None"`，支持 GLSLViewer / WebGL 常见写法：
 
@@ -168,7 +180,7 @@ Zed 的语言文件命名及多前缀限制见 [官方片段说明](https://zed.
 | 从集成终端返回编辑器 | `Cmd+Shift+Enter` | `Ctrl+Shift+Enter` | 仅终端获得焦点时生效，Windows 的 agy 未绑定 |
 | 复制 / 粘贴 / 剪切 | `Cmd+C/V/X` | `Ctrl+C/V/X` | 编辑器系统剪贴板 |
 | 复制文件绝对路径 | `Cmd+Shift+C` | `Ctrl+Shift+C` | 文件树 |
-| 复制文件相对路径 | `Option+Shift+C` | `Alt+Shift+C` | 文件树，VS Code 在编辑区也可使用 |
+| 复制文件相对路径 | `Option+Shift+C` | `Alt+Shift+C` | 文件树，VS Code 和 macOS agy 在编辑区也可使用 |
 | 调整当前区域尺寸 | `Control+Option+H/J/K/L` | `Ctrl+Alt+H/J/K/L` | 编辑分屏和侧栏；Zed 也可调整终端 Dock |
 | 临时显示内联提示 | `Control+Option`（Antigravity IDE / VS Code）；`Cmd+Option`（Zed） | `Ctrl+Alt` | 按住显示，松开隐藏 |
 
@@ -206,9 +218,9 @@ Antigravity IDE 的 AI 快捷键会把编辑器选区加入输入框，可继续
 | `gi` | 跳到实现 | 从接口跳到实现类或实现方法 |
 | `gr` | 查找引用 | 查看使用该符号的位置 |
 
-IDE 通过 `nvim/lua/vsc/keymapVscode.lua` 和 vscode-neovim 加载。Zed 使用 `zed/keymap.jsonc`。这些键位优先于原来的 `gi`（回到上次插入位置）、`gs` 和 `gr…` 组合。重命名用 `Shift+F6`，代码操作用 `Alt+Enter`，大纲用 `Ctrl+Shift+B`。独立 Neovim 保留原键位。
+IDE 通过 `nvim/lua/vsc/keymapVscode.lua` 和 vscode-neovim 加载。Zed 使用 `zed/<平台>/keymap.jsonc`。这些键位优先于原来的 `gi`（回到上次插入位置）、`gs` 和 `gr…` 组合。重命名用 `Shift+F6`，代码操作用 `Alt+Enter`，大纲用 `Ctrl+Shift+B`。独立 Neovim 保留原键位。
 
-Zed 的 JS / TS `gs` 使用 `zed/tasks.jsonc` 中的 `Go to Source Definition` 任务。将任务合并到用户 `tasks.json`，并把 `zed/source-definition.cjs` 放在同一目录。任务读取磁盘文件，**有改动先按 `Space f s` 保存**。需要 `node` 和 `zed` 在 PATH 中。脚本优先使用 Zed 的 vtsls 或 typescript-language-server 附带的 `tsserver.js`，也可用环境变量 `ZED_TSSERVER_PATH` 指定完整路径。查询有多个结果时打开第一处，没有可用源码时可按 `gd`。
+Zed 的 JS / TS `gs` 使用 `zed/<平台>/tasks.jsonc` 中的 `Go to Source Definition` 任务。将任务合并到用户 `tasks.json`，并把 `zed/source-definition.cjs` 放在同一目录。任务读取磁盘文件，**有改动先按 `Space f s` 保存**。需要 `node` 和 `zed` 在 PATH 中。脚本优先使用 Zed 的 vtsls 或 typescript-language-server 附带的 `tsserver.js`，也可用环境变量 `ZED_TSSERVER_PATH` 指定完整路径。查询有多个结果时打开第一处，没有可用源码时可按 `gd`。
 
 ## 一、 VS Code / IDE 全局面板与界面快捷键 (`keyboards.jsonc`)
 
@@ -362,7 +374,7 @@ Zed、Antigravity IDE 和 VS Code 共用调用层级快捷键。将光标放在�
 
 ---
 
-## 三、 Zed 编辑器专属适配与对齐（`zed/settings.jsonc` 和 `zed/keymap.jsonc`）
+## 三、 Zed 编辑器专属适配与对齐（`zed/<平台>/settings.jsonc` 和 `zed/<平台>/keymap.jsonc`）
 
 Zed 使用内置 Vim 模式。本仓库尽量沿用 Antigravity IDE / Neovim 的快捷键习惯；文本对象的具体范围可能因编辑器实现而不同。
 
@@ -412,7 +424,7 @@ Antigravity IDE 的 Neovim 和 Zed 使用系统剪贴板。Vim 的 `y` / `d` / `
 
 ### 3. Zed 常用扩充文本对象
 
-在 `zed/keymap.jsonc` 中将 mini.ai 常用的 `a`、`q`、`b` 对象键绑定到 Zed 原生动作。Normal 模式先按 `d/c/y` 再输入 `i/a` 与对象键；Visual 模式直接输入 `i/a` 与对象键。无需安装 Neovim 插件。
+在 `zed/<平台>/keymap.jsonc` 中将 mini.ai 常用的 `a`、`q`、`b` 对象键绑定到 Zed 原生动作。Normal 模式先按 `d/c/y` 再输入 `i/a` 与对象键；Visual 模式直接输入 `i/a` 与对象键。无需安装 Neovim 插件。
 
 | 对象 | 只操作内部 | 包含外层 | Zed 原生动作 |
 | :-- | :-- | :-- | :-- |
@@ -426,11 +438,11 @@ Antigravity IDE 的 Neovim 和 Zed 使用系统剪贴板。Vim 的 `y` / `d` / `
 
 本次不扩展 `f`：Zed 原生 `if/af` 是函数定义/函数体对象，mini.ai 默认 `if/af` 是函数调用对象，两者不同。`in/an/il/al` 也未在 Zed 中映射。参考 [Zed Vim 文档](https://zed.dev/docs/vim) 与 [mini.ai 文档](https://github.com/nvim-mini/mini.ai/blob/main/doc/mini-ai.txt)。
 
-### 4. Git Graph 右键菜单 (`zed/tasks.jsonc`)
+### 4. Git Graph 右键菜单
 
 全局 `tasks.json` 中带 `"git-command"` 标签的任务会出现在 Git Graph 的提交或引用标签右键菜单中，默认在选中的仓库根目录运行。参考 [Zed Tasks 文档](https://zed.dev/docs/tasks#custom-git-commands)。
 
-- 将 `zed/tasks.jsonc` 复制为全局 `tasks.json`，并把 `zed/git-graph.cjs` 放在同一目录。已有全局任务时，合并 Git Graph 条目。Windows 使用 `%APPDATA%\Zed\`，macOS 使用 `~/.config/zed/`，Linux 使用 `${XDG_CONFIG_HOME:-$HOME/.config}/zed/`（Flatpak 优先读取 `FLATPAK_XDG_CONFIG_HOME`）。使用自定义配置目录时，可通过 `ZED_GIT_GRAPH_DIR` 指定脚本所在目录。
+- 将 `zed/<平台>/tasks.jsonc` 复制为全局 `tasks.json`，并把 `zed/git-graph.cjs` 放在同一目录。已有全局任务时，合并 Git Graph 条目。Windows 使用 `%APPDATA%\Zed\`，macOS 使用 `~/.config/zed/`，Linux 使用 `${XDG_CONFIG_HOME:-$HOME/.config}/zed/`（Flatpak 优先读取 `FLATPAK_XDG_CONFIG_HOME`）。使用自定义配置目录时，可通过 `ZED_GIT_GRAPH_DIR` 指定脚本所在目录。
 - 交互任务要求 Zed 终端的 PATH 中有 `node` 和 `git`。复制标题在 Windows 使用 `clip.exe`，macOS 使用 `pbcopy`，Linux 可使用 `wl-copy`、`xclip` 或 `xsel`。
 - `Create Tag…` 从 Zed 1.24.2 起使用原生弹窗。自定义任务的分支名、父提交、Reset 模式和确认信息在 Zed 内置终端输入。 [Zed 1.24.2 发布说明](https://zed.dev/releases/stable/1.24.2)
 
@@ -544,20 +556,20 @@ mini.ai 默认提供位置修饰符：`n` 表示 **next（下一组）**，`l` �
 
 ## 文件树快捷键（agyIDE / VS Code / Zed）
 
-以下按键在文件树获得焦点、且未输入文件名时生效。大写 `A` 表示 `Shift+A`。agyIDE 配置位于 `agy ide/keyboards.jsonc`，VS Code 配置位于 `vscode/keyboards.jsonc`，Zed 配置位于 `zed/keymap.jsonc`。
+以下按键在文件树获得焦点、且未输入文件名时生效。大写 `A` 表示 `Shift+A`。agyIDE 配置位于 `agy ide/<平台>/keyboards.jsonc`，VS Code 配置位于 `vscode/<平台>/keyboards.jsonc`，Zed 配置位于 `zed/<平台>/keymap.jsonc`。
 
 | 操作 | 快捷键 |
 | --- | --- |
-| 上下移动光标（VS Code / Zed） | `j` / `k` |
-| 折叠目录 / 跳到父级（VS Code / Zed） | `h` |
-| 展开目录 / 打开文件（VS Code / Zed） | `l` |
+| 上下移动光标（VS Code / Zed / macOS agy） | `j` / `k` |
+| 折叠目录 / 跳到父级（VS Code / Zed / macOS agy） | `h` |
+| 展开目录 / 打开文件（VS Code / Zed / macOS agy） | `l` |
 | 新建文件 | `a` |
 | 新建文件夹 | `A` |
 | 移到回收站 | `d` |
 | 完全删除 | `D`（`Shift+D`） |
 | 重命名文件或文件夹 | `r` |
 | 复制绝对路径 | macOS `Cmd+Shift+C` / Windows `Ctrl+Shift+C` |
-| 复制相对路径 | `Alt+Shift+C`（macOS 为 `Option+Shift+C`，VS Code 的编辑区也可用） |
+| 复制相对路径 | `Alt+Shift+C`（macOS 为 `Option+Shift+C`，VS Code 和 macOS agy 的编辑区也可用） |
 | 在系统文件管理器中显示 | `Alt+Shift+R` |
 | 用默认应用打开（仅 Zed） | `Alt+Shift+S` |
 | 返回中央编辑器（仅 Zed） | `Ctrl+L` |

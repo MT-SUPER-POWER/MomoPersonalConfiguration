@@ -9,6 +9,7 @@ import {
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { isDeepStrictEqual, parseArgs } from "node:util";
+import { editorDir, selectPlatform } from "./profiles/platform";
 
 const { positionals: targets, values } = parseArgs({
   args: Bun.argv.slice(2),
@@ -16,6 +17,7 @@ const { positionals: targets, values } = parseArgs({
   options: {
     apply: { type: "boolean" },
     sandbox: { type: "string" },
+    platform: { type: "string" },
     "skip-extensions": { type: "boolean" },
   },
 });
@@ -26,8 +28,10 @@ if (
   throw Error("bun --no-env-file sync.ts vscode zed [agy] [--apply]");
 }
 const root = import.meta.dir;
-const win = process.platform === "win32",
-  mac = process.platform === "darwin";
+const platform = selectPlatform(values);
+const mac = platform === "macos";
+const win = platform === "windows" && process.platform !== "linux";
+const simulated = mac !== (process.platform === "darwin");
 const home = homedir();
 const config = win
   ? process.env.APPDATA!
@@ -43,7 +47,8 @@ const jobs: string[][] = [];
 
 for (const app of new Set(targets)) {
   const isZed = app === "zed";
-  const base = join(root, app === "agy" ? "agy ide" : app);
+  const shared = editorDir(root, app);
+  const base = join(shared, platform);
   const dest = sandbox
     ? join(sandbox, app, ...(isZed ? [] : ["data", "User"]))
     : isZed
@@ -63,26 +68,27 @@ for (const app of new Set(targets)) {
     const raw = text(src);
     let incoming = parse(raw);
     const current = existsSync(target) ? parse(text(target)) : undefined;
-    if (mac && app === "agy" && name === "keybindings.json") {
-      incoming = incoming
-        .filter((item: { key: string }) => !item.key.includes("cmd"))
-        .concat(parse(text(join(root, "macos/agy-keyboards.jsonc"))));
+    // 着色器服务由机器单独安装，平台模板不覆盖本机的可执行文件路径。
+    if (isZed && name === "settings.json") {
+      const shader = "shader-language-server";
+      const binary = incoming.lsp?.[shader]?.binary;
+      const path = current?.lsp?.[shader]?.binary?.path;
+      if (binary && path && !binary.path) binary.path = path;
     }
-    if (name === "settings.json" && !isZed) {
-      const platform = process.platform;
-      if (!win) {
+    if (name === "settings.json" && !isZed && !simulated) {
+      if (process.platform === "linux") {
         delete incoming["vscode-neovim.neovimExecutablePaths.win32"];
         delete incoming["vscode-neovim.neovimInitVimPaths.win32"];
-        delete incoming["todo-tree.ripgrep.ripgrep"];
-        if (mac) incoming["terminal.integrated.defaultProfile.osx"] = "zsh";
+        delete incoming["terminal.integrated.defaultProfile.windows"];
       }
-      if (!win || !incoming["git.path"] || !existsSync(incoming["git.path"]))
+      if (incoming["git.path"] && !existsSync(incoming["git.path"]))
         delete incoming["git.path"];
       const nvim = Bun.which("nvim");
       if (nvim)
-        incoming["vscode-neovim.neovimExecutablePaths." + platform] = nvim;
+        incoming["vscode-neovim.neovimExecutablePaths." + process.platform] =
+          nvim;
       else console.warn("未在 PATH 找到 nvim，请检查 Neovim 路径。");
-      incoming["vscode-neovim.neovimInitVimPaths." + platform] = join(
+      incoming["vscode-neovim.neovimInitVimPaths." + process.platform] = join(
         root,
         "nvim/init.lua",
       );
@@ -119,14 +125,14 @@ for (const app of new Set(targets)) {
   }
 
   configFile(join(base, "settings.jsonc"), "settings.json");
-  const snippets = join(base, "snippets");
+  const snippets = join(shared, "snippets");
   for (const name of readdirSync(snippets))
     configFile(join(snippets, name), join("snippets", name));
   if (isZed) {
     configFile(join(base, "keymap.jsonc"), "keymap.json");
     configFile(join(base, "tasks.jsonc"), "tasks.json");
     for (const script of ["git-graph.cjs", "source-definition.cjs"])
-      queue(script, text(join(base, script)));
+      queue(script, text(join(shared, script)));
   } else {
     configFile(join(base, "keyboards.jsonc"), "keybindings.json");
     const args = [
@@ -134,6 +140,8 @@ for (const app of new Set(targets)) {
       join(root, "profiles/profiles.ts"),
       "restore",
       app,
+      "--platform",
+      platform,
     ];
     if (sandbox) args.push("--sandbox", sandbox);
     if (values["skip-extensions"]) args.push("--skip-extensions");
@@ -153,7 +161,7 @@ function restore(args: string[]) {
     windowsHide: true,
   }).success;
 }
-console.log("待更新文件", writes.size);
+console.log(platform, "待更新文件", writes.size);
 for (const file of writes.keys()) console.log(file);
 for (const args of jobs) if (!restore(args)) throw Error("Profile 预检失败");
 if (!values.apply) {

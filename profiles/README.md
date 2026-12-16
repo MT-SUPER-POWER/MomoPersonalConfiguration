@@ -1,8 +1,13 @@
 # Antigravity IDE 和 VS Code 的 Profile 迁移
 
-`agy.json` 和 `vscode.json` 各自保存默认档案的扩展清单，以及自建档案的名称、图标、扩展和共享设置。在命令面板运行 `Profiles: Switch Profile...` 可以手动切换。
+每个编辑器在自己的系统目录内保存 `profiles.json`，记录默认档案的扩展清单，以及自建档案的名称、图标、扩展和共享设置。导出与恢复自动选择当前系统。在编辑器命令面板运行 `Profiles: Switch Profile...` 可以手动切换。
 
-VS Code 有 21 个自建档案，Antigravity IDE 有 9 个。两份清单分别从本机导出。同名档案也独立维护，VS Code 中的 `Go (agy)` 和 `Flutter (agy)` 是此前迁入的本地档案。
+| 编辑器 | Windows | macOS |
+| --- | --- | --- |
+| VS Code | [Windows 清单](../vscode/windows/profiles.json) | [Mac 清单](../vscode/macos/profiles.json) |
+| Antigravity IDE | [Windows 清单](../agy%20ide/windows/profiles.json) | [Mac 清单](../agy%20ide/macos/profiles.json) |
+
+Windows 的 VS Code 有 21 个自建档案，Antigravity IDE 有 9 个。macOS 以各自的 Windows 清单为初始版本，去掉了 Remote WSL。首次在已有配置的 Mac 上使用时，建议先导出本机清单。之后两端互不覆盖。
 
 ## 一条命令恢复
 
@@ -18,7 +23,7 @@ bun --no-env-file sync.ts agy --apply
 ## 只恢复 Profile
 
 1. 安装 Bun 和要用的编辑器。确认终端能运行 `antigravity-ide --version` 或 `code --version`。按仓库的 Windows 或 macOS 说明先同步默认设置、键位和片段。
-2. 退出对应编辑器，在解压后的目录或仓库的 `profiles/` 下打开终端。项目目录有变动时，先在 `local/agy.json` 和 `local/vscode.json` 中替换旧路径前缀。例如把 `d:/Github/` 换成 `e:/Projects/` 或 `~/Projects/`。`~/` 随当前用户变化，`null` 表示默认档案。
+2. 退出对应编辑器，在解压后的目录或仓库的 `profiles/` 下打开终端。项目关联表在 `local/windows/` 或 `local/macos/` 下面的 `agy.json` 和 `vscode.json`。跨系统沿用项目关联时，先复制到目标系统目录，再把旧路径前缀替换成新路径，例如把 `d:/Github/` 换成 `~/Projects/`。`~/` 随当前用户变化，`null` 表示默认档案。
 3. 只运行需要的编辑器对应的命令。先预览，再加 `--apply` 恢复。
 
 ```sh
@@ -40,7 +45,7 @@ bun --no-env-file profiles.ts export agy
 bun --no-env-file profiles.ts export vscode
 ```
 
-换机时将整个 `profiles/` 文件夹私下打包带走。只克隆仓库也能恢复档案和市场扩展。项目路径和本地扩展存放在 Git 忽略的 `local/` 下。自制扩展需另存为 `local/<发布者>.<扩展名>.vsix`，例如 `local/local.markdown-theme-background.vsix`，导出命令不会重新打包它。
+换机时带上仓库和 Git 忽略的 `profiles/local/` 目录，或使用包含两者的私人迁移包。只克隆仓库也能恢复档案和市场扩展。自制扩展需另存为 `local/<发布者>.<扩展名>.vsix`，例如 `local/local.markdown-theme-background.vsix`，导出命令不会重新打包它。
 
 ## 恢复范围
 

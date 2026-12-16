@@ -12,7 +12,7 @@
   // 内联信息格式：带 Git 分支/提交图标，仅保留作者与相对时间
   "gitblame.inlineMessageFormat": " ${author.name}, ${time.ago}",
   // debug inline values
-  "debug.inlineValues": "off",
+  "debug.inlineValues": false,
   // 安全提示
   "security.promptForLocalFileProtocolHandling": false,
   // 文件面包屑
@@ -27,14 +27,10 @@
   "files.insertFinalNewline": true,
   // debug console 字体大小
   "debug.console.fontSize": 15,
-  // 单击文件时保留标签页。
-  "workbench.editor.enablePreview": false,
   // 文件管理器自动 reveal
   "explorer.autoReveal": true,
   // 文件管理器折叠文件夹
   "explorer.compactFolders": false,
-  // 关闭树状列表按键自动触发拼写搜索过滤，保证 Vim 导航键（j/k）正常移动
-  "workbench.list.automaticKeyboardNavigation": false,
   // 不会出现只有一个文件夹还强制折叠为一条的情况
   "markdown.preview.fontSize": 16,
   // ==========================================================
@@ -49,7 +45,7 @@
   // 终端吸顶效果
   "terminal.integrated.stickyScroll.enabled": false,
   // 终端默认Shell
-  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.defaultProfile.osx": "zsh",
   // 终端字体
   "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font', 'JetBrainsMono NF', 'JetBrains Mono', monospace",
   // ==========================================================
@@ -109,7 +105,7 @@
   // 隐藏未更改的区域
   "diffEditor.hideUnchangedRegions.enabled": true,
   // 忽略空白字符
-  "diffEditor.ignoreTrimWhitespace": true,
+  "diffEditor.ignoreTrimWhitespace": false,
   // 以并排视图显示 diff
   "diffEditor.renderSideBySide": true,
   // ==========================================================
@@ -121,6 +117,7 @@
   "workbench.startupEditor": "none",
   "workbench.tips.enabled": true,
   "workbench.iconTheme": "material-icon-theme",
+  "workbench.colorTheme": "SynthWave84",
   "workbench.tree.enableStickyScroll": true,
   "workbench.tree.indent": 10,
   // ==========================================================
@@ -163,12 +160,10 @@
     "terminal.integrated.lineHeight",
     "terminal.integrated.fontLigatures.enabled",
     "terminal.integrated.stickyScroll.enabled",
-    "terminal.integrated.defaultProfile.windows",
+    "terminal.integrated.defaultProfile.osx",
     "files.trimTrailingWhitespace",
     "files.insertFinalNewline",
     "extensions.experimental.affinity",
-    "vscode-neovim.useWSL",
-    "vscode-neovim.wslDistribution",
     "vscode-neovim.ctrlKeysForNormalMode",
     "github.copilot.nextEditSuggestions.enabled",
     "github.copilot.enable",
@@ -176,7 +171,6 @@
     "chat.mcp.autostart",
     "custom-ui-style.font.sansSerif",
     "custom-ui-style.stylesheet",
-    "todo-tree.ripgrep.ripgrep",
     "todo-tree.tree.flat",
     "todo-tree.highlights.enabled",
     "todo-tree.filtering.excludeGlobs",
@@ -207,8 +201,6 @@
   "extensions.experimental.affinity": {
     "asvetliakov.vscode-neovim": 1,
   },
-  "vscode-neovim.useWSL": false,
-  "vscode-neovim.wslDistribution": "Ubuntu-24.04",
   "vscode-neovim.ctrlKeysForNormalMode": [
     "b",
     "d",
@@ -248,15 +240,11 @@
     "w",
   ],
   // macOS 本机 Neovim 路径
-  // Windows 本机 Neovim 路径
-  "vscode-neovim.neovimExecutablePaths.win32": "D:\\Apps\\Dev\\nvim\\bin\\nvim.exe",
-  "vscode-neovim.neovimInitVimPaths.win32": "D:\\Github\\MomoPersonalConfiguration\\nvim\\init.lua",
+  "vscode-neovim.neovimExecutablePaths.darwin": "/opt/homebrew/bin/nvim",
+  "vscode-neovim.neovimInitVimPaths.darwin": "~/.config/nvim/init.lua",
   // ==========================================================
   //            自定义界面样式
   // ==========================================================
-  "custom-ui-style.webview.stylesheet": {
-    "html:has(> body > a#scroll-to-top), body:has(> a#scroll-to-top)": "background-color: var(--vscode-editor-background)",
-  },
   "custom-ui-style.stylesheet": {
     ".notification-toast": "box-shadow: none !important",
     ".quick-input-widget.show-file-icons": "box-shadow: none !important",
@@ -279,14 +267,9 @@
     ".monaco-editor .cursors-layer .cursor": "background-image: linear-gradient(135deg, #ffaffc 10%, #DA70D6 100%)",
     ".monaco-workbench .pane-composite-part>.title>.composite-bar-container, .monaco-workbench .pane-composite-part>.header-or-footer>.composite-bar-container": "display: flex; justify-content: center;",
   },
-  "workbench.colorCustomizations": {
-    "list.focusBackground": "#04395e",
-    "list.focusHighlightForeground": "#ffffff",
-  },
   // ==========================================================
   //            TODO 标记与高亮
   // ==========================================================
-  "todo-tree.ripgrep.ripgrep": "C:/ProgramData/chocolatey/bin/rg.exe",
   "todo-tree.tree.flat": true,
   "todo-tree.highlights.enabled": false,
   "todo-tree.filtering.excludeGlobs": [
@@ -388,20 +371,38 @@
     },
   ],
   // ==========================================================
+  //            颜色预览
+  // ==========================================================
+  // colorize 插件配置
+  "colorize.decoration_type": "dot",
+  "colorize.languages": ["dart"],
+  // ==========================================================
   //            Mermaid 图表预览
   // ==========================================================
   "mermaidViewer.previewAppearance": "matchVSCode",
   "mermaidViewer.useVSCodeTheme": false,
   "mermaidViewer.theme": "dark",
   // ==========================================================
-  //            C# 开发工具
+  //            C# 与移动端开发工具
   // ==========================================================
-  "csharp-dev-tools.semanticColors.theme": "off",
   // C# dev 默认主页
   "csharp-dev-tools.homepage.enabled": false,
+  // 关闭 C# Dev Kit 语义高亮主题，避免与自定义着色冲突
+  "csharp-dev-tools.semanticColors.theme": "off",
+  // Dart/Flutter 调试优先使用 Flutter DevTools
+  "dart.openDevTools": "flutter",
   // ==========================================================
   //            语言工具与格式化
   // ==========================================================
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "[vue]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
   "[jsonc]": {
     "editor.defaultFormatter": "vscode.json-language-features",
   },
@@ -411,7 +412,6 @@
   "[dockercompose]": {
     "editor.defaultFormatter": "ms-azuretools.vscode-containers",
   },
-  "dart.openDevTools": "never",
   "go.toolsManagement.autoUpdate": true,
   "editor.semanticTokenColorCustomizations": {
     "rules": {
@@ -456,20 +456,4 @@
       },
     ],
   },
-  "[markdown]": {
-    "diffEditor.ignoreTrimWhitespace": true,
-  },
-  "diffEditor.experimental.showMoves": true,
-  // 本机 VS Code 的 Copilot、格式化和 Git 设置
-  "github.copilot.enable": {
-    "markdown": true,
-  },
-  "chat.titleBar.openInAgentsWindow.enabled": false,
-  "workbench.experimental.modernUI": false,
-  "[html]": {
-    "editor.defaultFormatter": "vscode.html-language-features",
-  },
-  "editor.renderWhitespace": "all",
-  "git.path": "D:/Apps/Dev/Git/cmd/git.exe",
-  "editor.accessibilitySupport": "on",
 }
