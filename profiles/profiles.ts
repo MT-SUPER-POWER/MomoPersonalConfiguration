@@ -10,9 +10,16 @@ import {
 } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, isAbsolute, join, resolve } from "node:path";
-import { parseArgs } from "node:util";
+import { parseArgs, isDeepStrictEqual } from "node:util";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { editorDir, selectPlatform } from "./platform";
+import {
+  diffLayout,
+  isEditorRunning,
+  readLayout,
+  writeLayout,
+  type Layout,
+} from "./layout";
 
 const editors = {
   agy: ["Antigravity IDE", ".antigravity-ide", "antigravity-ide"],
@@ -81,6 +88,7 @@ type Profile = {
   icon?: string;
   share?: string[];
   settings?: Record<string, unknown>;
+  layout?: Layout;
   extensions: string[];
   disabled?: string[];
 };
@@ -125,10 +133,12 @@ function snapshot(p?: Native): Profile {
   const share = Object.keys(p?.useDefaultFlags ?? {})
     .filter((k) => p?.useDefaultFlags?.[k])
     .sort();
+  const layout = readLayout(dbFile);
   const profile: Profile = {
     name: p?.name ?? "Default",
     icon: p?.icon,
     share: p ? share : undefined,
+    ...(layout ? { layout } : {}),
     extensions: entries
       .map(
         (e) =>
@@ -178,7 +188,31 @@ if (action === "export") {
     const key = inHome ? "~/" + path.slice(prefix.length) : path;
     links[key] = names.get(id) ?? null;
   }
-  const result = { defaults: snapshot(), profiles: profiles.map(snapshot) };
+  const existing: { defaults?: Profile; profiles?: Profile[] } = existsSync(
+    catalog,
+  )
+    ? read(catalog)
+    : {};
+  const existingLayouts = new Map(
+    (existing.profiles ?? []).map((p) => [p.name, p.layout]),
+  );
+  const defaultsSnapshot = snapshot();
+  const defaultsLayout = defaultsSnapshot.layout ?? existing.defaults?.layout;
+  const defaults: Profile = {
+    ...defaultsSnapshot,
+    ...(defaultsLayout ? { layout: defaultsLayout } : {}),
+  };
+  const exportedProfiles = profiles.map((p) => {
+    const snap = snapshot(p);
+    const rawLayout = snap.layout ?? existingLayouts.get(snap.name);
+    if (rawLayout && !isDeepStrictEqual(rawLayout, defaults.layout)) {
+      snap.layout = rawLayout;
+    } else {
+      delete snap.layout;
+    }
+    return snap;
+  });
+  const result = { defaults, profiles: exportedProfiles };
   save(privateFile, links);
   save(catalog, result);
   console.log(
@@ -254,19 +288,44 @@ if (action === "export") {
       const key = spec.split("@")[0];
       return !installed.has(key) && !p.disabled?.includes(key);
     });
-    console.log(p.name, "+" + pending.length, "extensions");
-    return { p, id, pending, manifest };
+    const effectiveLayout =
+      p === plan.defaults
+        ? plan.defaults.layout
+        : (p.layout ?? plan.defaults.layout);
+    const dbFile = id
+      ? join(user, "profiles", id, "globalStorage/state.vscdb")
+      : join(user, "globalStorage/state.vscdb");
+    const layoutChanges = effectiveLayout
+      ? diffLayout(dbFile, effectiveLayout)
+      : [];
+    console.log(
+      p.name,
+      "+" + pending.length,
+      "extensions" +
+        (layoutChanges.length ? `, +${layoutChanges.length} layout keys` : ""),
+    );
+    return { p, id, pending, manifest, dbFile, effectiveLayout, layoutChanges };
   });
+  const layoutTargets = jobs.filter((j) => j.layoutChanges.length > 0);
   console.log(
     app,
     data,
     "+" + additions.length,
     "Profiles, +" + linked,
-    "workspace links",
+    "workspace links,",
+    layoutTargets.length,
+    "layout updates",
   );
   if (!values.apply) {
     console.log("预览完成。加 --apply 才会写入配置和安装扩展。");
     process.exit(0);
+  }
+  if (
+    !sandbox &&
+    (additions.length || linked || layoutTargets.length) &&
+    isEditorRunning(editor)
+  ) {
+    throw Error(`${app} 正在运行，请先完全退出后再同步 Profile 与界面布局。`);
   }
   if (additions.length || linked) {
     if (existsSync(storageFile))
@@ -286,6 +345,26 @@ if (action === "export") {
       workspaces: associations,
     };
     save(storageFile, storage);
+  }
+  if (layoutTargets.length) {
+    const backupRoot = join(
+      sandbox || home,
+      ".config-backups",
+      "momo-profiles-" + Date.now(),
+      editor,
+    );
+    let backedUp = false;
+    for (const { id, dbFile, effectiveLayout } of layoutTargets) {
+      const existed = existsSync(dbFile);
+      const backupFile = join(
+        backupRoot,
+        id ? join("profiles", id) : "default",
+        "state.vscdb",
+      );
+      writeLayout(dbFile, effectiveLayout!, existed ? backupFile : undefined);
+      if (existed) backedUp = true;
+    }
+    if (backedUp) console.log("旧界面布局已备份到", backupRoot);
   }
   if (values["skip-extensions"]) process.exit(0);
   // 由各自的编辑器下载目标平台的扩展，并生成本机安装路径。

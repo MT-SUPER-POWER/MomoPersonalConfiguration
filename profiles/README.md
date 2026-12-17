@@ -1,6 +1,6 @@
 # Antigravity IDE 和 VS Code 的 Profile 迁移
 
-每个编辑器在自己的系统目录内保存 `profiles.json`，记录默认档案的扩展清单，以及自建档案的名称、图标、扩展和共享设置。导出与恢复自动选择当前系统。在编辑器命令面板运行 `Profiles: Switch Profile...` 可以手动切换。
+每个编辑器在自己的系统目录内保存 `profiles.json`，记录默认档案的扩展清单与界面布局，以及自建档案的名称、图标、扩展、独立布局和共享设置。导出与恢复自动选择当前系统。在编辑器命令面板运行 `Profiles: Switch Profile...` 可以手动切换。
 
 | 编辑器 | Windows | macOS |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ bun --no-env-file profiles.ts restore vscode
 bun --no-env-file profiles.ts restore vscode --apply
 ```
 
-脚本在编辑器的 `User/globalStorage/storage.json` 旁备份原文件，再添加缺失的档案和关联。已有同名档案保留自己的设置和继承关系，已有项目关联优先。脚本会为默认和自建档案补装缺失扩展，不卸载、不覆盖已安装的版本。扩展市场不可用时可重跑。
+脚本在编辑器的 `User/globalStorage/storage.json` 旁备份原文件，再添加缺失的档案和关联；若目标档案存在 `layout`（或继承自 `defaults.layout`），还会将界面布局白名单键写入对应档案的 `state.vscdb`，并在修改前把原库备份到 `~/.config-backups/momo-profiles-<时间>/`。为防止运行中的编辑器内存覆盖 `storage.json` 和 `state.vscdb`，`--apply` 写入前会检查目标编辑器是否仍在运行，请先彻底退出对应编辑器。已有同名档案保留自己的设置和继承关系，已有项目关联优先。脚本会为默认和自建档案补装缺失扩展，不卸载、不覆盖已安装的版本。扩展市场不可用时可重跑。
 
 ## 更新备份
 
@@ -50,6 +50,7 @@ bun --no-env-file profiles.ts export vscode
 ## 恢复范围
 
 - `share` 中的资源沿用默认档案。独立设置只导出脚本允许的主题和界面偏好。默认配置沿用仓库原有存档。
+- **界面布局（`layout`）**：仅导出并恢复 `state.vscdb` 中的纯界面布局白名单键，包括左右侧栏与底栏视图归属（`views.customizations`，含 `Outline` 等自定义辅助栏容器及其 `.state.hidden`）、各栏图标顺序与固定状态（`workbench.activity.pinnedViewlets2`、`workbench.auxiliarybar.pinnedPanels`、`workbench.auxiliaryactivity.pinnedViewlets2`、`workbench.panel.pinnedPanels`）、Explorer/SCM/Debug 子视图显隐、状态栏隐藏项，以及侧栏/辅助栏/底栏默认尺寸与对齐。自建档案未单独定义 `layout` 时自动继承 `defaults.layout`。
 - 扩展按 ID 从对应编辑器的市场安装，原先固定版本的扩展带 `@版本`。`disabled` 中的扩展跳过安装，已安装或内置扩展的禁用状态需在目标机确认。
 - 不复制账号、密码、数据库连接、模型配置、工作区信任、缓存或扩展运行数据。仅迁移本地文件夹与工作区的关联。
-- 已在 Windows 的两个编辑器上验证档案注册和本地 VSIX 安装。macOS 未实机验证。
+- 已在 Windows 的两个编辑器上验证档案注册和本地 VSIX 安装；界面布局读写与沙盒端到端同步已通过自动化测试验证，VS Code 实机多档案布局效果待退出后实机启动确认。
