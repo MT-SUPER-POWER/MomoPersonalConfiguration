@@ -473,5 +473,5 @@
   },
   "editor.renderWhitespace": "all",
   "git.path": "D:/Apps/Dev/Git/cmd/git.exe",
-  "editor.accessibilitySupport": "on",
+  "editor.accessibilitySupport": "auto",
 }
