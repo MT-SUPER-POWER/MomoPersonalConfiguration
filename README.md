@@ -200,7 +200,7 @@ Antigravity IDE 的 AI 快捷键会把编辑器选区加入输入框，可继续
 | 操作 | macOS（iTerm2 + zsh） | Windows（PowerShell 7） |
 | --- | --- | --- |
 | 光标在行尾时接受整条灰字建议 | `→` | `→` |
-| Shell 常规补全 | `Tab` | `Tab` |
+| 查找、补全文件路径和命令参数 | `Tab` | `Tab` |
 | 接受灰字里的下一个词 | `Option+→` | `Alt+→` |
 | 向左删除一个词 | `Option+Backspace` | `Ctrl+Backspace` |
 | 按词向左 / 向右移动光标 | `Cmd+←` / `Cmd+→` | `Ctrl+←` / `Ctrl+→` |

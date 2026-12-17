@@ -27,6 +27,8 @@ eval "$(/opt/homebrew/bin/starship init zsh)"
 source "$HOME/Documents/Github/MomoPersonalConfiguration/terminal/macos/zsh-keybindings.zsh"
 ```
 
+`Tab` 使用 zsh 的文件、路径和命令参数补全。加载 fzf 后，可在路径末尾输入 `**` 再按 `Tab` 打开模糊搜索。整条灰字建议用行尾的 `→` 接收。 [fzf Shell 集成](https://github.com/junegunn/fzf#fuzzy-completion-for-bash-and-zsh)
+
 在 iTerm2 的 **Settings → Keys → Key Bindings → Presets → Import** 导入 [`iterm2-keybindings.itermkeymap`](macos/iterm2-keybindings.itermkeymap)。如果已有自定义按键，可在 **Settings → Profiles → 使用中的 Profile → Keys → Key Bindings** 按下表逐项合并。Profile 里的同键绑定优先于全局设置。 [iTerm2 全局按键设置](https://iterm2.com/documentation-preferences-keys.html)
 
 | iTerm2 快捷键 | 动作 | 输入值 |
