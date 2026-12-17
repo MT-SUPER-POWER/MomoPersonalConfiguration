@@ -2,7 +2,7 @@
 
 macOS 使用 zsh 和 iTerm2，Windows 使用 PowerShell 7 和 PSReadLine。逐词补全、删除和光标移动见[根目录快捷键表](../README.md#终端命令行与历史建议)。
 
-两端共用 [`starship/starship.toml`](starship/starship.toml)。主题原样归档自 `C:\Users\shuhe\.config\starship.toml`，使用两行布局和 `MT` 输入提示符。终端需选择支持配置图标的字体，例如 JetBrainsMono Nerd Font。
+两端共用 [`starship/starship.toml`](starship/starship.toml)。主题原样归档自 `C:\Users\shuhe\.config\starship.toml`，使用两行布局和 `MT` 输入提示符。图标需要[终端图标字体](../assets/README.md#终端图标字体)。Codex Desktop 内置终端的字体设置见 [Harness 配置中心](../harness/README.md#codex-desktop)。
 
 ## macOS
 

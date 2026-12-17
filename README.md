@@ -5,7 +5,8 @@
 - **核心编辑器**：Antigravity IDE (基于 VS Code 架构)
 - **Vim 驱动**：[vscode-neovim](https://github.com/vscode-neovim/vscode-neovim) (由本地真实 Neovim 实例驱动)
 - **配置入口**：[macOS](macos/README.md) · [Windows](windows/README.md) · [Profile 换机迁移](profiles/README.md) · [快捷键速查](#快捷键速查表)
-- **Starship**：如果你使用我写的这个 Starship，请你预备下载好 `Jetbrain Nerd Font` 作为文字的 fallback 兜底，不然的话可能会出现很多的图标问题
+- **AI 工具**：[Harness 配置中心](harness/README.md) 收录 Codex Desktop 的 Windows 深色主题和终端字体设置。
+- **Starship**：先安装[仓库附带的 JetBrainsMono Nerd Font Mono](assets/README.md#终端图标字体)，再为各个终端选择字体，才能显示图标。
 
 ## 换机同步
 
@@ -38,6 +39,8 @@ MomoPersonalConfiguration/
 ├── macos/                 # macOS 配置入口和本机路径
 ├── windows/               # Windows 配置入口和本机路径
 ├── profiles/              # Profile 迁移脚本和私有项目关联表
+├── assets/                # 字体与许可文件
+├── harness/               # AI 工具的个人配置与维护说明
 ├── agy ide/               # Antigravity IDE
 │   ├── windows/           # settings.jsonc、keyboards.jsonc、profiles.json
 │   ├── macos/             # 与 Windows 文件同名，各自维护
