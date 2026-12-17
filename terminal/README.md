@@ -10,10 +10,11 @@ macOS 使用 zsh 和 iTerm2，Windows 使用 PowerShell 7 和 PSReadLine。逐�
 
 将 [`starship/starship.toml`](starship/starship.toml) 复制到 `~/.config/starship.toml`。已有主题时，先备份再覆盖。
 
-安装 Starship 后，在 `~/.zshrc` 中停用 Powerlevel10k instant prompt、`ZSH_THEME` 中的 Powerlevel10k 主题和 `.p10k.zsh` 的加载，保留现有的 Oh My Zsh 插件及其他设置。在 `~/.zshrc` 加入以下两行。
+安装 Starship 后，在 `~/.zshrc` 中停用 Powerlevel10k instant prompt、`ZSH_THEME` 中的 Powerlevel10k 主题和 `.p10k.zsh` 的加载，保留现有的 Oh My Zsh 插件及其他设置。在 `~/.zshrc` 加入以下三行（`STARSHIP_LOG="error"` 用于隐藏命令超时等 `[WARN]` 提示）。
 
 ```zsh
 export STARSHIP_CONFIG="$HOME/.config/starship.toml"
+export STARSHIP_LOG="error"
 eval "$(/opt/homebrew/bin/starship init zsh)"
 ```
 
@@ -50,7 +51,7 @@ source "$HOME/Documents/Github/MomoPersonalConfiguration/terminal/macos/zsh-keyb
 . 'D:\Github\MomoPersonalConfiguration\terminal\windows\init.ps1'
 ```
 
-[`windows/init.ps1`](windows/init.ps1) 从仓库加载 Starship 主题，并配置已加载的 PSReadLine 2.2 或更新版本。把这一行放在 Profile 现有的 PSReadLine 设置之后，zoxide、别名等仍由原 Profile 管理。打开新的 PowerShell 会话生效。 [PSReadLine 历史建议](https://learn.microsoft.com/en-us/powershell/scripting/learn/shell/using-predictors)
+[`windows/init.ps1`](windows/init.ps1) 从仓库加载 Starship 主题（同时设置 `STARSHIP_LOG=error` 隐藏 `[WARN]` 提示），并配置已加载的 PSReadLine 2.2 或更新版本。把这一行放在 Profile 现有的 PSReadLine 设置之后，zoxide、别名等仍由原 Profile 管理。打开新的 PowerShell 会话生效。 [PSReadLine 历史建议](https://learn.microsoft.com/en-us/powershell/scripting/learn/shell/using-predictors)
 
 只想加载快捷键时，可以点加载 [`windows/psreadline.ps1`](windows/psreadline.ps1)。如果沿用本机 Starship 初始化方式，可将仓库的主题复制到 `$HOME\.config\starship.toml`，覆盖前先备份，并确认 `$env:STARSHIP_CONFIG` 未指向其他文件。
 
