@@ -5,6 +5,7 @@ else
   bindkey '^I' expand-or-complete
 fi
 
+bindkey $'\e[1;3D' emacs-backward-word
 bindkey $'\e[1;3C' emacs-forward-word
 bindkey $'\e\x7f' backward-kill-word
 bindkey $'\e[1;9D' .backward-word

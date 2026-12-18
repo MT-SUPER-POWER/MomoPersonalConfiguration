@@ -34,6 +34,7 @@ source "$HOME/Documents/Github/MomoPersonalConfiguration/terminal/macos/zsh-keyb
 
 | iTerm2 快捷键 | 动作 | 输入值 |
 | --- | --- | --- |
+| `Option+←` | Send Hex Code | `0x1b 0x5b 0x31 0x3b 0x33 0x44` |
 | `Option+→` | Send Hex Code | `0x1b 0x5b 0x31 0x3b 0x33 0x43` |
 | `Option+Backspace`（Mac 键盘上的 `⌫`） | Send Hex Code | `0x1b 0x7f` |
 | `Cmd+←` | Send Hex Code | `0x1b 0x5b 0x31 0x3b 0x39 0x44` |

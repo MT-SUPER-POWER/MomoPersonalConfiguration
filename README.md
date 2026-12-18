@@ -202,9 +202,10 @@ Antigravity IDE 的 AI 快捷键会把编辑器选区加入输入框，可继续
 | --- | --- | --- |
 | 光标在行尾时接受整条灰字建议 | `→` | `→` |
 | 查找、补全文件路径和命令参数 | `Tab` | `Tab` |
+| 在已输入的文字中按词向左 / 向右移动 | `Option+←` / `Option+→` | `Ctrl+←` / `Ctrl+→` |
 | 接受灰字里的下一个词 | `Option+→` | `Alt+→` |
 | 向左删除一个词 | `Option+Backspace` | `Ctrl+Backspace` |
-| 按词向左 / 向右移动光标 | `Cmd+←` / `Cmd+→` | `Ctrl+←` / `Ctrl+→` |
+| 仅按词移动，行尾不接收灰字 | `Cmd+←` / `Cmd+→` | `Ctrl+←` / `Ctrl+→` |
 
 例如历史里有 `flutter emulators`，输入 `flut` 后用逐词补全键先补到 `flutter`，再按一次补上 `emulators`。灰字建议不会随逐词移动键一并填入。
 
