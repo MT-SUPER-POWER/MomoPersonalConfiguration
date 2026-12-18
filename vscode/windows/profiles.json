@@ -358,14 +358,13 @@
         "asvetliakov.vscode-neovim",
         "fill-labs.dependi",
         "golang.go",
-        "hablof.makefile-buttons",
+        "gruntfuggly.todo-tree",
         "neophack.git-graph-rs",
         "oderwat.indent-rainbow",
         "onlyutkarsh.mermaid-diagram-lens",
         "pkief.material-icon-theme",
-        "robbowen.synthwave-vscode",
-        "sankethdev.vscode-proto",
         "subframe7536.custom-ui-style",
+        "wayou.vscode-todo-highlight",
         "xiaoxin-technology.goctl"
       ]
     },
