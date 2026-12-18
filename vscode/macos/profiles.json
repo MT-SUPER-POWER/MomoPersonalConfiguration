@@ -353,16 +353,308 @@
       "name": "Go",
       "icon": "vm",
       "share": ["keybindings", "settings", "snippets", "tasks"],
+      "layout": {
+        "views.customizations": {
+          "viewContainerLocations": {
+            "workbench.views.service.auxiliarybar.7b30d186-d042-4aa7-86b7-c7e754af03aa": 2,
+            "workbench.view.extension.test": 2,
+            "workbench.view.extension.todo-tree-container": 2,
+            "workbench.views.service.auxiliarybar.dd40c614-89a5-4219-bbce-746f5a006b92": 2
+          },
+          "viewLocations": {
+            "outline": "workbench.views.service.auxiliarybar.7b30d186-d042-4aa7-86b7-c7e754af03aa",
+            "go.package.outline": "workbench.views.service.auxiliarybar.dd40c614-89a5-4219-bbce-746f5a006b92"
+          },
+          "viewContainerBadgeEnablementStates": {}
+        },
+        "workbench.activity.pinnedViewlets2": [
+          {
+            "id": "workbench.view.explorer",
+            "pinned": true,
+            "visible": false,
+            "order": 0
+          },
+          {
+            "id": "workbench.view.search",
+            "pinned": true,
+            "visible": false,
+            "order": 1
+          },
+          {
+            "id": "workbench.view.scm",
+            "pinned": true,
+            "visible": false,
+            "order": 2
+          },
+          {
+            "id": "workbench.view.debug",
+            "pinned": true,
+            "visible": false,
+            "order": 3
+          },
+          {
+            "id": "workbench.view.remote",
+            "pinned": true,
+            "visible": false,
+            "order": 4
+          },
+          {
+            "id": "workbench.view.extensions",
+            "pinned": true,
+            "visible": false,
+            "order": 4
+          },
+          {
+            "id": "workbench.view.voiceTranscriptsContainer",
+            "pinned": true,
+            "visible": false,
+            "order": 10
+          },
+          {
+            "id": "workbench.view.extension.references-view",
+            "pinned": true,
+            "visible": false,
+            "order": 9
+          },
+          {
+            "id": "workbench.view.extension.copilot-chat",
+            "pinned": true,
+            "visible": false,
+            "order": 7
+          },
+          {
+            "id": "workbench.view.extension.context-inspector",
+            "pinned": true,
+            "visible": false,
+            "order": 8
+          },
+          {
+            "id": "workbench.view.sync",
+            "pinned": true,
+            "visible": false
+          },
+          {
+            "id": "workbench.view.editSessions",
+            "pinned": true,
+            "visible": false
+          }
+        ],
+        "workbench.auxiliarybar.pinnedPanels": [
+          {
+            "id": "workbench.panel.chat",
+            "pinned": true,
+            "visible": false,
+            "order": 1
+          },
+          {
+            "id": "workbench.view.extension.todo-tree-container",
+            "pinned": true,
+            "visible": false,
+            "order": 10
+          },
+          {
+            "id": "workbench.views.service.auxiliarybar.7b30d186-d042-4aa7-86b7-c7e754af03aa",
+            "pinned": true,
+            "visible": false
+          },
+          {
+            "id": "workbench.views.service.auxiliarybar.dd40c614-89a5-4219-bbce-746f5a006b92",
+            "pinned": true,
+            "visible": false
+          },
+          {
+            "id": "workbench.view.extension.test",
+            "pinned": true,
+            "visible": false,
+            "order": 6
+          }
+        ],
+        "workbench.auxiliaryBar.size": "348",
+        "workbench.explorer.views.state.hidden": [
+          {
+            "id": "workbench.explorer.openEditorsView",
+            "isHidden": true
+          },
+          {
+            "id": "workbench.explorer.fileView",
+            "isHidden": false
+          },
+          {
+            "id": "timeline",
+            "isHidden": false
+          },
+          {
+            "id": "outline",
+            "isHidden": false
+          },
+          {
+            "id": "npm",
+            "isHidden": true
+          },
+          {
+            "id": "rustDependencies",
+            "isHidden": false
+          },
+          {
+            "id": "x18n.currentFile",
+            "isHidden": false
+          },
+          {
+            "id": "x18n.progress",
+            "isHidden": false
+          },
+          {
+            "id": "x18n.keys",
+            "isHidden": false
+          },
+          {
+            "id": "x18n.usageReport",
+            "isHidden": false
+          },
+          {
+            "id": "x18n.reviews",
+            "isHidden": false
+          },
+          {
+            "id": "todo-tree-view",
+            "isHidden": false
+          },
+          {
+            "id": "vscode-containers.views.containers",
+            "isHidden": false
+          },
+          {
+            "id": "vscode-containers.views.images",
+            "isHidden": false
+          },
+          {
+            "id": "vscode-containers.views.registries",
+            "isHidden": false
+          },
+          {
+            "id": "vscode-containers.views.networks",
+            "isHidden": false
+          },
+          {
+            "id": "vscode-containers.views.volumes",
+            "isHidden": false
+          },
+          {
+            "id": "vscode-containers.views.dockerContexts",
+            "isHidden": false
+          },
+          {
+            "id": "vscode-containers.views.help",
+            "isHidden": false
+          },
+          {
+            "id": "rustSyntaxTree",
+            "isHidden": false
+          },
+          {
+            "id": "prettyTsErrors.sidePanel",
+            "isHidden": false
+          },
+          {
+            "id": "go.explorer",
+            "isHidden": false
+          },
+          {
+            "id": "go.package.outline",
+            "isHidden": false
+          }
+        ],
+        "workbench.panel.alignment": "center",
+        "workbench.panel.pinnedPanels": [
+          {
+            "id": "workbench.panel.markers",
+            "pinned": true,
+            "visible": false,
+            "order": 0
+          },
+          {
+            "id": "workbench.panel.output",
+            "pinned": true,
+            "visible": false,
+            "order": 1
+          },
+          {
+            "id": "workbench.panel.sessionPortsContainer",
+            "pinned": true,
+            "visible": false,
+            "order": 6
+          },
+          {
+            "id": "terminal",
+            "pinned": true,
+            "visible": false,
+            "order": 3
+          },
+          {
+            "id": "workbench.panel.testResults",
+            "pinned": true,
+            "visible": false,
+            "order": 3
+          },
+          {
+            "id": "~remote.forwardedPortsContainer",
+            "pinned": true,
+            "visible": false,
+            "order": 5
+          },
+          {
+            "id": "refactorPreview",
+            "pinned": true,
+            "visible": false
+          },
+          {
+            "id": "workbench.panel.repl",
+            "pinned": true,
+            "visible": false,
+            "order": 2
+          }
+        ],
+        "workbench.panel.size": "349",
+        "workbench.scm.views.state.hidden": [
+          {
+            "id": "workbench.scm.repositories",
+            "isHidden": true
+          },
+          {
+            "id": "workbench.scm",
+            "isHidden": false
+          },
+          {
+            "id": "workbench.scm.history",
+            "isHidden": false
+          }
+        ],
+        "workbench.sideBar.size": "338",
+        "workbench.views.service.auxiliarybar.7b30d186-d042-4aa7-86b7-c7e754af03aa.state.hidden": [
+          {
+            "id": "outline",
+            "isHidden": false
+          }
+        ],
+        "workbench.views.service.auxiliarybar.dd40c614-89a5-4219-bbce-746f5a006b92.state.hidden": [
+          {
+            "id": "go.package.outline",
+            "isHidden": false
+          }
+        ]
+      },
       "extensions": [
         "asvetliakov.vscode-neovim",
         "fill-labs.dependi",
         "golang.go",
         "gruntfuggly.todo-tree",
+        "lkqm.gitblame-annotations",
         "neophack.git-graph-rs",
         "oderwat.indent-rainbow",
         "onlyutkarsh.mermaid-diagram-lens",
         "pkief.material-icon-theme",
         "subframe7536.custom-ui-style",
+        "waderyan.gitblame",
         "wayou.vscode-todo-highlight",
         "xiaoxin-technology.goctl"
       ]
