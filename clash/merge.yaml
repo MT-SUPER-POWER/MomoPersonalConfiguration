@@ -1,0 +1,47 @@
+# Clash Verge Rev · 全局扩展覆写配置
+profile:
+  store-selected: true
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+
+  # 解析 DoH 服务器自身的域名。
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+
+  # 默认上游。script.js 同时将这组地址用于 geosite:cn。
+  # 保留订阅的 fallback、proxy-server-nameserver 与专属 nameserver-policy。
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+
+  # 这些域名返回真实 IP，其他域名继续使用 Fake-IP。
+  fake-ip-filter:
+    # QQ、微信（含 localhost.ptlogin2.qq.com）
+    - "+.qq.com"
+    - "+.wechat.com"
+    - "+.weixin.com"
+
+    # Atlassian、Jira、Bitbucket
+    - "+.atlassian.net"
+    - "+.atlassian.com"
+    - "+.jira.com"
+    - "+.bitbucket.org"
+
+    # 局域网、时间同步与系统连通性检测
+    - "*.lan"
+    - "*.local"
+    - "*.arpa"
+    - "time.*.com"
+    - "time.*.gov"
+    - "time.*.apple.com"
+    - "ntp.*.com"
+    - "*.ntp.org.cn"
+    - "pool.ntp.org"
+    - "*.msftncsi.com"
+    - "www.msftconnecttest.com"
+    - "*.msftconnecttest.com"
+    - "+.market.xiaomi.com"

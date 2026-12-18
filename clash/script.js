@@ -6,10 +6,28 @@
  * 2. 严格剔除受限地区（香港 HK、澳门 MO、台湾 TW、新加坡 SG、大陆 CN、俄罗斯 RU、伊朗、朝鲜等易被风控或报 403 / Location unsupported 的区域）
  * 3. 优先测速「美 / 日 / 英 / 欧」节点，订阅更新时重新筛选
  * 4. AI 出口不可用时拒绝连接，防止回落到通用分流
- * 5. 补充 DNS fake-ip-filter，防止特定域名（如 Atlassian / Jira）及系统服务被 Fake-IP 拦截
+ * 5. 复用 merge.yaml 的 DNS 上游，保留订阅专属解析策略
  */
 
 function main(config, profileName) {
+  configureDnsPolicy(config);
+  configureAiProxyGroups(config);
+  configureAiRules(config);
+  return config;
+}
+
+function configureDnsPolicy(config) {
+  const dns = config.dns;
+  if (!Array.isArray(dns?.nameserver) || !dns.nameserver.length) return;
+
+  // Merge 会整体替换 nameserver-policy，故在这里仅更新国内域名这一项。
+  dns["nameserver-policy"] = {
+    ...dns["nameserver-policy"],
+    "geosite:cn": [...dns.nameserver],
+  };
+}
+
+function configureAiProxyGroups(config) {
   // 1. 判断是否为机场提示、公告、测试等无效节点
   function isInvalidProxy(name) {
     if (!name) return true;
@@ -120,7 +138,9 @@ function main(config, profileName) {
   // 插入到最顶端
   config["proxy-groups"].unshift(aiAutoPrime);
   config["proxy-groups"].unshift(aiSelectGroup);
+}
 
+function configureAiRules(config) {
   // 5. 注入 AI 分流规则（置顶优先命中）
   const aiRules = [
     // --- AI 核心依赖与安全验证（极重要：防止被识别为香港等非支持地区） ---
@@ -199,50 +219,4 @@ function main(config, profileName) {
     (rule) => !rule.includes("🤖 AI 平台") && !rejectRules.has(rule),
   );
   config.rules.unshift(...rulePairs.flat());
-
-  // 6. 配置 DNS 与 fake-ip-filter（防止 Atlassian 等开发工具及基础网络服务被 Fake-IP 拦截）
-  if (!config.dns) {
-    config.dns = {};
-  }
-
-  const defaultFakeIpFilter = [
-    // Atlassian / Jira 相关域名（避免因 Fake-IP 拦截导致客户端/CLI/API 请求异常）
-    "jurnal.atlassian.net",
-    "+.atlassian.net",
-    "*.atlassian.net",
-    "+.atlassian.com",
-    "*.atlassian.com",
-    "+.jira.com",
-    "*.jira.com",
-    "+.bitbucket.org",
-    "*.bitbucket.org",
-
-    // 基础局域网、系统与 NTP 检测服务
-    "*.lan",
-    "*.local",
-    "*.arpa",
-    "time.*.com",
-    "time.*.gov",
-    "time.*.apple.com",
-    "ntp.*.com",
-    "*.ntp.org.cn",
-    "pool.ntp.org",
-    "localhost.ptlogin2.qq.com",
-    "*.msftncsi.com",
-    "www.msftconnecttest.com",
-    "*.msftconnecttest.com",
-    "+.market.xiaomi.com",
-  ];
-
-  if (!Array.isArray(config.dns["fake-ip-filter"])) {
-    config.dns["fake-ip-filter"] = [];
-  }
-
-  for (const item of defaultFakeIpFilter) {
-    if (!config.dns["fake-ip-filter"].includes(item)) {
-      config.dns["fake-ip-filter"].push(item);
-    }
-  }
-
-  return config;
 }

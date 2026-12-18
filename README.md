@@ -71,9 +71,10 @@ MomoPersonalConfiguration/
 │   ├── snippets/          # 两端共用
 │   ├── source-definition.cjs # JS / TS 源码跳转
 │   └── git-graph.cjs      # Git Graph 任务的跨平台终端交互
-├── clash/                 # Clash Verge Rev 订阅扩展脚本
-│   ├── README.md          # AI 分流与区域优选说明
-│   └── script.js          # 自动过滤受限节点并优选美/日/英的核心脚本
+├── clash/                 # Clash Verge Rev 全局扩展
+│   ├── README.md          # DNS、AI 分流与同步说明
+│   ├── merge.yaml         # DNS 上游与 Fake-IP 过滤名单
+│   └── script.js          # 国内 DNS 策略合并、AI 节点优选与分流
 ```
 
 ---
@@ -82,7 +83,7 @@ MomoPersonalConfiguration/
 
 Typora 两套 Claude 风格主题的来源与同步方式见 [Typora 主题说明](typora/README.md)。
 
-Clash Verge Rev 的 AI 自动分流与区域优选脚本见 [Clash 配置说明](clash/README.md)。
+Clash Verge Rev 的国内 DNS、AI 分流与全局扩展安装步骤见 [Clash 配置说明](clash/README.md)。
 
 两端共用 Neovim、Starship 主题和各编辑器的代码片段。平台设置、快捷键、IDE 档案和 Zed 任务都用完整文件，方便直接比较。修改某一端不会改写另一端。
 

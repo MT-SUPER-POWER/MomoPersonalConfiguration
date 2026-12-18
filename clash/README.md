@@ -1,6 +1,19 @@
-# Clash Verge Rev 扩展脚本配置 (AI 智能分流与区域优选)
+# Clash Verge Rev 全局扩展
 
-本目录归档用于 **Clash Verge Rev** 的订阅扩展脚本 (`script.js`)，实现日常流量与 AI 开发环境（ChatGPT、Claude、Google Gemini、Antigravity 反重力等）的全自动智能分流。
+在「订阅」页同时使用下列两张全局扩展卡片。更换 DNS 或增减需要真实 IP 的域名时，只需更新 YAML。
+
+| 文件 | 卡片 | 职责 |
+| --- | --- | --- |
+| [merge.yaml](merge.yaml) | 全局扩展覆写配置 | 保存节点选择，配置 DNS 上游、IPv6 解析和 Fake-IP 过滤名单 |
+| [script.js](script.js) | 全局扩展脚本 | 合并国内 DNS 策略，按订阅节点生成 AI 策略组和置顶规则 |
+
+## DNS 与 Fake-IP
+
+- `default-nameserver` 用于解析 DoH 服务器域名。`nameserver` 使用阿里云和腾讯 DNSPod 的 DoH，也是未命中专属策略时的默认上游。
+- 脚本把 `nameserver` 复制到 `nameserver-policy["geosite:cn"]`。命中的国内域名直接使用这组上游，不参与普通的 `fallback` 查询。其他域名保留订阅的回退逻辑。DNS 策略不改变代理分流规则。
+- 订阅自带的其他域名策略和 `proxy-server-nameserver` 原样保留。不要在全局 YAML 中重复定义 `nameserver-policy`，否则会覆盖订阅的整张策略表。参见 [Clash Verge Rev 合并规则](https://www.clashverge.dev/guide/extend.html) 和 [Mihomo 解析流程](https://wiki.metacubex.one/config/dns/diagram/)。
+- QQ、微信、Atlassian、局域网和时间同步等匹配 `fake-ip-filter` 的域名返回真实地址。其他国内域名仍可返回 Fake-IP。该列表整体替换订阅的同名列表，换订阅时请检查是否需要补充例外。
+- 当前按仅有 IPv4 出口的网络配置 `dns.ipv6: false`。若网络已支持 IPv6，可按需调整。TUN、系统代理和全局 IPv6 开关由客户端管理。
 
 ---
 
@@ -14,7 +27,6 @@
    - **开发工具/API 高风险区域**：台湾（TW）与新加坡（SG）的机房广播 IP 经常触发 Google Gemini API 与 Antigravity（反重力）的 `403 Forbidden` 或 `User location is not supported for the API use`，本脚本一并将其从 AI 优选池中剔除。
 3. **自动测速与选优**：优先从 **美 / 日 / 英 / 欧** 等地区挑选测速节点。订阅缺少优选地区时，测速池使用其余通过筛选的节点。
 4. **AI 专用出口失效时断网**：测速尚未完成、测速池为空或所有候选均测速失败时，自动优选走 `REJECT`。手动选中的专用节点连接失败时，请求也会失败。专用节点不支持 UDP 时，紧随其后的同条件 `REJECT` 会拦截该请求。
-5. **DNS Fake-IP 过滤保护**：自动补充 `fake-ip-filter`，防止 Atlassian（Jira、Bitbucket 等）及系统/网络连通性检测服务被 Fake-IP 拦截，确保 CLI/API 开发者工具与客户端正常解析真实 IP。
 
 ---
 
@@ -38,18 +50,14 @@
 
 ## 本机生效路径与同步方式
 
-| 仓库文件 | 系统 | 本机生效位置 | 说明 |
-| --- | --- | --- | --- |
-| `clash/script.js` | Windows | `%APPDATA%\io.github.clash-verge-rev.clash-verge-rev\profiles\Script.js` | 全局扩展脚本 |
-| `clash/script.js` | macOS | `~/Library/Application Support/io.github.clash-verge-rev.clash-verge-rev/profiles/Script.js` | 全局扩展脚本 |
-| `clash/script.js` | 全平台 | 订阅配置中的 Script | 单个订阅绑定的扩展脚本 |
+| 系统 | 全局扩展目录 |
+| --- | --- |
+| Windows | `%APPDATA%\io.github.clash-verge-rev.clash-verge-rev\profiles\` |
+| macOS | `~/Library/Application Support/io.github.clash-verge-rev.clash-verge-rev/profiles/` |
 
-### 如何在 Clash Verge Rev 中手动应用/更新？
+1. 备份该目录中的 `Merge.yaml` 和 `Script.js`。仓库与客户端分别保存副本。
+2. 在「订阅」页将两份文件分别粘贴到对应的全局卡片并保存，或直接复制到上表目录，使用客户端文件名 `Merge.yaml` 和 `Script.js`。避免在单个订阅中重复安装。
+3. 点击「重新激活订阅」。打开「查看运行时订阅」，确认 `geosite:cn` 与订阅专属 DNS 策略同时存在，并检查 `dns.ipv6` 和 `fake-ip-filter`。
+4. 在「代理」页确认顶部有两个 AI 策略组。开启 TUN 和 DNS 劫持时，查询 `masterconn11.qq.com` 应返回真实 IPv4，而未被过滤的域名仍可返回 `198.18.*.*`。
 
-1. **GUI 方式**：
-   - 打开 Clash Verge Rev -> 点击左侧 **「订阅」**（Profiles）；
-   - 右键点击正在使用的订阅卡片 -> 选择 **「脚本配置」**（Script）；
-   - 将 `clash/script.js` 中的代码粘贴进去并保存；
-   - 回到订阅列表，右键点击卡片选择 **「刷新」**（或重新点选订阅一次）即刻生效。
-2. **查看生效效果**：
-   - 点击左侧 **「代理」**（Proxies），顶部出现 **`🤖 AI 平台`** 和 **`🤖 AI-自动优选(美/日/英)`** 即代表成功。
+需要回滚时，恢复备份的两份文件并重新激活订阅。订阅原文、节点与专属 DNS 地址留在本机。
