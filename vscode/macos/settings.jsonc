@@ -60,7 +60,7 @@
   // 内联提示（类型推导等）默认关闭，按住 Ctrl + Alt 时才显示
   "editor.inlayHints.enabled": "offUnlessPressed",
   // 编辑器光标平滑移动
-  "editor.cursorSmoothCaretAnimation": "explicit",
+  "editor.cursorSmoothCaretAnimation": "on",
   // 编辑器平滑滚动
   "editor.smoothScrolling": true,
   // 编辑器字体大小
@@ -76,7 +76,7 @@
   // 自动换行，超过视觉宽度的内容自动换行，方便阅览
   "editor.wordWrap": "on",
   // 编辑器光标闪烁
-  "editor.cursorBlinking": "blink",
+  "editor.cursorBlinking": "smooth",
   // 编辑器灯泡
   "editor.lightbulb.enabled": "off",
   // 编辑器滚动条
@@ -100,12 +100,10 @@
   // ==========================================================
   // diffEditor自动换行，超过视觉宽度的内容自动换行，方便阅览
   "diffEditor.wordWrap": "on",
-  // 隐藏未更改的区域
-  "diffEditor.hideUnchangedRegions.enabled": true,
   // 忽略空白字符
-  "diffEditor.ignoreTrimWhitespace": false,
-  // 以并排视图显示 diff
-  "diffEditor.renderSideBySide": true,
+  "diffEditor.ignoreTrimWhitespace": true,
+  // 以内联视图显示 diff
+  "diffEditor.renderSideBySide": false,
   // ==========================================================
   //            工作台布局与主题
   // ==========================================================
@@ -393,6 +391,14 @@
   "[jsonc]": {
     "editor.defaultFormatter": "vscode.json-language-features",
   },
+  "[kotlin]": {
+    // JetBrains Kotlin 未声明括号对，补齐嵌套着色，避免将比较运算符当作括号。
+    "editor.language.colorizedBracketPairs": [
+      ["(", ")"],
+      ["[", "]"],
+      ["{", "}"],
+    ],
+  },
   "[mdx]": {
     "editor.defaultFormatter": "unifiedjs.vscode-mdx",
   },
@@ -447,5 +453,20 @@
     "diffEditor.ignoreTrimWhitespace": true,
   },
   "diffEditor.experimental.showMoves": true,
-  "workbench.colorTheme": "Dark Modern",
+  "chat.titleBar.openInAgentsWindow.enabled": false,
+  "claudeCode.newLook": true,
+  "intellij.dataSharing": "none",
+  "intellij.region": "apac",
+  "redhat.telemetry.enabled": true,
+  "json.schemaDownload.trustedDomains": {
+    "https://schemastore.azurewebsites.net/": true,
+    "https://raw.githubusercontent.com/microsoft/vscode/": true,
+    "https://raw.githubusercontent.com/devcontainers/spec/": true,
+    "https://www.schemastore.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://spec.openapis.org/": true,
+    "https://json-schema.org/": true,
+    "https://developer.microsoft.com/json-schemas/": true,
+    "https://biomejs.dev": true,
+  },
 }
