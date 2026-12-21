@@ -5,15 +5,83 @@
  * 1. 自动分流 AI 与开发者服务（Google Gemini / 反重力 Antigravity / OpenAI ChatGPT / Anthropic Claude / Perplexity / Copilot 等）
  * 2. 严格剔除受限地区（香港 HK、澳门 MO、台湾 TW、新加坡 SG、大陆 CN、俄罗斯 RU、伊朗、朝鲜等易被风控或报 403 / Location unsupported 的区域）
  * 3. 优先测速「美 / 日 / 英 / 欧」节点，订阅更新时重新筛选
- * 4. AI 出口不可用时拒绝连接，防止回落到通用分流
- * 5. 复用 merge.yaml 的 DNS 上游，保留订阅专属解析策略
+ * 4. AI 与 Mekari VPN 出口不可用时拒绝连接，防止回落到通用分流
+ * 5. 为 Mekari VPN 单独构建「日 / 新」节点池，分流 *.desty.{chat,app,market,one}
+ * 6. 复用 merge.yaml 的 DNS 上游，保留订阅专属解析策略
  */
+
+const AI_GROUP = "🤖 AI 平台";
+const AI_AUTO_GROUP = "🤖 AI-自动优选(美/日/英)";
+const MEKARI_GROUP = "🔐 Mekari VPN";
+const MEKARI_AUTO_GROUP = "🔐 Mekari VPN-自动优选(日/新)";
+
+// 排除可以绕过代理或改写分流的 Mihomo 特殊出站。
+const NON_PROXY_TYPES = new Set([
+  "direct",
+  "pass",
+  "pass-rule",
+  "reject",
+  "reject-drop",
+  "compatible",
+  "rematch",
+]);
 
 function main(config, profileName) {
   configureDnsPolicy(config);
-  configureAiProxyGroups(config);
+  const validProxies = getValidProxies(config);
+  // 先插入 Mekari VPN，再插入 AI，保证策略组顶部顺序为 AI 在前、Mekari 紧随其后。
+  configureMekariProxyGroups(config, validProxies);
+  configureAiProxyGroups(config, validProxies);
+  // 先插入 AI 规则，再插入 Mekari 规则，保证 Mekari 规则置顶。
   configureAiRules(config);
+  configureMekariRules(config);
   return config;
+}
+
+// 1. 判断是否为机场提示、公告、测试等无效节点
+function isInvalidProxy(name) {
+  if (!name) return true;
+  return /(请|提示|失效|复制|导入|官网|网站|过期|到期|剩余|流量|订阅|套餐|通知|公告|维护|重置|群|返利|防失联|教程|客户端|只显示|0\.1x)/i.test(
+    name,
+  );
+}
+
+function getValidProxies(config) {
+  return (config.proxies || [])
+    .filter(
+      (proxy) =>
+        !NON_PROXY_TYPES.has(proxy.type?.toLowerCase()) &&
+        !NON_PROXY_TYPES.has(proxy.name?.toLowerCase()),
+    )
+    .map((p) => p.name)
+    .filter((name) => !isInvalidProxy(name));
+}
+
+function isMekariAllowedRegion(name) {
+  return (
+    /(日本|东京|大阪|埼玉|Tokyo|Osaka|Japan|🇯🇵|新加坡|狮城|Singapore|🇸🇬)/i.test(
+      name,
+    ) || /(?:^|[^A-Za-z])(?:JP|SG)(?=$|[^A-Za-z])/i.test(name)
+  );
+}
+
+function prependFailClosedRules(config, rules, groupName) {
+  if (!config.rules) {
+    config.rules = [];
+  }
+
+  // Mihomo 会跳过不支持 UDP 的出站。同一条匹配条件紧跟 REJECT，截住继续往下的流量。
+  const rulePairs = rules.map((rule) => {
+    if (!rule.endsWith(`,${groupName}`)) {
+      throw new Error(`Rule does not target group "${groupName}": ${rule}`);
+    }
+    return [rule, `${rule.slice(0, -groupName.length)}REJECT`];
+  });
+  const rejectRules = new Set(rulePairs.map(([, rejectRule]) => rejectRule));
+  config.rules = config.rules.filter(
+    (rule) => !rule.includes(`,${groupName}`) && !rejectRules.has(rule),
+  );
+  config.rules.unshift(...rulePairs.flat());
 }
 
 function configureDnsPolicy(config) {
@@ -27,15 +95,53 @@ function configureDnsPolicy(config) {
   };
 }
 
-function configureAiProxyGroups(config) {
-  // 1. 判断是否为机场提示、公告、测试等无效节点
-  function isInvalidProxy(name) {
-    if (!name) return true;
-    return /(请|提示|失效|复制|导入|官网|网站|过期|到期|剩余|流量|订阅|套餐|通知|公告|维护|重置|群|返利|防失联|教程|客户端|只显示|0\.1x)/i.test(
-      name,
-    );
+function configureMekariProxyGroups(config, allProxies) {
+  const mekariProxies = allProxies.filter((name) =>
+    isMekariAllowedRegion(name),
+  );
+
+  // url-test 无可用候选时选列表首项。REJECT 测速失败，正常节点测速成功后会胜出。
+  const mekariAuto = {
+    name: MEKARI_AUTO_GROUP,
+    type: "url-test",
+    url: "https://www.gstatic.com/generate_204",
+    interval: 300,
+    tolerance: 50,
+    lazy: false,
+    "empty-fallback": "REJECT",
+    proxies: ["REJECT", ...mekariProxies],
+  };
+
+  // 默认自动优选日本/新加坡节点，也可手动固定单个节点配合运维白名单。
+  const mekariSelect = {
+    name: MEKARI_GROUP,
+    type: "select",
+    proxies: [MEKARI_AUTO_GROUP, ...mekariProxies, "REJECT"],
+  };
+
+  if (!config["proxy-groups"]) {
+    config["proxy-groups"] = [];
   }
 
+  config["proxy-groups"] = config["proxy-groups"].filter(
+    (g) => g.name !== MEKARI_GROUP && g.name !== MEKARI_AUTO_GROUP,
+  );
+
+  config["proxy-groups"].unshift(mekariAuto);
+  config["proxy-groups"].unshift(mekariSelect);
+}
+
+function configureMekariRules(config) {
+  const mekariRules = [
+    `DOMAIN-SUFFIX,desty.chat,${MEKARI_GROUP}`,
+    `DOMAIN-SUFFIX,desty.app,${MEKARI_GROUP}`,
+    `DOMAIN-SUFFIX,desty.market,${MEKARI_GROUP}`,
+    `DOMAIN-SUFFIX,desty.one,${MEKARI_GROUP}`,
+  ];
+  prependFailClosedRules(config, mekariRules, MEKARI_GROUP);
+}
+
+function configureAiProxyGroups(config, allProxies) {
   // 2. 判断受限及容易报 403 / Location unsupported 的区域
   function isRestrictedOrProblematic(name) {
     // 香港 (Hong Kong)、澳门 (Macau) - 官方不支持
@@ -69,25 +175,6 @@ function configureAiProxyGroups(config) {
     );
   }
 
-  // 排除可以绕过代理或改写分流的 Mihomo 特殊出站。
-  const nonProxyTypes = new Set([
-    "direct",
-    "pass",
-    "pass-rule",
-    "reject",
-    "reject-drop",
-    "compatible",
-    "rematch",
-  ]);
-  const allProxies = (config.proxies || [])
-    .filter(
-      (proxy) =>
-        !nonProxyTypes.has(proxy.type?.toLowerCase()) &&
-        !nonProxyTypes.has(proxy.name?.toLowerCase()),
-    )
-    .map((p) => p.name)
-    .filter((name) => !isInvalidProxy(name));
-
   // 筛选出完全排除问题区域的节点
   const cleanProxies = allProxies.filter(
     (name) => !isRestrictedOrProblematic(name),
@@ -100,7 +187,7 @@ function configureAiProxyGroups(config) {
   // 4. 构建策略组
   // url-test 无可用候选时选列表首项。REJECT 测速失败，正常节点测速成功后会胜出。
   const aiAutoPrime = {
-    name: "🤖 AI-自动优选(美/日/英)",
+    name: AI_AUTO_GROUP,
     type: "url-test",
     url: "https://www.gstatic.com/generate_204",
     interval: 300,
@@ -112,10 +199,10 @@ function configureAiProxyGroups(config) {
 
   // (2) AI 主控策略组：默认使用黄金自动优选，同时提供所有干净节点供随时手动切换
   const aiSelectGroup = {
-    name: "🤖 AI 平台",
+    name: AI_GROUP,
     type: "select",
     proxies: [
-      "🤖 AI-自动优选(美/日/英)",
+      AI_AUTO_GROUP,
       ...autoProxies,
       ...cleanProxies.filter((p) => !autoProxies.includes(p)),
       "REJECT",
@@ -129,10 +216,10 @@ function configureAiProxyGroups(config) {
   // 移除旧策略组避免重复
   config["proxy-groups"] = config["proxy-groups"].filter(
     (g) =>
-      g.name !== "🤖 AI 平台" &&
+      g.name !== AI_GROUP &&
       g.name !== "🤖 AI-自动优选(非HK)" &&
       g.name !== "🤖 AI-自动优选(支持地区)" &&
-      g.name !== "🤖 AI-自动优选(美/日/英)",
+      g.name !== AI_AUTO_GROUP,
   );
 
   // 插入到最顶端
@@ -273,18 +360,5 @@ function configureAiRules(config) {
     "GEOSITE,google-gemini,🤖 AI 平台",
   ];
 
-  if (!config.rules) {
-    config.rules = [];
-  }
-
-  // Mihomo 会跳过不支持 UDP 的出站。同一条匹配条件紧跟 REJECT，截住继续往下的流量。
-  const rulePairs = aiRules.map((rule) => [
-    rule,
-    rule.replace(/,🤖 AI 平台$/, ",REJECT"),
-  ]);
-  const rejectRules = new Set(rulePairs.map(([, rejectRule]) => rejectRule));
-  config.rules = config.rules.filter(
-    (rule) => !rule.includes("🤖 AI 平台") && !rejectRules.has(rule),
-  );
-  config.rules.unshift(...rulePairs.flat());
+  prependFailClosedRules(config, aiRules, AI_GROUP);
 }

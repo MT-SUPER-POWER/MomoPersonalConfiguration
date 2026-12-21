@@ -5,7 +5,7 @@
 | 文件 | 卡片 | 职责 |
 | --- | --- | --- |
 | [merge.yaml](merge.yaml) | 全局扩展覆写配置 | 保存节点选择，配置 DNS 上游、IPv6 解析、Fake-IP 过滤名单与域名嗅探 |
-| [script.js](script.js) | 全局扩展脚本 | 合并国内 DNS 策略，按订阅节点生成 AI 策略组和置顶规则 |
+| [script.js](script.js) | 全局扩展脚本 | 合并国内 DNS 策略，按订阅节点生成 AI 与 Mekari VPN（日/新）策略组和置顶规则 |
 
 ## DNS 与 Fake-IP
 
@@ -37,6 +37,8 @@
 | --- | --- | --- |
 | **`🤖 AI-自动优选(美/日/英)`** | `url-test` | 在筛选后的节点中测速选优，无可用候选时走 `REJECT` |
 | **`🤖 AI 平台`** | `select` | 默认走 AI 自动优选，可手动选择专用节点或 `REJECT` |
+| **`🔐 Mekari VPN-自动优选(日/新)`** | `url-test` | 仅筛选日本、新加坡节点测速选优，无可用候选时走 `REJECT` |
+| **`🔐 Mekari VPN`** | `select` | 默认走日/新自动优选，也可手动固定单个节点配合运维 IP 白名单 |
 
 断网保护适用于 Clash Verge Rev **规则模式**下，由当前脚本覆盖且经过 Mihomo 的连接。普通流量继续使用订阅原有分流规则。
 
@@ -46,6 +48,12 @@
 - **OpenAI / ChatGPT**：`chatgpt.com`、`openai.com`、`oaistatic.com`、`oaiusercontent.com`、`GEOSITE,openai` 等
 - **Anthropic / Claude**：`claude.ai`、`anthropic.com`、`claudeusercontent.com`、`GEOSITE,anthropic` 等
 - **其他常用服务**：Perplexity、Microsoft Copilot、Mistral 等
+
+### 覆盖的 Mekari VPN 域名
+
+- `*.desty.chat`、`*.desty.app`、`*.desty.market`、`*.desty.one`（通过 `DOMAIN-SUFFIX` 置顶分流至 `🔐 Mekari VPN`）
+- 仅挑选订阅中的日本（JP）与新加坡（SG）节点，无可用节点或节点不支持 UDP 时走 `REJECT` 防止回落至其他地区。
+- 若运维按固定出口 IP 加白名单，可在 `🔐 Mekari VPN` 中手动固定到单个日本或新加坡节点。
 
 ---
 
@@ -59,6 +67,6 @@
 1. 备份该目录中的 `Merge.yaml` 和 `Script.js`。仓库与客户端分别保存副本。
 2. 在「订阅」页将两份文件分别粘贴到对应的全局卡片并保存，或直接复制到上表目录，使用客户端文件名 `Merge.yaml` 和 `Script.js`。避免在单个订阅中重复安装。
 3. 点击「重新激活订阅」。打开「查看运行时订阅」，确认 `geosite:cn` 与订阅专属 DNS 策略同时存在，并检查 `dns.ipv6` 和 `fake-ip-filter`。
-4. 在「代理」页确认顶部有两个 AI 策略组。开启 TUN 和 DNS 劫持时，查询 `masterconn11.qq.com` 应返回真实 IPv4，而未被过滤的域名仍可返回 `198.18.*.*`。
+4. 在「代理」页确认顶部包含 AI 与 Mekari VPN 共四个策略组。开启 TUN 和 DNS 劫持时，查询 `masterconn11.qq.com` 应返回真实 IPv4，而未被过滤的域名仍可返回 `198.18.*.*`。
 
 需要回滚时，恢复备份的两份文件并重新激活订阅。订阅原文、节点与专属 DNS 地址留在本机。
