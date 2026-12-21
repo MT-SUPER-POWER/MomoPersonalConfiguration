@@ -41,7 +41,7 @@
 
 ### 覆盖的 AI 规则集
 
-- **Google Gemini & Antigravity (反重力)**：`gemini.google.com`、`generativelanguage.googleapis.com`、`aistudio.google.com`、`makersuite.google.com`、`deepmind`、`GEOSITE,google-gemini` 等
+- **Google Gemini / AI Studio / Stitch / Antigravity (反重力)**：`gemini.google.com`、`aistudio.google.com`、`ai.studio`、`stitch.withgoogle.com`、`stitch.google.com`、`app-companion-430619.appspot.com`、`generativelanguage.googleapis.com`、`apis.google.com`、`content.googleapis.com`、`clients6.google.com`、`antigravity.google`、`deepmind.google`、`GEOSITE,google-gemini` 等
 - **OpenAI / ChatGPT**：`chatgpt.com`、`openai.com`、`oaistatic.com`、`oaiusercontent.com`、`GEOSITE,openai` 等
 - **Anthropic / Claude**：`claude.ai`、`anthropic.com`、`claudeusercontent.com`、`GEOSITE,anthropic` 等
 - **其他常用服务**：Perplexity、Microsoft Copilot、Mistral 等
