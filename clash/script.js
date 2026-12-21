@@ -221,14 +221,21 @@ function configureAiRules(config) {
     "DOMAIN-SUFFIX,aicode.googleapis.com,🤖 AI 平台",
     "DOMAIN-SUFFIX,aicode.clients.google.com,🤖 AI 平台",
 
-    // Google 账号会话与核心接口（解决 AI Studio / Stitch / Gemini 请求回落到香港节点的问题）
+    // Google 账号会话与核心接口（解决 AI Studio / Stitch / Gemini 请求及 Google OAuth 登录回落到香港节点的问题）
     "DOMAIN-SUFFIX,accounts.google.com,🤖 AI 平台",
+    "DOMAIN-SUFFIX,accounts.youtube.com,🤖 AI 平台",
+    "DOMAIN-SUFFIX,myaccount.google.com,🤖 AI 平台",
+    "DOMAIN-SUFFIX,gds.google.com,🤖 AI 平台",
+    "DOMAIN-SUFFIX,consent.google.com,🤖 AI 平台",
+    "DOMAIN-SUFFIX,id.google.com,🤖 AI 平台",
     "DOMAIN-SUFFIX,clients6.google.com,🤖 AI 平台",
     "DOMAIN-SUFFIX,ogs.google.com,🤖 AI 平台",
     "DOMAIN-SUFFIX,apis.google.com,🤖 AI 平台",
     "DOMAIN-SUFFIX,content.googleapis.com,🤖 AI 平台",
     "DOMAIN-SUFFIX,www.googleapis.com,🤖 AI 平台",
     "DOMAIN-SUFFIX,oauth2.googleapis.com,🤖 AI 平台",
+    "DOMAIN-SUFFIX,oauthaccountmanager.googleapis.com,🤖 AI 平台",
+    "DOMAIN-SUFFIX,openidconnect.googleapis.com,🤖 AI 平台",
     "DOMAIN-SUFFIX,people-pa.googleapis.com,🤖 AI 平台",
     "DOMAIN-SUFFIX,waa-pa.googleapis.com,🤖 AI 平台",
     "DOMAIN-SUFFIX,waa-pa.clients.google.com,🤖 AI 平台",

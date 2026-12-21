@@ -4,7 +4,7 @@
 
 | 文件 | 卡片 | 职责 |
 | --- | --- | --- |
-| [merge.yaml](merge.yaml) | 全局扩展覆写配置 | 保存节点选择，配置 DNS 上游、IPv6 解析和 Fake-IP 过滤名单 |
+| [merge.yaml](merge.yaml) | 全局扩展覆写配置 | 保存节点选择，配置 DNS 上游、IPv6 解析、Fake-IP 过滤名单与域名嗅探 |
 | [script.js](script.js) | 全局扩展脚本 | 合并国内 DNS 策略，按订阅节点生成 AI 策略组和置顶规则 |
 
 ## DNS 与 Fake-IP
@@ -14,6 +14,7 @@
 - 订阅自带的其他域名策略和 `proxy-server-nameserver` 原样保留。不要在全局 YAML 中重复定义 `nameserver-policy`，否则会覆盖订阅的整张策略表。参见 [Clash Verge Rev 合并规则](https://www.clashverge.dev/guide/extend.html) 和 [Mihomo 解析流程](https://wiki.metacubex.one/config/dns/diagram/)。
 - QQ、微信、Atlassian、局域网和时间同步等匹配 `fake-ip-filter` 的域名返回真实地址。其他国内域名仍可返回 Fake-IP。该列表整体替换订阅的同名列表，换订阅时请检查是否需要补充例外。
 - 当前按仅有 IPv4 出口的网络配置 `dns.ipv6: false`。若网络已支持 IPv6，可按需调整。TUN、系统代理和全局 IPv6 开关由客户端管理。
+- `sniffer` 开启 HTTP / TLS / QUIC 域名嗅探与 `parse-pure-ip`，防止浏览器启用 DoH 或缓存真实 IP 时绕过 AI 域名分流规则；`skip-domain` 跳过米家、Apple 推送、QQ / 微信与局域网域名。
 
 ---
 
@@ -41,7 +42,7 @@
 
 ### 覆盖的 AI 规则集
 
-- **Google Gemini / AI Studio / Stitch / Antigravity (反重力)**：`gemini.google.com`、`aistudio.google.com`、`ai.studio`、`stitch.withgoogle.com`、`stitch.google.com`、`app-companion-430619.appspot.com`、`generativelanguage.googleapis.com`、`apis.google.com`、`content.googleapis.com`、`clients6.google.com`、`antigravity.google`、`deepmind.google`、`GEOSITE,google-gemini` 等
+- **Google Gemini / AI Studio / Stitch / Antigravity (反重力)**：`gemini.google.com`、`aistudio.google.com`、`ai.studio`、`stitch.withgoogle.com`、`stitch.google.com`、`app-companion-430619.appspot.com`、`generativelanguage.googleapis.com`、`accounts.google.com`、`myaccount.google.com`、`oauth2.googleapis.com`、`openidconnect.googleapis.com`、`apis.google.com`、`content.googleapis.com`、`clients6.google.com`、`antigravity.google`、`deepmind.google`、`GEOSITE,google-gemini` 等
 - **OpenAI / ChatGPT**：`chatgpt.com`、`openai.com`、`oaistatic.com`、`oaiusercontent.com`、`GEOSITE,openai` 等
 - **Anthropic / Claude**：`claude.ai`、`anthropic.com`、`claudeusercontent.com`、`GEOSITE,anthropic` 等
 - **其他常用服务**：Perplexity、Microsoft Copilot、Mistral 等
