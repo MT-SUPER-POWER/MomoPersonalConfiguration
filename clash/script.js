@@ -6,7 +6,7 @@
  * 2. 严格剔除受限地区（香港 HK、澳门 MO、台湾 TW、新加坡 SG、大陆 CN、俄罗斯 RU、伊朗、朝鲜等易被风控或报 403 / Location unsupported 的区域）
  * 3. 优先测速「美 / 日 / 英 / 欧」节点，订阅更新时重新筛选
  * 4. AI 与 Mekari VPN 出口不可用时拒绝连接，防止回落到通用分流
- * 5. 为 Mekari VPN 单独构建「日 / 新」节点池，分流 *.desty.{chat,app,market,one}
+ * 5. 为 Mekari VPN 单独构建「日 / 新」节点池，分流 *.desty.{chat,app,market,one} 与 *.mekari.com
  * 6. 复用 merge.yaml 的 DNS 上游，保留订阅专属解析策略
  */
 
@@ -137,6 +137,7 @@ function configureMekariRules(config) {
     `DOMAIN-SUFFIX,desty.app,${MEKARI_GROUP}`,
     `DOMAIN-SUFFIX,desty.market,${MEKARI_GROUP}`,
     `DOMAIN-SUFFIX,desty.one,${MEKARI_GROUP}`,
+    `DOMAIN-SUFFIX,mekari.com,${MEKARI_GROUP}`,
   ];
   prependFailClosedRules(config, mekariRules, MEKARI_GROUP);
 }
