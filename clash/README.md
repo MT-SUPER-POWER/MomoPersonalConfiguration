@@ -2,10 +2,10 @@
 
 在「订阅」页同时使用下列两张全局扩展卡片。更换 DNS 或增减需要真实 IP 的域名时，只需更新 YAML。
 
-| 文件 | 卡片 | 职责 |
-| --- | --- | --- |
-| [merge.yaml](merge.yaml) | 全局扩展覆写配置 | 保存节点选择，配置 DNS 上游、IPv6 解析、Fake-IP 过滤名单与域名嗅探 |
-| [script.js](script.js) | 全局扩展脚本 | 合并国内 DNS 策略，按订阅节点生成 AI 与 Mekari VPN（日/新）策略组和置顶规则 |
+| Windows | macOS | 卡片 | 职责 |
+| --- | --- | --- | --- |
+| [merge.yaml](windows/merge.yaml) | [merge.yaml](macos/merge.yaml) | 全局扩展覆写配置 | 保存节点选择，配置 DNS 上游、IPv6 解析、Fake-IP 过滤名单与域名嗅探 |
+| [script.js](windows/script.js) | [script.js](macos/script.js) | 全局扩展脚本 | 合并国内 DNS 策略，按订阅节点生成 AI 与 Mekari VPN（日/新）策略组和置顶规则 |
 
 ## DNS 与 Fake-IP
 
@@ -48,6 +48,7 @@
 - **OpenAI / ChatGPT**：`chatgpt.com`、`openai.com`、`oaistatic.com`、`oaiusercontent.com`、`GEOSITE,openai` 等
 - **Anthropic / Claude**：`claude.ai`、`anthropic.com`、`claudeusercontent.com`、`GEOSITE,anthropic` 等
 - **其他常用服务**：Perplexity、Microsoft Copilot、Mistral 等
+- **Steam 社区 / 商店 / 登录**：`steamcommunity.com`、`store.steampowered.com`、`api.steampowered.com`、`login.steampowered.com`、`help.steampowered.com`、`steam-api.com`（避免香港节点被 Steam GeoIP 误判为 `CN` 导致讨论区不可用；有意保留 `checkout.steampowered.com` 及 `steamcontent.com`、`steamstatic.com`、`steamusercontent.com` 等结账与下载域名走订阅原有直连规则，避免支付地区冲突与机场流量消耗）
 
 ### 覆盖的 Mekari VPN 域名
 
@@ -58,6 +59,17 @@
 ---
 
 ## 本机生效路径与同步方式
+
+在仓库根目录按需选择一个方向。脚本自动选择 `clash/windows/` 或 `clash/macos/`，只处理当前系统的两份全局扩展。去掉 `--apply` 可以预览，写入前会将被替换的文件备份到 `~/.config-backups/`。
+
+| 方向 | 命令 |
+| --- | --- |
+| 本机 → 仓库 | `bun --no-env-file sync.ts clash --export --apply` |
+| 仓库 → 本机 | `bun --no-env-file sync.ts clash --apply` |
+
+恢复后从下方第 3 步开始。导出时完整复制两份文件，提交前请检查其中是否写有私人地址或凭据。订阅文件和运行时配置不参与同步。
+
+### 手动同步
 
 | 系统 | 全局扩展目录 |
 | --- | --- |
