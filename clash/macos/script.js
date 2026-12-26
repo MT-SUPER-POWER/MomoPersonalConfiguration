@@ -2,7 +2,7 @@
  * Clash Verge Rev 订阅扩展脚本 (Script.js)
  *
  * 功能：
- * 1. 自动分流 AI 与开发者服务（Google Gemini / 反重力 Antigravity / OpenAI ChatGPT / Anthropic Claude / Perplexity / Copilot 等）
+ * 1. 自动分流 AI 与开发者服务（Google Gemini / 反重力 Antigravity / OpenAI ChatGPT / Anthropic Claude / Perplexity / Copilot 等），并置顶 Steam 社区 / 商店 / 登录流量以避开香港节点被误判 CN
  * 2. 严格剔除受限地区（香港 HK、澳门 MO、台湾 TW、新加坡 SG、大陆 CN、俄罗斯 RU、伊朗、朝鲜等易被风控或报 403 / Location unsupported 的区域）
  * 3. 优先测速「美 / 日 / 英 / 欧」节点，订阅更新时重新筛选
  * 4. AI 与 Mekari VPN 出口不可用时拒绝连接，防止回落到通用分流
@@ -385,6 +385,14 @@ function configureAiRules(config) {
     "DOMAIN-SUFFIX,perplexity.ai,🤖 AI 平台",
     "DOMAIN-SUFFIX,copilot.microsoft.com,🤖 AI 平台",
     "DOMAIN-SUFFIX,mistral.ai,🤖 AI 平台",
+
+    // --- Steam 社区 / 商店 / 登录（避免香港机场节点被 Steam GeoIP 误判为 CN 导致讨论区不可用；保留下载与结账直连） ---
+    "DOMAIN-SUFFIX,steamcommunity.com,🤖 AI 平台",
+    "DOMAIN-SUFFIX,store.steampowered.com,🤖 AI 平台",
+    "DOMAIN-SUFFIX,api.steampowered.com,🤖 AI 平台",
+    "DOMAIN-SUFFIX,login.steampowered.com,🤖 AI 平台",
+    "DOMAIN-SUFFIX,help.steampowered.com,🤖 AI 平台",
+    "DOMAIN-SUFFIX,steam-api.com,🤖 AI 平台",
 
     // --- Mihomo 核心 Geosite 全量规则 ---
     "GEOSITE,openai,🤖 AI 平台",

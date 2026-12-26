@@ -17,7 +17,8 @@
 | `zed/snippets/` | `~/.config/zed/snippets/` |
 | `terminal/starship/starship.toml` | `~/.config/starship.toml` |
 | `typora/themes/` | `~/Library/Application Support/abnerworks.Typora/themes/` |
-| `clash/script.js` | `~/Library/Application Support/io.github.clash-verge-rev.clash-verge-rev/profiles/Script.js` |
+| `clash/macos/script.js` | `~/Library/Application Support/io.github.clash-verge-rev.clash-verge-rev/profiles/Script.js` |
+| `clash/macos/merge.yaml` | `~/Library/Application Support/io.github.clash-verge-rev.clash-verge-rev/profiles/Merge.yaml` |
 
 ## 本机适配
 

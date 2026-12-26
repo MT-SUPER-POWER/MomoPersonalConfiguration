@@ -1,11 +1,11 @@
 # Clash Verge Rev 全局扩展
 
-在「订阅」页同时使用下列两张全局扩展卡片。更换 DNS 或增减需要真实 IP 的域名时，只需更新 YAML。
+在「订阅」页同时使用下列两张全局扩展卡片。更换 DNS 或调整 Fake-IP 过滤名单时，更新对应平台的 YAML。修改分流规则时，同步检查脚本。
 
-| 文件 | 卡片 | 职责 |
-| --- | --- | --- |
-| [merge.yaml](merge.yaml) | 全局扩展覆写配置 | 保存节点选择，配置 DNS 上游、IPv6 解析、Fake-IP 过滤名单与域名嗅探 |
-| [script.js](script.js) | 全局扩展脚本 | 合并国内 DNS 策略，生成 AI 与 Mekari VPN（日/新）策略组，设置微信、QQ 直连规则 |
+| Windows | macOS | 卡片 | 职责 |
+| --- | --- | --- | --- |
+| [merge.yaml](windows/merge.yaml) | [merge.yaml](macos/merge.yaml) | 全局扩展覆写配置 | 保存节点选择，配置 DNS 上游、IPv6 解析、Fake-IP 过滤名单与域名嗅探 |
+| [script.js](windows/script.js) | [script.js](macos/script.js) | 全局扩展脚本 | 合并国内 DNS 策略，生成 AI 与 Mekari VPN（日/新）策略组，设置微信、QQ 直连规则 |
 
 ## 微信、QQ 直连
 
@@ -54,6 +54,7 @@
 - **OpenAI / ChatGPT**：`chatgpt.com`、`openai.com`、`oaistatic.com`、`oaiusercontent.com`、`GEOSITE,openai` 等
 - **Anthropic / Claude**：`claude.ai`、`anthropic.com`、`claudeusercontent.com`、`GEOSITE,anthropic` 等
 - **其他常用服务**：Perplexity、Microsoft Copilot、Mistral 等
+- **Steam 社区 / 商店 / 登录**：`steamcommunity.com`、`store.steampowered.com`、`api.steampowered.com`、`login.steampowered.com`、`help.steampowered.com`、`steam-api.com`（避免香港节点被 Steam GeoIP 误判为 `CN` 导致讨论区不可用；有意保留 `checkout.steampowered.com` 及 `steamcontent.com`、`steamstatic.com`、`steamusercontent.com` 等结账与下载域名走订阅原有直连规则，避免支付地区冲突与机场流量消耗）
 
 ### 覆盖的 Mekari VPN 域名
 
@@ -64,6 +65,8 @@
 ---
 
 ## 本机生效路径与同步方式
+
+按系统选择 `clash/windows/` 或 `clash/macos/`。只同步两份全局扩展，保留本机订阅及其专属覆写。当前 `sync.ts` 只支持编辑器配置，Clash 请按下方步骤手动同步。
 
 | 系统 | 全局扩展目录 |
 | --- | --- |
