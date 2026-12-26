@@ -8,6 +8,7 @@
  * 4. AI 与 Mekari VPN 出口不可用时拒绝连接，防止回落到通用分流
  * 5. 为 Mekari VPN 单独构建「日 / 新」节点池，分流 *.desty.{chat,app,market,one} 与 *.mekari.com
  * 6. 复用 merge.yaml 的 DNS 上游，保留订阅专属解析策略
+ * 7. 微信与 QQ 客户端及常用消息、媒体域名优先直连
  */
 
 const AI_GROUP = "🤖 AI 平台";
@@ -32,10 +33,34 @@ function main(config, profileName) {
   // 先插入 Mekari VPN，再插入 AI，保证策略组顶部顺序为 AI 在前、Mekari 紧随其后。
   configureMekariProxyGroups(config, validProxies);
   configureAiProxyGroups(config, validProxies);
-  // 先插入 AI 规则，再插入 Mekari 规则，保证 Mekari 规则置顶。
+  // 依次前插，保留 Mekari 和 AI 的专用出口保护，再匹配聊天流量。
+  configureChatDirectRules(config);
   configureAiRules(config);
   configureMekariRules(config);
   return config;
+}
+
+function configureChatDirectRules(config) {
+  // macOS 按应用包覆盖主进程和嵌套 Helper，Windows 按进程名匹配。
+  // 同时处理未携带域名的 TCP / UDP 连接，例如语音、图片和文件传输。
+  const directRules = new Set([
+    "PROCESS-PATH-REGEX,/(WeChat|Weixin|微信|QQ|TIM|WeCom|WXWork|企业微信)\\.app/Contents/,DIRECT",
+    "PROCESS-NAME-REGEX,(?i)^(WeChat|Weixin|WeChatAppEx|WeixinAppEx|WeChatPlayer|QQ|QQNT|QQAppEx|TIM|WXWork|WeCom)\\.exe$,DIRECT",
+    "DOMAIN-SUFFIX,qq.com,DIRECT",
+    "DOMAIN-SUFFIX,wechat.com,DIRECT",
+    "DOMAIN-SUFFIX,weixin.com,DIRECT",
+    "DOMAIN-SUFFIX,wechatapp.com,DIRECT",
+    "DOMAIN-SUFFIX,servicewechat.com,DIRECT",
+    "DOMAIN-SUFFIX,weixinbridge.com,DIRECT",
+    "DOMAIN-SUFFIX,qpic.cn,DIRECT",
+    "DOMAIN-SUFFIX,qlogo.cn,DIRECT",
+    "DOMAIN-SUFFIX,gtimg.cn,DIRECT",
+    "DOMAIN-SUFFIX,gtimg.com,DIRECT",
+  ]);
+  config.rules = [
+    ...directRules,
+    ...(config.rules || []).filter((rule) => !directRules.has(rule)),
+  ];
 }
 
 // 1. 判断是否为机场提示、公告、测试等无效节点
