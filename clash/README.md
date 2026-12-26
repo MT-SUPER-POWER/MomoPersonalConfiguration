@@ -57,8 +57,8 @@
 
 ### 覆盖的 Mekari VPN 域名
 
-- `*.desty.chat`、`*.desty.app`、`*.desty.market`、`*.desty.one`、`*.mekari.com`（通过 `DOMAIN-SUFFIX` 置顶分流至 `🔐 Mekari VPN`）
-- 仅挑选订阅中的日本（JP）与新加坡（SG）节点，无可用节点或节点不支持 UDP 时走 `REJECT` 防止回落至其他地区。
+- `*.desty.chat`、`*.desty.app`、`*.desty.market`、`*.desty.one`、`*.talenta.co`、`*.mekari.com`（通过 `DOMAIN-SUFFIX` 置顶分流至 `🔐 Mekari VPN`）
+- 仅挑选订阅中的日本（JP）与新加坡（SG）节点，并排除已知被 Mekari WAF 拦截的节点（如 `东京3`，其他策略组不受影响）；无可用节点或节点不支持 UDP 时走 `REJECT` 防止回落至其他地区。
 - 若运维按固定出口 IP 加白名单，可在 `🔐 Mekari VPN` 中手动固定到单个日本或新加坡节点。
 
 ---
